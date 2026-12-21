@@ -225,7 +225,7 @@ body #overview .mapbar{left:0;right:0}
 body #overview:not([hidden]){display:block!important;padding:0;min-height:0}
 body #overview>.pl.panorama:first-child,body #workspace.scenic #diagram.panorama{position:relative!important;display:block!important;inset:auto!important;height:auto!important;min-height:0;background:white}
 body #overview .panorama .mapbar,body #workspace.scenic #diagram .mapbar{position:relative;inset:auto;display:flex;gap:12px;align-items:center;justify-content:center;padding:10px;flex-wrap:wrap;background:white}
-body #overview .panorama .art,body #workspace.scenic #diagram .art{position:relative;inset:auto!important;display:block;min-height:0!important;height:auto!important;max-height:88vh!important;overflow:auto;background:#edf4fa}
+body #overview .panorama .art,body #workspace.scenic #diagram .art{position:relative;inset:auto!important;display:block;min-height:0!important;height:auto!important;max-height:var(--mapLimit,none)!important;overflow:auto;background:#edf4fa}
 body .panorama .art .stage{position:relative;min-width:0!important;max-width:none!important;aspect-ratio:1600/1150;height:auto!important;background:none;margin:0}
 body .panorama .art .stage svg{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;min-width:0!important}
 .panorama .stage svg text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
@@ -244,7 +244,7 @@ body #switch .tabs button[aria-pressed=true],body .panorama .mapbar .tabs button
 body #switch .tabs button{font-size:18px;padding:9px 22px}
 body #switch .tabs button[aria-pressed=true]{background:#205572;box-shadow:inset 0 0 0 2px #205572,inset 0 0 0 3px #ffffff78}
 body #diagram .mapbar button.peak3{border:1px dashed #b89d7f;color:#8f5a37}
-body header .jump button{position:relative;font-size:16px}body header .jump button:after{display:none}body header .jump button svg{position:absolute;bottom:0;left:4%;width:92%;display:none}body header .jump button.active svg{display:block}
+body header .jump button{position:relative;font-size:16px}body header .jump button:after{display:none}body header .jump button svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:3.2em;height:6px;display:none}body header .jump button.active svg{display:block}
 body main.wrap{margin-top:30px;padding:0 0 32px}
 body #workspace.scenic,body #overview{margin:0;overflow:visible;border-radius:18px;box-shadow:3px 5px #33453521}
 body #workspace.scenic #diagram.panorama,body #overview>.pl.panorama:first-child,body #travel{border:1.7px solid #486775;background:#fffcf3;overflow:hidden;border-radius:18px}
@@ -279,8 +279,8 @@ body .panorama .mapbar .tabs button,body #diagram .mapbar button.peak3,body #swi
 body #lines .total{padding-left:35px}
 }
 @media(max-width:480px){body header .mark{width:30px;height:30px}body header .brand{gap:4px}body header .brand h1{font-size:14px}body #switch .tabs button{padding:6px;font-size:12px}body #travel{padding:8px}body .rhead>svg{width:12%}body #lines .total{padding-left:29px}body #lines .total svg{width:23px;top:calc(50% - 12px)}}
-</style><style>body .brand .homeGuide{display:block;font:600 13px/1.5 sans-serif;color:#176765;text-decoration:none;letter-spacing:.06em;width:max-content}body .brand .homeGuide:hover{text-decoration:underline}body .brand h1{line-height:1.3}@media(max-width:480px){body .brand .homeGuide{font-size:11px}}</style></head>
-<body><header><div class="wrap"><div class="brand"><div class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="1" y="1" width="98" height="98" rx="20" fill="#fcefd5"/><g transform="rotate(-13 50 49)"><path d="M36 30V16Q36 11 41 11H61Q66 11 66 16V30" stroke="#075ea5" fill="none" stroke-width="8" stroke-linecap="round"/><path d="M32 69L21 80M64 68L72 85" stroke="#ed782d" stroke-width="8" stroke-linecap="round"/><path fill="#f87921" d="M23 77Q32 81 28 87C24 92 10 88 9 81Q9 73 15 73ZM68 84L80 79Q90 78 87 86Q81 94 69 94Q63 92 68 84Z"/><path fill="#0260a7" d="M13 40Q13 26 26 25L72 24Q86 24 87 39L86 63Q86 76 73 76L27 77Q13 77 13 65Z"/><g fill="#fff9e9"><ellipse cx="56" cy="45" rx="5.6" ry="6.8"/><ellipse cx="71" cy="45" rx="5.6" ry="6.8"/></g><g fill="#143d60"><circle cx="59" cy="45" r="2.6"/><circle cx="74" cy="45" r="2.6"/></g></g></svg></div><div><h1>长白山旅行手册</h1><a class="homeGuide" href="../../index.html">‹ 全部目的地</a></div></div><div id="switch"></div><nav class="jump" aria-label="攻略导航"><button data-jump="1">互动地图</button><button data-jump="0">交通路线</button><button data-jump="2">门票预约</button><button data-jump="3">行前准备</button></nav></div></header>
+</style><style>body .brand .homeGuide{display:block;font:600 13px/1.5 sans-serif;color:#176765;text-decoration:none;letter-spacing:.06em;width:max-content}body .brand .homeGuide:hover{text-decoration:underline}body .brand h1{line-height:1.3}@media(max-width:480px){body .brand .homeGuide{font-size:11px}}</style><style>body header .jump button[data-jump]{padding-bottom:10px;line-height:1.45}body header .jump button[data-jump] svg{width:3.2em;height:6px;bottom:0;left:50%;transform:translateX(-50%)}</style></head>
+<body><header><div class="wrap"><a class="brand" href="../../index.html" aria-label="长白山旅行手册，返回全部目的地" style="text-decoration:none;color:inherit"><div class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="1" y="1" width="98" height="98" rx="20" fill="#fcefd5"/><g transform="rotate(-13 50 49)"><path d="M36 30V16Q36 11 41 11H61Q66 11 66 16V30" stroke="#075ea5" fill="none" stroke-width="8" stroke-linecap="round"/><path d="M32 69L21 80M64 68L72 85" stroke="#ed782d" stroke-width="8" stroke-linecap="round"/><path fill="#f87921" d="M23 77Q32 81 28 87C24 92 10 88 9 81Q9 73 15 73ZM68 84L80 79Q90 78 87 86Q81 94 69 94Q63 92 68 84Z"/><path fill="#0260a7" d="M13 40Q13 26 26 25L72 24Q86 24 87 39L86 63Q86 76 73 76L27 77Q13 77 13 65Z"/><g fill="#fff9e9"><ellipse cx="56" cy="45" rx="5.6" ry="6.8"/><ellipse cx="71" cy="45" rx="5.6" ry="6.8"/></g><g fill="#143d60"><circle cx="59" cy="45" r="2.6"/><circle cx="74" cy="45" r="2.6"/></g></g></svg></div><div><h1>长白山旅行手册</h1></div></a><div id="switch"></div><nav class="jump" aria-label="攻略导航"><button data-jump="1">互动地图</button><button data-jump="0">交通路线</button><button data-jump="2">门票预约</button><button data-jump="3">行前准备</button></nav></div></header>
 <div class="hero"><svg viewBox="0 0 1560 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
 <linearGradient id="winter" x2=".2" y2="1"><stop stop-color="#aeddea"/><stop offset="1" stop-color="#f6f6e9"/></linearGradient>
 <linearGradient id="haze"><stop stop-color="#e4f4f6"/><stop offset=".36" stop-color="#e4f4f6" stop-opacity=".95"/><stop offset=".6" stop-color="#e4f4f6" stop-opacity="0"/></linearGradient>
@@ -1055,7 +1055,7 @@ const ds=a=>a[0]+' km · '+dur(a[1]),gateFor=n=>n?northGate:westGate[s.entry],si
 function hotelsMenu(v){return names.map((name,i)=>`<option value="${i}" ${i===v?'selected':''}>${name}</option>`).join('')}
 function chooseBase(i,move=false){base=i;last[sideOf(i)]=i;if(move)moved=true;if(!moved)first=i;if(page===0)ticketSide=sideOf(base);if(base===first)moved=false}
 function makeHomes(){
- $('switch').innerHTML=tabs(['两坡总览','西坡','北坡'],'region',page)
+ $('switch').innerHTML=tabs(['总览','西坡','北坡'],'region',page)
  document.querySelector('.hero h2').innerHTML=['长白山','长白山西坡','长白山北坡'][page]+' <small>冬季攻略</small>'
  $('homes').innerHTML='<div class="hhd"><b>选择住处</b>'+btn('stayinfo','对比住处',null,'bare')+'</div>'+names.map((name,i)=>btn('home:'+i,`<strong>${name}</strong><small>¥${rooms[i]} / 间夜</small>`,i===base,'ha')).join('')
 }
@@ -1474,18 +1474,21 @@ function terrain(section){
  fitMap()
  document.body.dataset.weather=weather
 }
+const ticketSkin=document.createElement('style');ticketSkin.textContent='#tickets .tickets4,#tickets .tickets4:has(section:nth-child(4)){grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}\n#tickets .tickets4 section:first-child{grid-row:auto!important}\n#tickets .tickets4 section{padding:13px 17px 17px!important;background:#eaf5f4;border:1px solid #a7c4bc;border-radius:13px}\n#tickets .tickets4 section:nth-child(2){background:#f4f6ed}\n#tickets .tickets4 section:nth-child(3){background:#fff0df}\n#tickets .tickets4 section:before,#tickets .tickets4 section:after{top:38px;height:18px}\n#tickets .tickets4 h3{font-family:Georgia,STSong,serif;font-size:17px;gap:7px;padding-bottom:5px;color:#203f50}\n#tickets .tickets4 h3 svg{height:33px}\n#tickets .tickets4 .spot4{font-size:15px;gap:5px;padding:12px 0 0;grid-template-columns:1fr auto}\n#tickets .spot4+.spot4{margin-top:9px;border-top:1px dashed #c4d2cd}\n#tickets .spot4 strong{color:#11665f}\n';root.append(ticketSkin)
 function fitMap(){
  const el=document.querySelector('.panorama .stage')
  if(!el)return
+ el.parentNode.style.setProperty('--mapLimit',zoom5>1?'88vh':'none')
  const w=el.parentNode.clientWidth
- el.style.width=(zoom5===0?w:Math.max(1050,w)*zoom5)+'px'
+ el.style.width=zoom5<=1?'100%':Math.max(1050,w)*zoom5+'px'
+ el.parentNode.style.overflow=zoom5<=1?'clip':'auto'
 }
 addEventListener('resize',fitMap)
 let layer=0
 function paint(){
  document.body.dataset.page=page
  const old=document.querySelector('.panorama .art'),sy=old?.scrollTop||0;const offset=document.querySelector('.panorama .art')?.scrollLeft||0;const same=$('diagram').dataset.side===String(page);$('diagram').dataset.side=page
- $('switch').innerHTML=tabs(['两坡总览','西坡','北坡'],'region',page)
+ $('switch').innerHTML=tabs(['总览','西坡','北坡'],'region',page)
  $('overview').innerHTML=page?'':'<div class="pl"></div>'
  $('workspace').classList.add('scenic')
  $('travel').innerHTML='';$('diagram').innerHTML='';$('journey').innerHTML=''
@@ -1512,7 +1515,7 @@ function intercept(k,i,n){
  case 'season4':weather=i;break
  case 'scale5':{
  const a=document.querySelector('.panorama .art'),m=(a.scrollLeft+a.clientWidth/2)/a.scrollWidth,v=(a.scrollTop+a.clientHeight/2)/a.scrollHeight
- zoom5=i===1?0:i===2?(zoom5?Math.min(2,zoom5+.25):1):zoom5<=1?0:zoom5-.25
+ zoom5=i===1?0:i===2?(zoom5?Math.min(2,zoom5+.25):1.25):zoom5<=1?0:zoom5-.25
  fitMap();a.scrollLeft=m*a.scrollWidth-a.clientWidth/2;a.scrollTop=v*a.scrollHeight-a.clientHeight/2;return true}
  case 'region':region(i);return true
  case 'go':s.go=i;travelN();return true
