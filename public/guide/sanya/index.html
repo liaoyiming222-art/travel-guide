@@ -27,7 +27,7 @@ const maps=[
 '100 188 南山北站 r;320 145 天涯海角站 r;488 126 凤凰机场站 r;665 126 三亚站 r;844 175 亚龙湾站 r;280 289 西线·三亚湾 a1;625 406 市区·大东海 a2;823 388 亚龙湾 a3;1035 143 海棠湾 a4;375 365 肖旗港 p;342 503 西岛 i;946 302 后海码头 p;1080 410 蜈支洲岛 i;475 230 凤凰机场 f',
 '0r1r2r3r4 0-5-13-6-7-8 2-13 3-6 4-7 5-9s10 8-11s12'],
 ['M0 440 Q130 500 230 385 T440 385 Q580 465 660 358 Q780 315 860 385 T1200 580',
-'105 361 0 m;297 309 1 t;492 284 2 h;615 380 3 m;710 520 4 i;1010 420 5 u;275 128 南山北站 r;530 151 天涯海角站 r;790 221 凤凰机场 f;760 325 肖旗港 p;965 280 海坡 b;1105 211 海月广场 b;775 125 凤凰机场站 r;1010 125 三亚站 r',
+'105 361 0 m;297 309 1 t;492 284 2 h;600 390 3 m;710 520 4 i;1010 420 5 u;275 128 南山北站 r;530 151 天涯海角站 r;790 221 凤凰机场 f;758 325 肖旗港 p;955 309 海坡 b;1105 229 海月广场 b;775 125 凤凰机场站 r;1010 125 三亚站 r',
 '6r7r8 6-1-0 1-2-3-9-10-5-11 7-2 8-10 9s4'],
 ['M0 310 Q240 260 365 380 L403 510 Q480 608 596 529 Q632 458 703 508 T820 488 Q845 358 1015 414 L1200 486',
 '928 356 6 u;733 478 7 m;326 360 8 y;537 421 9 m;780 118 10 h;410 141 三亚站 r;157 205 凤凰机场 f;755 281 大东海商圈 b',
@@ -77,20 +77,57 @@ $('#prep').hidden=!!j
 $('#tickets').hidden=j!==4
 $('#newtickets').hidden=j===4
 $('#newtickets').innerHTML='<h3>门票预约</h3>'+ranges[j].map(n=>'<div class="line"><button onclick="info('+n+')">'+data[n][1]+'</button><strong>'+fees[n]+'</strong><small>'+notes[n]+'</small></div>').join('')
-$('#sample').textContent='住宿代表点样本 · 未核实的距离、时长留空';$('#sample').title=badgeNotes[j]||''
+$('#sample').textContent='百度地图 · 从住宿区域代表点出发';$('#sample').title=badgeNotes[j]?.[saved[j]]||''
 }
 // Samples are for representative locations, not all hotels in a district.
-const routeSamples={
-  1:{10:{8:'约6 km · 15分',1:'约20分',3:'约20分',5:'步行约14分'},11:{9:'约25–30分'}},
-  2:{7:{6:'约16.9 km · 33分',5:'约11.6 km · 23分',3:'约4 km',4:'约21分'}},
-  3:{3:{5:'约31.8 km · 33分',2:'约8.8 km · 16分'},4:{2:'约10.3 km · 19分'}},
-  4:{5:{8:'约20.8 km · 26分',2:'约1.1 km · 7分',3:'约3.3 km · 4分'},6:{4:'约43 km · 50分',7:'步行约10分'}}
-};
-
-const badgeNotes={1:'海坡：海居铂尔曼公开资料；海月广场：市区至码头旅游局样本',2:'大东海：珠江花园周边交通及片区样本',3:'博后村、滨海酒店分别采用代表住处样本',4:'海棠湾：君悦、后海片区代表样本'};
+// 百度地图推荐路线，2026-12-21。住宿节点 -> 目的地节点 -> [公里, 分钟, 可选步行标记]。
+// 肖旗港取西岛售票处，大东海取大东海广场，亚龙湾取公共沙滩，亚特兰蒂斯取水世界，后海码头取蜈支洲岛码头。
+const routeSamples={"1": {"10": {"0": [38.5, 46],
+"1": [30.9, 38],
+"2": [14.8, 28],
+"3": [14.5, 26],
+"5": [1.2, 5],
+"8": [7.1, 17],
+"9": [11.1, 21],
+"13": [7.3, 19]}, "11": {"0": [49.5, 61],
+"1": [37.3, 54],
+"2": [21.2, 44],
+"3": [20.9, 42],
+"5": [7, 15],
+"8": [13.5, 33],
+"9": [16, 32],
+"13": [5.8, 21]}}, "2": {"7": {"1": [5.1, 14],
+"2": [5.9, 15],
+"0": [0.1, 2, "walk"],
+"3": [3, 10],
+"4": [9.8, 24],
+"5": [10.9, 30],
+"6": [19.6, 45]}}, "3": {"3": {"0": [6.1, 13],
+"1": [2.3, 7],
+"2": [8.7, 18],
+"5": [26, 49]}, "4": {"0": [3.4, 9],
+"1": [3.3, 7],
+"2": [10.3, 19],
+"5": [34.5, 46]}}, "4": {"5": {"1": [15.3, 29],
+"2": [1.4, 6],
+"3": [3.9, 12],
+"4": [43.2, 55],
+"7": [13.2, 23],
+"8": [20.9, 33]}, "6": {"1": [0.25, 4, "walk"],
+"2": [13.3, 28],
+"3": [15.9, 33],
+"4": [44.1, 62],
+"7": [1.2, 17, "walk"],
+"8": [19.9, 34]}}};
+const badgeNotes={1:{10:'海居铂尔曼',11:'海月广场'},2:{7:'珠江花园酒店'},3:{3:'博后村',4:'亚龙湾希尔顿'},4:{5:'海棠湾君悦',6:'后海村渔村东巷停车场'}};
+function routeLabel(sample){
+ if(!sample)return ''
+ const [km,min,mode]=sample
+ return (mode?'步行 ':'')+(km<1?Math.round(km*1000)+'米':km+' km')+' · 约'+min+'分'
+}
 function badges(j,h,i){
  let fixed=j===0?{10:'船程约10–15分',12:'船程约20分'}:j===1?{4:'船程约10–15分'}:j===4?{0:'船程约20分'}:{};
- return fixed[i]||routeSamples[j]?.[h]?.[i]||'';
+ return fixed[i]||routeLabel(routeSamples[j]?.[h]?.[i]);
 }
 let season=0,stay=5,region=4
 function weather(t){season=t;draw(region)}
@@ -139,9 +176,9 @@ for(let e of edges.split(' ')){let [a,...rest]=e.split(/([-rs])/);while(rest.len
 }
 if(j==3&&a==4&&b==2)d='M409 415 Q230 365 240 132';
 if(j==4&&a==5&&b==1)d='M366 215 C510 275 510 362 470 461';
-let hot=j>0&&(a==home||b==home)&&k=='-';
-s+=`<g fill="none"><path stroke="white"  stroke-width="10" d="${d}"/><path stroke="${hot?'#db6927':k=='s'?'#217bc2':k=='r'?'#254563':'#137769'}" stroke-width="${k=='r'?9:5}" stroke-dasharray="${k=='s'?'10 7':'none'}" d="${d}"/>${k=='r'?'<path stroke="white" stroke-width="5" stroke-dasharray="6 6" d="'+d+'"/>':''}</g>`;a=b}}
-pts.forEach(([x,y,n,k],i)=>{let a=data[n],title=a?a[1]:n,icon=a?art[n]:icons[k],w=Math.max(k=="b"?160:115,title.length*18+(icon?76:34)),h=a||k=="b"?66:44,act=a?'info('+n+')':k[0]=='a'?'draw('+k[1]+')':k=='b'?'draw('+j+','+i+')':'',blue=k[0]=='a',orange=k=='b',color=blue||i==home?'white':orange?'#a04b19':'#153e53',badge=badges(j,home,i),bw=Math.min(w,Math.max(70,[...badge].reduce((v,c)=>v+(c.charCodeAt(0)>127?12:7),16))),aria=title+(badge?'，'+badge:'')
+let walking=routeSamples[j]?.[home]?.[b]?.[2]==='walk'&&a==home;let hot=j>0&&(a==home||b==home)&&k=='-';
+s+=`<g fill="none"><path stroke="white"  stroke-width="10" d="${d}"/><path stroke="${hot?'#db6927':k=='s'?'#217bc2':k=='r'?'#254563':'#137769'}" stroke-width="${k=='r'?9:5}" stroke-dasharray="${k=='s'?'10 7':walking?'4 4':'none'}" d="${d}"/>${k=='r'?'<path stroke="white" stroke-width="5" stroke-dasharray="6 6" d="'+d+'"/>':''}</g>`;a=b}}
+pts.forEach(([x,y,n,k],i)=>{let a=data[n],title=a?a[1]:n,icon=a?art[n]:icons[k],w=Math.max(k=="b"?160:115,title.length*18+(icon?76:34)),h=a||k=="b"?66:44,act=a?'info('+n+')':k[0]=='a'?'draw('+k[1]+')':k=='b'?'draw('+j+','+i+')':'',blue=k[0]=='a',orange=k=='b',color=blue||i==home?'white':orange?'#a04b19':'#153e53',badge=badges(j,home,i),bw=Math.min(146,Math.max(70,[...badge].reduce((v,c)=>v+(c.charCodeAt(0)>127?12:7),16))),aria=title+(badge?'，'+badge:'')
 s+=`<g transform="translate(${x} ${y})" ${act?'onclick="'+act+'"':''} aria-label="${aria}" text-anchor="middle"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="15" stroke="${orange?'#dc7b33':blue?'white':k=='f'?'#4289ba':k=='r'?'#536f8e':'#8db9b4'}" stroke-width="2" fill="${blue?'#195875':i==home?'#b85219':orange?'#fff0ce':'#fffef8'}"/>${icon?'<g transform="translate('+(-w/2+31)+' 0)" stroke="#225160" stroke-width="1.7" stroke-linejoin="round">'+icon+'</g>':''}<text x="${icon?22:0}" y="${h==66?-3:6}" font-weight="bold" font-size="17" fill="${color}">${title}</text>${orange?'<text y="20" fill="'+color+'" font-size="15">'+prices[j][i]+'</text>':''}${a?'<text x="'+(icon?22:0)+'" y="19" font-size="14" fill="#477074">'+a[2].split('，')[0]+'</text>':''}${badge?'<rect x="'+(-bw/2)+'" y="'+(h/2+2)+'" width="'+bw+'" height="21" rx="6" fill="'+(k==='i'?'#176c9f':'#11675e')+'"/><text y="'+(h/2+16)+'" font-size="12" fill="white">'+badge+'</text>':''}</g>`})
 s+='<g transform="translate(56 60)" fill="#225563"><text x="-6" y="-18">N</text><path d="M0-11L-10 21 0 14 10 21Z"/></g><text x="'+(j==4?1010:135)+'" y="593" fill="#126885" letter-spacing="14" font-size="19">南海</text>'
 if(j){
