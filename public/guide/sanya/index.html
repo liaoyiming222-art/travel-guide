@@ -5,11 +5,34 @@ body{background-color:#fffaf0;background-image:linear-gradient(#d8c89c21 1px,tra
 nav{padding:4px;border-radius:30px;background:#f0eee3;gap:1px}button.on{background:#165974;box-shadow:0 3px 6px #22516024}article{box-shadow:0 6px 17px #12425314;border:3px solid white}g[onclick]>rect:first-child{opacity:1}g[onclick]:hover>rect{stroke:#ec8d46;stroke-width:3}footer{font-weight:500}button{font-weight:600}b{letter-spacing:2px} @media(max-width:700px){nav{flex-wrap:nowrap;overflow:auto;max-width:100%}button{white-space:nowrap}article>svg{min-width:880px}}
 #zoom{display:none}@media(max-width:900px){#zoom{display:block;border:1px solid #b6ccbc;background:white;margin-left:auto}article.fit svg{min-width:0}nav{order:3;width:100%;justify-content:space-around}nav button{font-size:clamp(11px,3.2vw,15px);padding:8px 4px}b{font-size:21px}}@media print{#zoom{display:none}}[hidden]{display:none!important}section{background:#fffef9;border:1px solid #dedfce;border-radius:22px;padding:20px;margin:16px 0}h3{margin:0;color:#164665}aside,.bar,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.bar{margin:12px 0}.bar button{font-size:14px;background:#ebece2;margin:2px}.bar .on{background:#176c73}small{color:#526d72}.line{padding:16px 0 6px;border-top:1px dashed #c4d2cd;margin-top:12px}.line strong{color:#11665f}dialog img{width:100%;border-radius:16px;max-height:280px;object-fit:cover}dialog{width:460px}dialog h2{font-size:21px;margin:10px 0 16px}dialog p{margin:9px 0}#island svg{width:100%;min-width:720px}#island{overflow:auto}#island button{background:#e2eee9}.rail{display:flex;align-items:center;gap:18px;margin:18px 0 8px;font-weight:bold}.rail span{flex:1;text-align:center;color:#1b6381;font-size:14px;border-bottom:3px solid;padding:6px} @media(max-width:650px){section{padding:13px;font-size:14px}.bar button{font-size:12px;padding:7px}.line{gap:5px}.line small{width:100%}.rail{gap:6px}.rail span{font-size:12px}footer{gap:9px;font-size:12px}}
 #locals[hidden]{display:none}#locals button,#tools>button{background:#fff1d9;color:#854111}.strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:20px 0}.strip b{font:600 15px sans-serif;background:#e3f4eb;border-radius:12px;padding:12px}.strip{gap:0}.strip small{padding:6px 10px;border-bottom:3px solid #238577;margin:0 7px}.strip b+b{margin-left:15px;position:relative}.strip b+b:before{position:absolute;left:-15px;width:15px;content:"";border-top:3px solid #238577}.strip small{color:#196787;font-weight:bold}#newtickets button{padding:0;font-weight:600}#prep p{margin:8px 0;font-size:15px}#more>aside{margin-bottom:12px}.bar h3{font-size:17px}footer{margin-top:10px}.line small{max-width:100%}#tools{justify-content:flex-start}#tools>div:first-of-type{margin-left:auto}@media(max-width:640px){#tools{gap:5px}#tools>div:first-of-type{margin:0}#tools h3{font-size:15px}.bar button{font-size:12px}#locals{display:flex}article:not(.fit)>svg{min-width:1060px}}header .brand{color:inherit;text-decoration:none}header .brand:hover{color:#176765}#tools{display:flex;align-items:center;gap:12px}#tools #locals{display:flex;align-items:center;gap:3px;margin:0}#locals button[aria-pressed=true]{background:#a7501b;color:white}#tools #seasons{display:flex;margin-left:auto;gap:3px}#tools button{white-space:nowrap;margin:0}#tools h3{white-space:nowrap}article{position:relative}#photo{position:sticky;float:right;margin:10px;right:10px;top:10px}#tools button:focus-visible,.brand:focus-visible{outline:3px solid #ea9353}
-@media(max-width:900px){#tools{gap:6px}#tools button{padding:8px;font-size:12px}#tools #locals{order:3;flex-wrap:wrap}#tools:has(#locals:not([hidden])) #locals{width:100%}}
+@media(max-width:900px){#tools{gap:6px}#tools button{padding:8px;font-size:12px}}
 @media(max-width:370px){#tools button{padding:7px 5px;font-size:11px}#tools h3{font-size:14px}}
-.shortmonth{display:none}@media(max-width:500px){.longmonth{display:none}.shortmonth{display:inline}}</style><main><header><a class="brand" href="../../index.html" title="返回全部目的地" aria-label="三亚旅行手册，返回全部目的地"><b><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="1" y="1" width="98" height="98" rx="20" fill="#fcefd5"/><g transform="rotate(-13 50 49)"><path d="M36 30V16Q36 11 41 11H61Q66 11 66 16V30" stroke="#075ea5" fill="none" stroke-width="8" stroke-linecap="round"/><path d="M32 69L21 80M64 68L72 85" stroke="#ed782d" stroke-width="8" stroke-linecap="round"/><path fill="#f87921" d="M23 77Q32 81 28 87C24 92 10 88 9 81Q9 73 15 73ZM68 84L80 79Q90 78 87 86Q81 94 69 94Q63 92 68 84Z"/><path fill="#0260a7" d="M13 40Q13 26 26 25L72 24Q86 24 87 39L86 63Q86 76 73 76L27 77Q13 77 13 65Z"/><g fill="#fff9e9"><ellipse cx="56" cy="45" rx="5.6" ry="6.8"/><ellipse cx="71" cy="45" rx="5.6" ry="6.8"/></g><g fill="#143d60"><circle cx="59" cy="45" r="2.6"/><circle cx="74" cy="45" r="2.6"/></g></g></svg>
- 三亚旅行手册</b></a><nav></nav><button id="zoom" onclick="this.textContent=document.querySelector('article').classList.toggle('fit')?'放大':'全图'">全图</button></header><div id="tools" class="bar"><h3>互动地图</h3><div id="locals"></div><div id="seasons"><button id="dry" onclick="weather(0)">旱季 · 11<span class="longmonth">月至次年</span><span class="shortmonth">–</span>4月</button><button id="wet" onclick="weather(1)">雨季 · 5–10月</button></div></div><article></article><footer><span><i></i>公路</span><span><i style="border:2px solid #254563;height:8px;background:repeating-linear-gradient(90deg,#254563 0 3px,transparent 3px 8px)"></i>铁路</span><span><i style="border-top:4px dashed #217bc2"></i>客船</span><span id="key"></span></footer><section id="prep"><h3>行前准备</h3><p>上岛前确认出发码头、停止检票和返程末班船，候船时间另留。</p><p>海边按现场开放泳区活动。雨季出发前查海况和景区公告。</p><p>带好实名购票证件。水世界购票前另查设施身高限制。</p></section><footer id="guideLegend" hidden></footer><div id="more"><aside><small id="climate"></small><small id="sample">区域样本距离与价格</small></aside>
-<section><aside><h3>交通路线</h3><small>上海出发 · 直飞</small></aside><div class="rail">上海浦东<span>约 3 小时 35 分 · ¥720 起</span>三亚凤凰机场</div><small>南航 2027 年 1 月 2 日单程样本</small></section>
+.shortmonth{display:none}@media(max-width:500px){.longmonth{display:none}.shortmonth{display:inline}}</style><style>
+#prep,#more section{border:1.5px solid #496575;border-radius:19px;background:#fffdf2;box-shadow:2px 4px #304e5714}
+#prep h3,#more h3,#tools h3,.flight b,.stub b{display:flex;align-items:center;gap:7px;color:#203f50;font-family:Georgia,STSong,serif}
+#more h3{font-size:22px;margin:0}#more aside{justify-content:flex-start;gap:16px;flex-wrap:wrap}
+#prep h3 svg,#more h3 svg,#tools h3 svg,.flight svg,.stub svg{width:36px;height:33px}
+h3 .ink{position:relative}h3 .ink svg:last-child{position:absolute;top:94%;left:0;width:100%!important;height:9px!important}
+#more aside>svg{width:158px;margin-left:auto}
+.flight{display:flex;align-items:center;gap:26px;background:#edf4ec;padding:16px;margin:20px 0 8px;border-block:1px dashed #95aaa6}
+.flight b{color:#155e89;border-right:1px solid #cddad4;padding-right:24px}.flight .rail{flex:1;margin:0}
+.rail span{position:relative}.rail span:before,.rail span:after{content:'';position:absolute;bottom:-7px;left:-5px;width:10px;height:10px;background:white;border:2px solid;border-radius:50%}.rail span:after{left:auto;right:-5px}
+.stubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px;margin-top:22px}
+.stub{padding:13px 17px 17px;border-radius:13px;background:#eaf5f4;border:1px solid #a7c4bc;position:relative}
+.stub:nth-child(2){background:#f4f6ed}.stub:nth-child(3){background:#fff0df}
+.stub:before,.stub:after{content:'';position:absolute;top:38px;width:9px;height:18px;border-radius:0 12px 12px 0;border:1px solid #a7c4bc;border-left:none;background:#fffdf2;left:-1px}.stub:after{left:auto;right:-1px;transform:rotate(180deg)}
+.stub .line{display:grid;grid-template-columns:1fr auto;gap:5px;font-size:15px;padding:12px 0 0;margin-top:9px;font-weight:600}.stub .line:first-of-type{margin-top:5px}.stub button{text-align:left;white-space:normal}.stub small{grid-column:1/-1;font-weight:400;line-height:1.55}
+@media(max-width:700px){#more aside>svg{display:block;width:clamp(86px,22vw,146px);height:auto}
+#more section:has(.flight)>aside{display:grid;grid-template-columns:max-content 1fr auto}
+@media(max-width:470px){#more section:has(.flight)>aside{grid-template-columns:1fr auto;row-gap:10px}#more section:has(.flight)>aside>svg{grid-column:2;grid-row:1;width:clamp(82px,28vw,128px)}#more section:has(.flight)>aside small{grid-column:1/-1}}.flight{display:block;padding:9px}.flight b{border:0}.flight .rail{font-size:12px;margin:6px 0;gap:10px}.flight span{font-size:11px}#more aside{gap:10px}#tools h3>svg{width:22px}#tools h3{gap:3px}}
+</style><main><style>
+#prep h3{margin:0 0 16px;font-size:22px}
+#tools h3,#tools #locals,#tools #seasons{flex:none}
+#tools #locals[hidden]{display:none}
+#tools.compact #locals{order:3;width:100%;flex-wrap:wrap}
+</style><header><a class="brand" href="../../index.html" title="返回全部目的地" aria-label="三亚旅行手册，返回全部目的地"><b><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="1" y="1" width="98" height="98" rx="20" fill="#fcefd5"/><g transform="rotate(-13 50 49)"><path d="M36 30V16Q36 11 41 11H61Q66 11 66 16V30" stroke="#075ea5" fill="none" stroke-width="8" stroke-linecap="round"/><path d="M32 69L21 80M64 68L72 85" stroke="#ed782d" stroke-width="8" stroke-linecap="round"/><path fill="#f87921" d="M23 77Q32 81 28 87C24 92 10 88 9 81Q9 73 15 73ZM68 84L80 79Q90 78 87 86Q81 94 69 94Q63 92 68 84Z"/><path fill="#0260a7" d="M13 40Q13 26 26 25L72 24Q86 24 87 39L86 63Q86 76 73 76L27 77Q13 77 13 65Z"/><g fill="#fff9e9"><ellipse cx="56" cy="45" rx="5.6" ry="6.8"/><ellipse cx="71" cy="45" rx="5.6" ry="6.8"/></g><g fill="#143d60"><circle cx="59" cy="45" r="2.6"/><circle cx="74" cy="45" r="2.6"/></g></g></svg>
+ 三亚旅行手册</b></a><nav></nav><button id="zoom" onclick="this.textContent=document.querySelector('article').classList.toggle('fit')?'放大':'全图'">全图</button></header><div id="tools" class="bar"><h3>互动地图</h3><div id="locals"></div><div id="seasons"><button id="dry" onclick="weather(0)">旱季 · 11-4月</button><button id="wet" onclick="weather(1)">雨季 · 5-10月</button></div></div><article></article><footer><span><i></i>公路</span><span><i style="border:2px solid #254563;height:8px;background:repeating-linear-gradient(90deg,#254563 0 3px,transparent 3px 8px)"></i>铁路</span><span><i style="border-top:4px dashed #217bc2"></i>客船</span><span id="key"></span></footer><section id="prep"><h3>行前准备</h3><p>上岛前确认出发码头、停止检票和返程末班船，候船时间另留。</p><p>海边按现场开放泳区活动。雨季出发前查海况和景区公告。</p><p>带好实名购票证件。水世界购票前另查设施身高限制。</p></section><footer id="guideLegend" hidden></footer><div id="more"><aside><small id="climate"></small></aside>
+<section><aside><h3>交通路线</h3><small>上海出发 · 直飞</small></aside><div class="flight"><b>直飞</b><div class="rail">上海浦东<span>约 3 小时 35 分 · ¥720 起</span>三亚凤凰机场</div></div><small>南航 2027 年 1 月 2 日单程样本</small></section>
 <section id="newtickets"></section><section id="tickets"><aside><h3>门票预约</h3><small>成人起价样本 · 按出行日期核价</small></aside>
 <div class="line">蜈支洲岛 · 门船票<strong>¥133 起</strong><small>景区官网实名购票 · 上岛 08:00–16:00，船班按当天公告</small></div>
 <div class="line">后海村 · 皇后湾<strong>村落游览</strong><small>村口步行至海边，课程另计</small></div>
@@ -96,8 +119,8 @@ function update(j){controls(j);$('#more').hidden=!j;
 $('#prep').hidden=!!j
 $('#tickets').hidden=j!==4
 $('#newtickets').hidden=j===4
-$('#newtickets').innerHTML='<h3>门票预约</h3>'+ranges[j].map(n=>'<div class="line"><button onclick="info('+n+')">'+data[n][1]+'</button><strong>'+fees[n]+'</strong><small>'+notes[n]+'</small></div>').join('')
-$('#sample').textContent='百度地图 · 从住宿区域代表点出发';$('#sample').title=badgeNotes[j]?.[saved[j]]||''
+$('#newtickets').innerHTML='<h3>门票预约</h3>'+ranges[j].map(n=>'<div class="line"><button onclick="info('+n+')">'+data[n][1]+'</button><strong>'+fees[n]+'</strong><small>'+notes[n]+'</small></div>').join('');ticketsArt(j)
+
 }
 // Samples are for representative locations, not all hotels in a district.
 // 百度地图推荐路线，2026-12-21。住宿节点 -> 目的地节点 -> [公里, 分钟, 可选步行标记]。
@@ -228,6 +251,53 @@ function openArea(){
  const j=Math.max(0,areas.indexOf(a))
  draw(j,-1,submaps[id]?.j===j?id:'',true)
 }
+const sketch=(v,body)=>'<svg aria-hidden="true" viewBox="0 0 '+v+'" fill="none" stroke="#244759" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+body+'</svg>'
+const swash=sketch('140 12','<path d="M3 8Q52 1 136 5M36 10Q61 7 108 8" stroke="#e59452" stroke-width="3"/>')
+const glyph={
+map:sketch('58 52','<path d="M4 14l16-6 14 6 18-6v34l-17 6-15-6-16 5Z" fill="#ffefc9"/><path d="M20 8v34l15 6-1-34Z" fill="#85c7b5"/><path stroke-dasharray="3 4" d="M10 37q3-17 13-10t21 7"/><path d="M37 29Q17 6 35 3q21 1 2 26Z" fill="#ea7753"/><circle cx="36" cy="12" r="4" fill="#fff7eb"/>'),
+plane:sketch('56 52','<path d="M6 20l6-4 14 3L42 6Q53 2 49 12L34 26l3 15-5 4-8-13-10 7v7l-4 2-4-9-3-5 4-3 6 1 7-7Z" fill="#b1dfed"/><path d="M19 26l6-6M5 40l7-6M25 32l9-7"/><path d="M37 10l4 5 5-5-4-4Z" fill="#ee9956"/>'),
+change:sketch('56 52','<circle cx="28" cy="26" r="22" fill="#b0ded2"/><path d="M13 21h29l-8-8m8 17H13l8 8" stroke-width="3.5"/>'),
+train:sketch('56 52','<rect x="10" y="4" width="36" height="37" rx="9" fill="#f8b964"/><path d="M11 27h34v5H11Z" fill="#fff9e8" stroke="none"/><rect x="15" y="11" width="26" height="13" rx="3" fill="#e0f5fb"/><path d="M28 12v11M18 41l-6 8m26-8 6 8M17 46h22"/><circle cx="18" cy="34" r="3" fill="white"/><circle cx="38" cy="34" r="3" fill="white"/>'),
+ticket:sketch('58 52','<g transform="rotate(-18 29 26)"><path fill="#f8bb74" d="M4 10h50v11a5 5 0 0 0 0 10v11H4V31a5 5 0 0 0 0-10Z"/><path stroke-dasharray="3 4" d="M40 11v30"/><path d="M22 16l3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z" fill="#fff7d9"/></g>'),
+trip:sketch('58 52','<g transform="rotate(-8 29 26)"><path d="M21 15V7h15v8" stroke-width="4"/><rect x="5" y="13" width="48" height="32" rx="6" fill="#f6b059"/><path d="M14 13v32m30-32v32" stroke-width="4"/><path d="M21 26l11-6 5 9-11 6Z" fill="#fff4db"/><circle cx="36" cy="36" r="4" fill="#5aafa0"/></g>'),
+paper:sketch('223 55','<path d="M3 33C30 56 92 41 77 21S40 54 106 41L174 18" stroke="#789696" stroke-dasharray="4 6"/><path d="M167 12L216 4 193 41 186 24Z" fill="#e2efe9"/><path d="M216 4L186 24l-3 12 9-6" fill="#84beb7"/>'),
+景区内:sketch('52 47','<circle cx="38" cy="12" r="8" fill="#ffba69"/><path d="M2 41L22 7l10 17 6-7 13 24Z" fill="#7db3db"/><path d="M13 23L22 7l9 16-6-2-3 3-4-3Z" fill="white"/>'),
+漂流:sketch('52 47','<path d="M3 25h46l-7 12H12Z" fill="#ffae55"/><path d="M10 15l28 22M6 12l2-4 9 4-4 6ZM3 40q6 6 12 0t12 0 12 0 10 0" fill="#71c7c0"/>'),
+滑雪:sketch('52 47','<path d="M9 41L33 5q7-6 8 2L17 43ZM37 41L12 5q-7-6-8 2L29 43Z" fill="#f88d6a"/><path d="M6 9l8-4M32 6l7 5M10 37l8 4M28 40l7-4"/>'),
+镇内:sketch('52 47','<path fill="#f6cf90" d="M10 19h32v23H10Z"/><path fill="#ee875d" d="M4 22L26 3l22 19Z"/><path fill="#8cbbbc" d="M20 42V27h12v15Z"/>'),
+周边:sketch('52 47','<path d="M18 4L6 23h6L2 36h31l-8-13h6Z" fill="#83c299"/><path d="M38 12L28 27h5l-7 10h24l-7-10h4Z" fill="#529e88"/><path d="M18 37v6m20-6v6"/>'),
+list:sketch('52 52','<rect x="9" y="7" width="34" height="41" rx="5" fill="#b2dfcf"/><rect x="18" y="3" width="16" height="9" rx="3" fill="#ffbc74"/><path d="M16 21l3 3 5-6m4 4h8M16 34l3 3 5-6m4 4h8"/>')}
+
+function titleArt(h,i){h.innerHTML=glyph[i]+'<span class="ink">'+h.textContent+swash+'</span>'}
+titleArt(document.querySelector('#prep h3'),'list')
+const toolsBar=document.querySelector('#tools')
+function fitTools(){
+ toolsBar.classList.remove('compact')
+ const parts=[...toolsBar.children].filter(e=>!e.hidden)
+ const size=parts.reduce((sum,e)=>sum+e.getBoundingClientRect().width,0)+(parts.length-1)*parseFloat(getComputedStyle(toolsBar).columnGap)
+ toolsBar.classList.toggle('compact',size>toolsBar.clientWidth)
+}
+new ResizeObserver(fitTools).observe(toolsBar)
+new MutationObserver(fitTools).observe(document.querySelector('#locals'),{attributes:true,childList:true})
+document.fonts.ready.then(fitTools)
+titleArt(document.querySelector('#tools h3'),'map')
+const flight=document.querySelector('.flight')
+titleArt(flight.previousElementSibling.querySelector('h3'),'trip')
+flight.previousElementSibling.insertAdjacentHTML('beforeend',glyph.paper)
+flight.querySelector('b').insertAdjacentHTML('afterbegin',glyph.plane)
+const sea=sketch('52 47','<circle cx="39" cy="10" r="7" fill="#ffc06b"/><path d="M8 31Q22 19 42 31Z" fill="#ffdc8a"/><path d="M23 26Q25 14 17 10M4 36q6 6 12 0t12 0t12 0t9 0"/><path d="M18 11Q7 2 3 17L18 11Q29 1 34 15Z" fill="#72c2a4"/>')
+function ticketsArt(j){
+ if(!j)return
+ const box=document.getElementById(j===4?'tickets':'newtickets')
+ if(box.querySelector('.stubs'))return
+ titleArt(box.querySelector('h3'),'ticket')
+ const rows=[...box.querySelectorAll('.line')]
+ const groups=[[],[['海岸风光',sea,0,3,5],['人文景区',glyph.镇内,1,2],['海岛',glyph.漂流,4]],[['海湾与帆船',sea,0,1,2],['山景与演艺',glyph.景区内,3,4]],[['海滩',sea,0],['森林公园',glyph.周边,1]],[['海岛与海湾',sea,0,1],['水上乐园与水族馆',glyph.漂流,2,3],['演艺与购物',glyph.镇内,4,5]]][j]
+ const grid=box.appendChild(document.createElement('div'));grid.className='stubs'
+ for(const [name,icon,...ids] of groups){
+ const card=grid.appendChild(document.createElement('div'));card.className='stub';card.innerHTML='<b>'+icon+name+'</b>';for(const i of ids)card.append(rows[i])}
+}
+
 addEventListener('hashchange',openArea)
 openArea()
 </script>
