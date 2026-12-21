@@ -67,19 +67,34 @@ const saved=[-1,10,7,4,5],ranges=[[],[0,1,2,3,4,5],[6,7,8,9,10],[11,12],[13,14,1
 const fees=['免费预约','¥108–129','街区开放','免费预约','¥92 起','公共海岸','公共沙滩','海岸观景','出海另计','免费预约','按场次购票','公共沙滩','¥130 起']
 const notes=['景区微信小程序 · 实名预约','南山景区官网 · 观光车往返另付 ¥30','黄龙街通海段','携程 · 实名预约','携程门船票 · 岛内车另付','海边步道','按开放泳区入水','遵守珊瑚保护区规定','登船点以订单为准','携程 · 园内车另计','宋城旅游 · 选择演出场次','从公共入口进入','携程 · 索桥、玻璃栈桥分项核票']
 const prices={1:{10:'¥404–795',11:'¥404–795'},2:{7:'¥521–2,370'},3:{3:'¥150–500/人',4:'¥1,249–2,159'},4:{5:'¥826–2,934',6:'¥103–297'}}
+
+// Transport is independent of attraction art and lodging selection.
+const transportStyles={
+ air:['#e0f3ff','#3686b6','#124f77','plane'],
+ rail:['#ecebff','#6969aa','#363c80','train'],
+ pier:['#d9f6ef','#298878','#11594f','ferry']
+}
+function transportCard(kind,title,x,y,w,sub=''){
+ const [bg,edge,ink,key]=transportStyles[kind],h=sub?74:46,size=sub?41:31
+ const icon=glyph[key].replace('<svg ',`<svg x="${-w/2+9}" y="${-size/2}" width="${size}" height="${size}" `)
+ return `<g data-transport="${kind}" transform="translate(${x} ${y})" text-anchor="middle">
+ <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="14" fill="${bg}" stroke="${edge}" stroke-width="2.2"/>
+ ${icon}<text x="${sub?23:18}" y="${sub?-5:6}" font-size="${sub?20:17}" fill="${ink}" font-weight="750">${title}</text>
+ ${sub?'<text x="23" y="21" font-size="16" fill="'+ink+'">'+sub+'</text>':''}</g>`
+}
 const submaps={
  xidao:{j:1,n:4,title:'西岛',coast:'M284 332Q228 226 363 186T622 149Q846 112 944 247T910 443Q834 483 687 470T468 506Q375 531 284 332Z M128 510Q174 462 242 497T256 577Q174 600 128 510Z',
  points:[[450,54,'肖旗港'],[452,191,'西岛码头'],[475,281,'游客中心'],[694,231,'珊瑚石墙',0],[858,307,'渔村',2],[961,415,'海上书房',8],[653,419,'女民兵展览馆',10],[200,538,'牛王岭',7]],
- paths:['s M450 54 L452 191','w M452 191 L475 281 Q587 216 694 231 T858 307 Q956 316 961 415','v M475 281 Q499 420 653 419','v M475 281 Q312 318 343 424 L200 538'],labels:[[535,119,'客船 10–15 分'],[334,360,'牛王岛车 ¥35'],[551,358,'环岛车 ¥60']]},
+ paths:['s M450 54 L452 191','w M452 191 L475 281 Q587 216 694 231 T858 307 Q956 316 961 415','v M475 281 Q499 420 653 419','v M475 281 Q312 318 343 424 L200 538'],labels:[[535,119,'客船 10–15 分'],[323,365,'牛王岭往返车 ¥35'],[315,412,'单程约 5 分'],[568,358,'环岛车 ¥60'],[847,175,'渔村 1 号线全程 5 km · 约 35 分']]},
  nanshan:{j:1,n:1,title:'南山',coast:'M-30 430Q206 298 402 393T795 361Q970 277 1230 345V-30H-30Z',
  points:[[759,76,'景区入口'],[745,198,'不二法门',2],[220,320,'南山寺',1],[472,270,'三十三观音堂',1],[851,515,'海上观音',1]],
- paths:['v M745 198 C562 79 268 159 220 320','w M759 76 L745 198 Q638 318 472 270 Q312 255 220 320','w M745 198 Q851 229 851 343 V515'],labels:[[456,137,'观光车往返 ¥30'],[851,372,'步行长堤']]},
+ paths:['v M745 198 C562 79 268 159 220 320','w M759 76 L745 198 Q638 318 472 270 Q312 255 220 320','w M745 198 Q851 229 851 343 V515','w M220 320 Q451 375 657 330 L851 343'],labels:[[456,137,'观光车往返 ¥30'],[498,346,'南山寺至海上观音 · 步行约 1 km'],[851,419,'普济桥 · 桥长 280 m']]},
  forest:{j:3,n:12,title:'森林公园',coast:'M-30 663Q190 604 358 623T752 574Q954 461 1230 577V-30H-30Z',
  points:[[139,493,'游客中心'],[333,341,'兰花谷',12],[570,453,'过江龙索桥',0],[775,388,'海棠站'],[850,211,'山顶公园',7],[1047,115,'沧海楼',1],[1054,291,'玻璃栈桥',0],[403,104,'红霞岭主峰',7]],
- paths:['v M139 493 C350 515 123 346 333 341 S376 501 570 453','w M570 453 Q685 468 775 388','v M775 388 C1028 360 632 266 850 211','w M1047 115 Q912 75 850 211 Q984 178 1054 291','w M333 341 C577 262 180 211 403 104'],labels:[[300,212,'登山道'],[659,319,'游览车'],[746,497,'索桥、栈桥分项核票']]},
+ paths:['v M139 493 C350 515 123 346 333 341 S376 501 570 453','w M570 453 Q685 468 775 388','v M775 388 C1028 360 632 266 850 211','w M1047 115 Q912 75 850 211 Q984 178 1054 291','w M333 341 C577 262 180 211 403 104'],labels:[[300,212,'登山道'],[915,352,'游览车'],[333,388,'谷内环形步道 1 km 以上'],[570,500,'索桥长 168 m'],[1054,244,'栈桥长 400 m'],[754,568,'索桥、栈桥分项核票']]},
  wuzhi:{j:4,n:13,title:'蜈支洲岛',coast:'M180 267Q183 146 354 148Q529 49 790 123Q1032 120 1051 292T904 496Q763 578 590 509Q386 547 306 431T180 267Z',
  points:[[238,242,'岛上码头'],[437,184,'情人桥',0],[654,116,'私人订制沙滩',11],[963,242,'情人岛',4],[874,460,'观日岩',0],[488,466,'海洋之星',7]],
- paths:['v M238 242 Q274 464 488 466 T874 460 Q1034 420 963 242 Q918 107 654 116 Q304 68 238 242','w M238 242 Q344 257 437 184 T654 116'],labels:[[592,350,'环岛观光车'],[586,572,'停靠点随票种变化']]}
+ paths:['v M238 242 Q274 464 488 466 T874 460 Q1034 420 963 242 Q918 107 654 116 Q304 68 238 242','w M238 242 Q344 257 437 184 T654 116 Q792 198 963 242'],labels:[[596,256,'码头至情人岛 · 步行约 1 km / 15 分'],[592,350,'环岛观光车 · 不下车约 25 分'],[586,572,'停靠点随票种变化']]}
 }
 let sub='',returnX=0
 function controls(j){
@@ -107,6 +122,7 @@ function renderGuide(d,base,rand){
  s+=`<g fill="none" stroke-linecap="round"><path d="${line}" stroke="white" stroke-width="10"/><path d="${line}" stroke="${k==='v'?'#137769':k==='s'?'#217bc2':'#99532b'}" stroke-width="5" stroke-dasharray="${k==='v'?'none':k==='s'?'14 9':'4 9'}"/></g>`
  }
  for(let [x,y,name,i] of d.points){
+ if(['肖旗港','西岛码头','岛上码头'].includes(name)){s+=transportCard('pier',name,x,y,136);continue}
  let w=name.length*18+(i==null?40:78)
  s+=`<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-25" width="${w}" height="50" rx="15" stroke="#78a79d" stroke-width="2" fill="#fffef8"/>${i==null?'':'<g stroke="#21465b" stroke-width="1.7" transform="translate('+(-w/2+29)+' 0)">'+art[i]+'</g>'}<text text-anchor="middle" font-weight="bold" font-size="17" fill="#153e53" x="${i==null?0:21}" y="6">${name}</text></g>`
  }
@@ -233,6 +249,13 @@ if(j==4&&a==5&&b==1)d='M366 215 C510 275 510 362 470 461';
 let walking=routeSamples[j]?.[home]?.[b]?.[2]==='walk'&&a==home;let hot=j>0&&(a==home||b==home)&&k=='-';
 s+=`<g fill="none"><path stroke="white"  stroke-width="10" d="${d}"/><path stroke="${hot?'#db6927':k=='s'?'#217bc2':k=='r'?'#254563':'#137769'}" stroke-width="${k=='r'?9:5}" stroke-dasharray="${k=='s'?'10 7':walking?'4 4':'none'}" d="${d}"/>${k=='r'?'<path stroke="white" stroke-width="5" stroke-dasharray="6 6" d="'+d+'"/>':''}</g>`;a=b}}
 pts.forEach(([x,y,n,k],i)=>{let a=data[n],title=a?a[1]:n,icon=a?art[n]:icons[k],w=Math.max(k=="b"?160:115,title.length*18+(icon?76:34)),h=a||k=="b"?66:44,act=a?'info('+n+')':k[0]=='a'?'draw('+k[1]+')':k=='b'?'draw('+j+','+i+')':'',blue=k[0]=='a',orange=k=='b',color=blue||i==home?'white':orange?'#a04b19':'#153e53',badge=badges(j,home,i),bw=Math.min(146,Math.max(70,[...badge].reduce((v,c)=>v+(c.charCodeAt(0)>127?12:7),16))),aria=title+(badge?'，'+badge:'')
+const transport=!a&&({r:'rail',f:'air',p:'pier'})[k]
+if(transport){
+ const width=Math.max(121,title.length*17+58)
+ s+='<g aria-label="'+aria+'">'+transportCard(transport,title,x,y,width)
+ if(badge)s+=`<g transform="translate(${x} ${y+25})"><rect x="${-bw/2}" width="${bw}" height="21" rx="6" fill="#11675e"/><text x="0" y="14" text-anchor="middle" font-size="12" fill="white">${badge}</text></g>`
+ s+='</g>';return
+}
 s+=`<g transform="translate(${x} ${y})" ${act?'onclick="'+act+'"':''} aria-label="${aria}" text-anchor="middle"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="15" stroke="${orange?'#dc7b33':blue?'white':k=='f'?'#4289ba':k=='r'?'#536f8e':'#8db9b4'}" stroke-width="2" fill="${blue?'#195875':i==home?'#b85219':orange?'#fff0ce':'#fffef8'}"/>${icon?'<g transform="translate('+(-w/2+31)+' 0)" stroke="#225160" stroke-width="1.7" stroke-linejoin="round">'+icon+'</g>':''}<text x="${icon?22:0}" y="${h==66?-3:6}" font-weight="bold" font-size="17" fill="${color}">${title}</text>${orange?'<text y="20" fill="'+color+'" font-size="15">'+prices[j][i]+'</text>':''}${a?'<text x="'+(icon?22:0)+'" y="19" font-size="14" fill="#477074">'+a[2].split('，')[0]+'</text>':''}${badge?'<rect x="'+(-bw/2)+'" y="'+(h/2+2)+'" width="'+bw+'" height="21" rx="6" fill="'+(k==='i'?'#176c9f':'#11675e')+'"/><text y="'+(h/2+16)+'" font-size="12" fill="white">'+badge+'</text>':''}</g>`})
 s+='<g transform="translate(56 60)" fill="#225563"><text x="-6" y="-18">N</text><path d="M0-11L-10 21 0 14 10 21Z"/></g><text x="'+(j==4?1010:135)+'" y="593" fill="#126885" letter-spacing="14" font-size="19">南海</text>'
 {
@@ -254,6 +277,7 @@ function openArea(){
 const sketch=(v,body)=>'<svg aria-hidden="true" viewBox="0 0 '+v+'" fill="none" stroke="#244759" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+body+'</svg>'
 const swash=sketch('140 12','<path d="M3 8Q52 1 136 5M36 10Q61 7 108 8" stroke="#e59452" stroke-width="3"/>')
 const glyph={
+ferry:sketch('56 52','<path d="M13 27V13h30v14M23 13V6h10v7" fill="#fff7d8"/><path fill="#51b8b0" d="M4 28l24-7 24 7-10 14H14Z"/><path d="M28 22v15M17 17h6m10 0h6M4 44q6 6 12 0t12 0t12 0t12 0" stroke-width="3"/>'),
 map:sketch('58 52','<path d="M4 14l16-6 14 6 18-6v34l-17 6-15-6-16 5Z" fill="#ffefc9"/><path d="M20 8v34l15 6-1-34Z" fill="#85c7b5"/><path stroke-dasharray="3 4" d="M10 37q3-17 13-10t21 7"/><path d="M37 29Q17 6 35 3q21 1 2 26Z" fill="#ea7753"/><circle cx="36" cy="12" r="4" fill="#fff7eb"/>'),
 plane:sketch('56 52','<path d="M6 20l6-4 14 3L42 6Q53 2 49 12L34 26l3 15-5 4-8-13-10 7v7l-4 2-4-9-3-5 4-3 6 1 7-7Z" fill="#b1dfed"/><path d="M19 26l6-6M5 40l7-6M25 32l9-7"/><path d="M37 10l4 5 5-5-4-4Z" fill="#ee9956"/>'),
 change:sketch('56 52','<circle cx="28" cy="26" r="22" fill="#b0ded2"/><path d="M13 21h29l-8-8m8 17H13l8 8" stroke-width="3.5"/>'),
