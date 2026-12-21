@@ -4,12 +4,11 @@
 body{background-color:#fffaf0;background-image:linear-gradient(#d8c89c21 1px,transparent 1px),linear-gradient(90deg,#d8c89c21 1px,transparent 1px);background-size:24px 24px}
 nav{padding:4px;border-radius:30px;background:#f0eee3;gap:1px}button.on{background:#165974;box-shadow:0 3px 6px #22516024}article{box-shadow:0 6px 17px #12425314;border:3px solid white}g[onclick]>rect:first-child{opacity:1}g[onclick]:hover>rect{stroke:#ec8d46;stroke-width:3}footer{font-weight:500}button{font-weight:600}b{letter-spacing:2px} @media(max-width:700px){nav{flex-wrap:nowrap;overflow:auto;max-width:100%}button{white-space:nowrap}article>svg{min-width:880px}}
 #zoom{display:none}@media(max-width:900px){#zoom{display:block;border:1px solid #b6ccbc;background:white;margin-left:auto}article.fit svg{min-width:0}nav{order:3;width:100%;justify-content:space-around}nav button{font-size:clamp(11px,3.2vw,15px);padding:8px 4px}b{font-size:21px}}@media print{#zoom{display:none}}[hidden]{display:none!important}section{background:#fffef9;border:1px solid #dedfce;border-radius:22px;padding:20px;margin:16px 0}h3{margin:0;color:#164665}aside,.bar,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.bar{margin:12px 0}.bar button{font-size:14px;background:#ebece2;margin:2px}.bar .on{background:#176c73}small{color:#526d72}.line{padding:16px 0 6px;border-top:1px dashed #c4d2cd;margin-top:12px}.line strong{color:#11665f}dialog img{width:100%;border-radius:16px;max-height:280px;object-fit:cover}dialog{width:460px}dialog h2{font-size:21px;margin:10px 0 16px}dialog p{margin:9px 0}#island svg{width:100%;min-width:720px}#island{overflow:auto}#island button{background:#e2eee9}.rail{display:flex;align-items:center;gap:18px;margin:18px 0 8px;font-weight:bold}.rail span{flex:1;text-align:center;color:#1b6381;font-size:14px;border-bottom:3px solid;padding:6px} @media(max-width:650px){section{padding:13px;font-size:14px}.bar button{font-size:12px;padding:7px}.line{gap:5px}.line small{width:100%}.rail{gap:6px}.rail span{font-size:12px}footer{gap:9px;font-size:12px}}
-#locals[hidden]{display:none}#locals button,#tools>button{background:#fff1d9;color:#854111}.strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:20px 0}.strip b{font:600 15px sans-serif;background:#e3f4eb;border-radius:12px;padding:12px}.strip{gap:0}.strip small{padding:6px 10px;border-bottom:3px solid #238577;margin:0 7px}.strip b+b{margin-left:15px;position:relative}.strip b+b:before{position:absolute;left:-15px;width:15px;content:"";border-top:3px solid #238577}.strip small{color:#196787;font-weight:bold}#newtickets button{padding:0;font-weight:600}#prep p{margin:8px 0;font-size:15px}#more>aside{margin-bottom:12px}.bar h3{font-size:17px}footer{margin-top:10px}.line small{max-width:100%}#tools{justify-content:flex-start}#tools>div:first-of-type{margin-left:auto}@media(max-width:640px){#tools{gap:5px}#tools>div:first-of-type{margin:0}#tools h3{font-size:15px}.bar button{font-size:12px}#locals{display:flex}article:not(.fit)>svg{min-width:1060px}}</style><main><header><div><b><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="1" y="1" width="98" height="98" rx="20" fill="#fcefd5"/><g transform="rotate(-13 50 49)"><path d="M36 30V16Q36 11 41 11H61Q66 11 66 16V30" stroke="#075ea5" fill="none" stroke-width="8" stroke-linecap="round"/><path d="M32 69L21 80M64 68L72 85" stroke="#ed782d" stroke-width="8" stroke-linecap="round"/><path fill="#f87921" d="M23 77Q32 81 28 87C24 92 10 88 9 81Q9 73 15 73ZM68 84L80 79Q90 78 87 86Q81 94 69 94Q63 92 68 84Z"/><path fill="#0260a7" d="M13 40Q13 26 26 25L72 24Q86 24 87 39L86 63Q86 76 73 76L27 77Q13 77 13 65Z"/><g fill="#fff9e9"><ellipse cx="56" cy="45" rx="5.6" ry="6.8"/><ellipse cx="71" cy="45" rx="5.6" ry="6.8"/></g><g fill="#143d60"><circle cx="59" cy="45" r="2.6"/><circle cx="74" cy="45" r="2.6"/></g></g></svg>
- 三亚旅行手册</b><a style="color:#176765;font-size:13px;text-decoration:none;font-weight:600" href="../../index.html">‹ 全部目的地</a></div><nav></nav><button id="zoom" onclick="this.textContent=document.querySelector('article').classList.toggle('fit')?'放大':'全图'">全图</button></header><div id="tools" class="bar"><h3>互动地图</h3><div><button id="dry" onclick="weather(0)">旱季 · 11月至次年4月</button><button id="wet" onclick="weather(1)">雨季 · 5–10月</button></div><div id="locals"></div><button onclick="expandIsland()">蜈支洲岛导览</button></div><article></article><footer><span><i></i>公路</span><span><i style="border:2px solid #254563;height:8px;background:repeating-linear-gradient(90deg,#254563 0 3px,transparent 3px 8px)"></i>铁路</span><span><i style="border-top:4px dashed #217bc2"></i>客船</span><span id="key"></span></footer><section id="prep"><h3>行前准备</h3><p>上岛前确认出发码头、停止检票和返程末班船，候船时间另留。</p><p>海边按现场开放泳区活动。雨季出发前查海况和景区公告。</p><p>带好实名购票证件。水世界购票前另查设施身高限制。</p></section><section id="local" hidden></section><div id="more"><aside><small id="climate"></small><small id="sample">区域样本距离与价格</small></aside>
-<section id="island" hidden><aside><h3>蜈支洲岛</h3><button onclick="$('#island').hidden=true;window.scrollTo(0,0)">返回海棠湾</button></aside>
-<svg viewBox="0 0 1080 350" style="margin-top:12px;border-radius:18px;background:#a3e1e8"><path d="M90 166Q143 31 421 49Q663 3 900 106T837 285Q596 348 311 279T90 166" fill="#c5e2ad" stroke="#fff1bc" stroke-width="16"/>
-<path d="M176 140Q479 18 856 146Q987 253 637 272Q290 268 176 140Z" stroke="#197767" stroke-width="6" fill="none"/><path d="M176 140Q240 226 438 176" fill="none" stroke="#215990" stroke-width="5" stroke-dasharray="7 7"/>
-<g font-size="19" text-anchor="middle" fill="#153e53" font-weight="bold" id="stops"></g><text x="35" y="325" fill="#15586b">观光车覆盖区 · 步行区（站点连接示意）</text></svg></section>
+#locals[hidden]{display:none}#locals button,#tools>button{background:#fff1d9;color:#854111}.strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:20px 0}.strip b{font:600 15px sans-serif;background:#e3f4eb;border-radius:12px;padding:12px}.strip{gap:0}.strip small{padding:6px 10px;border-bottom:3px solid #238577;margin:0 7px}.strip b+b{margin-left:15px;position:relative}.strip b+b:before{position:absolute;left:-15px;width:15px;content:"";border-top:3px solid #238577}.strip small{color:#196787;font-weight:bold}#newtickets button{padding:0;font-weight:600}#prep p{margin:8px 0;font-size:15px}#more>aside{margin-bottom:12px}.bar h3{font-size:17px}footer{margin-top:10px}.line small{max-width:100%}#tools{justify-content:flex-start}#tools>div:first-of-type{margin-left:auto}@media(max-width:640px){#tools{gap:5px}#tools>div:first-of-type{margin:0}#tools h3{font-size:15px}.bar button{font-size:12px}#locals{display:flex}article:not(.fit)>svg{min-width:1060px}}header .brand{color:inherit;text-decoration:none}header .brand:hover{color:#176765}#tools{display:flex;align-items:center;gap:12px}#tools #locals{display:flex;align-items:center;gap:3px;margin:0}#locals button[aria-pressed=true]{background:#a7501b;color:white}#tools #seasons{display:flex;margin-left:auto;gap:3px}#tools button{white-space:nowrap;margin:0}#tools h3{white-space:nowrap}article{position:relative}#photo{position:sticky;float:right;margin:10px;right:10px;top:10px}#tools button:focus-visible,.brand:focus-visible{outline:3px solid #ea9353}
+@media(max-width:900px){#tools{gap:6px}#tools button{padding:8px;font-size:12px}#tools #locals{order:3;flex-wrap:wrap}#tools:has(#locals:not([hidden])) #locals{width:100%}}
+@media(max-width:370px){#tools button{padding:7px 5px;font-size:11px}#tools h3{font-size:14px}}
+.shortmonth{display:none}@media(max-width:500px){.longmonth{display:none}.shortmonth{display:inline}}</style><main><header><a class="brand" href="../../index.html" title="返回全部目的地" aria-label="三亚旅行手册，返回全部目的地"><b><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="1" y="1" width="98" height="98" rx="20" fill="#fcefd5"/><g transform="rotate(-13 50 49)"><path d="M36 30V16Q36 11 41 11H61Q66 11 66 16V30" stroke="#075ea5" fill="none" stroke-width="8" stroke-linecap="round"/><path d="M32 69L21 80M64 68L72 85" stroke="#ed782d" stroke-width="8" stroke-linecap="round"/><path fill="#f87921" d="M23 77Q32 81 28 87C24 92 10 88 9 81Q9 73 15 73ZM68 84L80 79Q90 78 87 86Q81 94 69 94Q63 92 68 84Z"/><path fill="#0260a7" d="M13 40Q13 26 26 25L72 24Q86 24 87 39L86 63Q86 76 73 76L27 77Q13 77 13 65Z"/><g fill="#fff9e9"><ellipse cx="56" cy="45" rx="5.6" ry="6.8"/><ellipse cx="71" cy="45" rx="5.6" ry="6.8"/></g><g fill="#143d60"><circle cx="59" cy="45" r="2.6"/><circle cx="74" cy="45" r="2.6"/></g></g></svg>
+ 三亚旅行手册</b></a><nav></nav><button id="zoom" onclick="this.textContent=document.querySelector('article').classList.toggle('fit')?'放大':'全图'">全图</button></header><div id="tools" class="bar"><h3>互动地图</h3><div id="locals"></div><div id="seasons"><button id="dry" onclick="weather(0)">旱季 · 11<span class="longmonth">月至次年</span><span class="shortmonth">–</span>4月</button><button id="wet" onclick="weather(1)">雨季 · 5–10月</button></div></div><article></article><footer><span><i></i>公路</span><span><i style="border:2px solid #254563;height:8px;background:repeating-linear-gradient(90deg,#254563 0 3px,transparent 3px 8px)"></i>铁路</span><span><i style="border-top:4px dashed #217bc2"></i>客船</span><span id="key"></span></footer><section id="prep"><h3>行前准备</h3><p>上岛前确认出发码头、停止检票和返程末班船，候船时间另留。</p><p>海边按现场开放泳区活动。雨季出发前查海况和景区公告。</p><p>带好实名购票证件。水世界购票前另查设施身高限制。</p></section><footer id="guideLegend" hidden></footer><div id="more"><aside><small id="climate"></small><small id="sample">区域样本距离与价格</small></aside>
 <section><aside><h3>交通路线</h3><small>上海出发 · 直飞</small></aside><div class="rail">上海浦东<span>约 3 小时 35 分 · ¥720 起</span>三亚凤凰机场</div><small>南航 2027 年 1 月 2 日单程样本</small></section>
 <section id="newtickets"></section><section id="tickets"><aside><h3>门票预约</h3><small>成人起价样本 · 按出行日期核价</small></aside>
 <div class="line">蜈支洲岛 · 门船票<strong>¥133 起</strong><small>景区官网实名购票 · 上岛 08:00–16:00，船班按当天公告</small></div>
@@ -18,10 +17,9 @@ nav{padding:4px;border-radius:30px;background:#f0eee3;gap:1px}button.on{backgrou
 <div class="line">失落的空间水族馆<strong>¥148 起</strong><small>度假区官网 · 核对住店套餐是否已包含</small></div>
 <div class="line">C 秀 · 普通席<strong>¥196 起</strong><small>按日期选场次 · 12 月 19:30 场样本</small></div>
 <div class="line">三亚国际免税城<strong>10:00–22:00</strong><small>购物配套 · 按离岛时间安排提货</small></div></section></div>
-<script>document.getElementById('stops').innerHTML=[[176,140,'岛上码头'],[416,82,'私人订制沙滩'],[706,103,'观日岩'],[850,212,'情人岛'],[541,267,'海洋之星'],[415,179,'情人桥']].map(([x,y,t])=>'<g transform="translate('+x+' '+y+')"><rect x="-79" y="-23" width="158" height="46" rx="15" fill="white"/><text y="7">'+t+'</text></g>').join('')</script>
 </main><dialog><button onclick="this.parentNode.close()">关闭</button><div></div></dialog>
 <script>
-const data=[["西线", "大小洞天", "2–3小时", "08:30–17:30", "待核", "沿海步道看石船与小洞天。", "29"], ["西线", "南山文化旅游区", "3–4小时", "08:00–17:00", "入园待核，园内车往返 ¥30", "从不二法门入园，海上观音与南山寺分开定位。", "68.1 12.1"], ["西线", "天涯小镇", "1–2小时", "街区全天", "待核", "沿黄龙街走到海边，拍摄临海街巷。", "29.2 X1"], ["西线", "天涯海角", "1.5–2小时", "3–9月 08:00–18:30，其他月份至18:00", "携程免费预约", "沿海岸步行看天涯石刻。", "68 70"], ["西线", "西岛", "半天", "08:00–17:30，另看船班", "携程 ¥92／95 起", "渔村看珊瑚石墙和海上书房，牛王岭另留往返时间。", "9 37 70 70.1"], ["西线", "椰梦长廊", "1小时", "日落前后为建议时段", "待核", "沿椰林海岸散步看日落。", "0 X3"], ["市区", "大东海", "1–2小时", "泳区另核", "待核", "从公共入口到沙滩，沿滨海栈道散步。", "0.1 X14"], ["市区", "小东海", "45–60分", "入口待核", "待核", "从公共岸线看礁石海岸。", "X15 35"], ["市区", "半山半岛帆船港", "30–60分", "入港条件待核", "出海另计", "在港湾看帆船，出海按订单找登船点。", "15.1"], ["市区", "鹿回头", "1.5–2小时", "08:00–22:30", "携程免费预约", "上山俯瞰三亚湾与市区夜景。", "15.2 70.1"], ["市区", "三亚千古情", "2–3小时", "15:00–21:30，场次另核", "待核", "以剧场演出为主，按场次安排入园。", "22.1"], ["亚龙湾", "亚龙湾公共沙滩", "2–3小时", "泳区另核", "项目另计", "从公共沙滩入口到海边玩沙、看海。", "75 X1"], ["亚龙湾", "热带天堂森林公园", "2–3小时，含项目4–5小时", "08:00–18:00", "携程 ¥130／158 起", "乘车到山顶看海湾，索桥和玻璃栈桥按需选择。", "X12 30.3 70 70.1"], ["海棠湾", "蜈支洲岛", "半天至一天", "截检和返船待核", "携程 ¥133／140 起", "码头周边可步行，远端观景点另看环岛车。", "67 X8 X9 70 70.1"], ["海棠湾", "后海村", "1–2小时", "冲浪按场次", "课程另计", "从村口步行到皇后湾，冲浪集合点与登岛码头分开。", "30 55"], ["海棠湾", "亚特兰蒂斯", "按项目", "水世界10:00–18:00，17:00止入，随季节调整", "携程水世界 ¥188／232 起，水族馆 ¥148 起，C秀待核", "水世界、水族馆和C秀分开选。", "33 22.2 70 70.1"], ["海棠湾", "三亚国际免税城", "1–3小时", "10:00–22:00", "购物配套", "按离岛时间预留提货时间。", "13.3"]], tabs=['三亚总览','西线 · 三亚湾','市区 · 大东海','亚龙湾','海棠湾'], $=q=>document.querySelector(q)
+const data=[["西线", "大小洞天", "2–3小时", "08:30–17:30", "待核", "沿海步道看石船与小洞天。", "29"], ["西线", "南山文化旅游区", "3–4小时", "08:00–17:00", "入园待核，园内车往返 ¥30", "从不二法门入园，海上观音与南山寺分开定位。", "68.1 12.1"], ["西线", "天涯小镇", "1–2小时", "街区全天", "待核", "沿黄龙街走到海边，拍摄临海街巷。", "29.2 X1"], ["西线", "天涯海角", "1.5–2小时", "3–9月 08:00–18:30，其他月份至18:00", "携程免费预约", "沿海岸步行看天涯石刻。", "68 70"], ["西线", "西岛", "半天", "08:00–17:30，另看船班", "携程 ¥92／95 起", "渔村看珊瑚石墙和海上书房，牛王岭另留往返时间。", "9 37 70 70.1"], ["西线", "椰梦长廊", "1小时", "日落前后为建议时段", "待核", "沿椰林海岸散步看日落。", "0 X3"], ["市区", "大东海", "1–2小时", "泳区另核", "待核", "从公共入口到沙滩，沿滨海栈道散步。", "0.1 X14"], ["市区", "小东海", "45–60分", "入口待核", "待核", "从公共岸线看礁石海岸。", "X15 35"], ["市区", "半山半岛帆船港", "30–60分", "入港条件待核", "出海另计", "在港湾看帆船，出海按订单找登船点。", "15.1"], ["市区", "鹿回头", "1.5–2小时", "08:00–22:30", "携程免费预约", "上山俯瞰三亚湾与市区夜景。", "15.2 70.1"], ["市区", "三亚千古情", "2–3小时", "15:00–21:30，场次另核", "待核", "以剧场演出为主，按场次安排入园。", "22.1"], ["亚龙湾", "亚龙湾公共沙滩", "2–3小时", "泳区另核", "项目另计", "从公共沙滩入口到海边玩沙、看海。", "75 X1"], ["亚龙湾", "热带天堂森林公园", "2–3小时，含项目4–5小时", "08:00–18:00", "携程 ¥130／158 起", "乘车到山顶看海湾，索桥和玻璃栈桥按需选择。", "X12 30.3 70 70.1"], ["海棠湾", "蜈支洲岛", "半天至一天", "截检和返船待核", "携程 ¥133／140 起", "码头周边可步行，远端观景点另看环岛车。", "67 X8 X9 70 70.1"], ["海棠湾", "后海村", "1–2小时", "冲浪按场次", "课程另计", "从村口步行到皇后湾，冲浪集合点与登岛码头分开。", "30 55"], ["海棠湾", "亚特兰蒂斯", "按项目", "水世界10:00–18:00，17:00止入，随季节调整", "携程水世界 ¥188／232 起，水族馆 ¥148 起，C秀待核", "水世界、水族馆和C秀分开选。", "33 22.2 70 70.1"], ["海棠湾", "三亚国际免税城", "1–3小时", "10:00–22:00", "购物配套", "按离岛时间预留提货时间。", "13.3"]], tabs=['总览','西线 · 三亚湾','市区 · 大东海','亚龙湾','海棠湾'], $=q=>document.querySelector(q)
 const maps=[
 ['M0 300 Q130 225 170 316 T310 365 Q490 302 545 447 T685 501 Q720 428 758 490 Q810 420 880 475 Q960 460 932 422 Q895 380 966 337 Q1030 275 1080 0',
 '100 188 南山北站 r;320 145 天涯海角站 r;488 126 凤凰机场站 r;665 126 三亚站 r;844 175 亚龙湾站 r;280 289 西线·三亚湾 a1;625 406 市区·大东海 a2;823 388 亚龙湾 a3;1035 143 海棠湾 a4;375 365 肖旗港 p;342 503 西岛 i;946 302 后海码头 p;1080 410 蜈支洲岛 i;475 230 凤凰机场 f',
@@ -42,37 +40,59 @@ const icons={m:'<path fill="#699d72" d="M-20 12L-7-12 1-4 8-15 21 12Z"/><path fi
 const wave='<path d="M-17 11q4-4 9 0t9 0t9 0t9 0" stroke="#207ca1" stroke-width="3" fill="none"/>',sun='<circle cx="8" cy="-8" r="7" fill="#ffbe58"/>',palm='<use href="#tree" transform="translate(-6 10) scale(.55)"/>',rock='<path d="M-17 10L-10-10 0-13 5 10 7-4 14-5 18 10Z" fill="#aac6bd"/>'
 const art=[rock+wave,icons.t,icons.h+wave,rock+'<path d="M-6-6v10" stroke="#b65e40" stroke-width="3"/>',icons.i,sun+palm+wave,sun+wave,icons.m+wave,icons.y,icons.m+'<path d="M0 0v-10l-7-4m7 4l6-6" fill="none"/>',icons.h+'<circle r="4" fill="#fff3c3"/>','<path d="M-5 12L2-10M-14-6Q4-26 17 2Z" fill="#fb9058"/>'+wave,icons.m+palm,icons.y+wave,'<path d="M-19 9Q-9 10-6-3T16-8Q2-10 5 1T18 7L15 12Z" fill="#6bcacb"/>'+wave,'<path fill="#f6a37e" d="M-17 13V-5L-12-15 -7-5V-2H7V-5L12-15 17-5V13H6V6A6 6 0 0 0-6 6V13Z"/>',null]
 
-function oldInfo(n){let a=data[n],d=$('dialog');$('dialog div').innerHTML='<h2>'+a[1]+'</h2><p>'+a[2]+'　'+a[4]+'</p><p>'+a[5]+'</p>'+(['海上观音 · 南山寺 · 不二法门 · 三十三观音堂','珊瑚石墙 · 海上书房 · 女民兵展览馆 · 牛王岭','兰花谷 · 过江龙索桥 · 山顶公园 · 玻璃栈桥','情人桥 · 海洋之星 · 观日岩 · 情人岛','水世界 · 水族馆 · C 秀'][[1,4,12,13,15].indexOf(n)]||'');d.showModal()}
 const saved=[-1,10,7,4,5],ranges=[[],[0,1,2,3,4,5],[6,7,8,9,10],[11,12],[13,14,15,16]]
 const fees=['免费预约','¥108–129','街区开放','免费预约','¥92 起','公共海岸','公共沙滩','海岸观景','出海另计','免费预约','按场次购票','公共沙滩','¥130 起']
 const notes=['景区微信小程序 · 实名预约','南山景区官网 · 观光车往返另付 ¥30','黄龙街通海段','携程 · 实名预约','携程门船票 · 岛内车另付','海边步道','按开放泳区入水','遵守珊瑚保护区规定','登船点以订单为准','携程 · 园内车另计','宋城旅游 · 选择演出场次','从公共入口进入','携程 · 索桥、玻璃栈桥分项核票']
 const prices={1:{10:'¥404–795',11:'¥404–795'},2:{7:'¥521–2,370'},3:{3:'¥150–500/人',4:'¥1,249–2,159'},4:{5:'¥826–2,934',6:'¥103–297'}}
-const details={
-西岛:[['肖旗港','客船 10–15 分','西岛码头'],['游客中心','步行','珊瑚石墙','渔村','海上书房'],['游客中心','观光车','女民兵展览馆','牛王岭'],['环岛车 ¥60','牛王岛车 ¥35']],
-南山:[['景区入口','步行','不二法门'],['不二法门','步行支线','海上观音'],['不二法门','观光车','南山寺'],['园内车往返 ¥30','另可参观三十三观音堂']],
-森林公园:[['游客中心','游览车','兰花谷','索桥片区','山顶公园'],['山顶公园','步行','玻璃栈桥','沧海楼'],['兰花谷','登山道','红霞岭主峰'],['过江龙索桥与玻璃栈桥分别核票']]
+const submaps={
+ xidao:{j:1,n:4,title:'西岛',coast:'M284 332Q228 226 363 186T622 149Q846 112 944 247T910 443Q834 483 687 470T468 506Q375 531 284 332Z M128 510Q174 462 242 497T256 577Q174 600 128 510Z',
+ points:[[450,54,'肖旗港'],[452,191,'西岛码头'],[475,281,'游客中心'],[694,231,'珊瑚石墙',0],[858,307,'渔村',2],[961,415,'海上书房',8],[653,419,'女民兵展览馆',10],[200,538,'牛王岭',7]],
+ paths:['s M450 54 L452 191','w M452 191 L475 281 Q587 216 694 231 T858 307 Q956 316 961 415','v M475 281 Q499 420 653 419','v M475 281 Q312 318 343 424 L200 538'],labels:[[535,119,'客船 10–15 分'],[334,360,'牛王岛车 ¥35'],[551,358,'环岛车 ¥60']]},
+ nanshan:{j:1,n:1,title:'南山',coast:'M-30 430Q206 298 402 393T795 361Q970 277 1230 345V-30H-30Z',
+ points:[[759,76,'景区入口'],[745,198,'不二法门',2],[220,320,'南山寺',1],[472,270,'三十三观音堂',1],[851,515,'海上观音',1]],
+ paths:['v M745 198 C562 79 268 159 220 320','w M759 76 L745 198 Q638 318 472 270 Q312 255 220 320','w M745 198 Q851 229 851 343 V515'],labels:[[456,137,'观光车往返 ¥30'],[851,372,'步行长堤']]},
+ forest:{j:3,n:12,title:'森林公园',coast:'M-30 663Q190 604 358 623T752 574Q954 461 1230 577V-30H-30Z',
+ points:[[139,493,'游客中心'],[333,341,'兰花谷',12],[570,453,'过江龙索桥',0],[775,388,'海棠站'],[850,211,'山顶公园',7],[1047,115,'沧海楼',1],[1054,291,'玻璃栈桥',0],[403,104,'红霞岭主峰',7]],
+ paths:['v M139 493 C350 515 123 346 333 341 S376 501 570 453','w M570 453 Q685 468 775 388','v M775 388 C1028 360 632 266 850 211','w M1047 115 Q912 75 850 211 Q984 178 1054 291','w M333 341 C577 262 180 211 403 104'],labels:[[300,212,'登山道'],[659,319,'游览车'],[746,497,'索桥、栈桥分项核票']]},
+ wuzhi:{j:4,n:13,title:'蜈支洲岛',coast:'M180 267Q183 146 354 148Q529 49 790 123Q1032 120 1051 292T904 496Q763 578 590 509Q386 547 306 431T180 267Z',
+ points:[[238,242,'岛上码头'],[437,184,'情人桥',0],[654,116,'私人订制沙滩',11],[963,242,'情人岛',4],[874,460,'观日岩',0],[488,466,'海洋之星',7]],
+ paths:['v M238 242 Q274 464 488 466 T874 460 Q1034 420 963 242 Q918 107 654 116 Q304 68 238 242','w M238 242 Q344 257 437 184 T654 116'],labels:[[592,350,'环岛观光车'],[586,572,'停靠点随票种变化']]}
 }
-function guide(name){
- const el=$('#local');el.hidden=false;$('#island').hidden=true;
- const routes=details[name];
- const rows=routes.slice(0,3).map(r=>r.filter((_,i)=>i!==1));
- let h=rows.length*90+30;
- let diagram='<svg viewBox="0 0 1060 '+h+'" role="img" aria-label="'+name+'园内交通连接" style="width:100%;min-width:680px;display:block;background:#e4efcf;border-radius:16px">';
- rows.forEach((r,i)=>{
-  let y=48+i*90,xs=r.map((_,k)=>110+k*(840/Math.max(1,r.length-1)));
-  diagram+='<path d="M'+xs[0]+' '+y+'H'+xs.at(-1)+'" stroke="#267769" stroke-width="5" fill="none" '+(routes[i][1].includes('步行')?'stroke-dasharray="8 6"':'')+'/>';
-  if(r.length>1)diagram+='<text x="'+((xs[0]+xs[1])/2)+'" y="'+(y-14)+'" text-anchor="middle" fill="#245862" font-size="14">'+routes[i][1]+'</text>';
-  r.forEach((n,k)=>{let w=Math.max(130,n.length*18+26);diagram+='<g transform="translate('+xs[k]+' '+y+')"><rect x="'+(-w/2)+'" y="-23" width="'+w+'" height="46" rx="12" fill="#fffef8" stroke="#7ba497" stroke-width="2"/><text text-anchor="middle" y="6" font-size="17" fill="#173e50" font-weight="bold">'+n+'</text></g>'});
- });
- el.innerHTML='<aside><h3>'+name+' · 园内交通连接</h3><button onclick="document.getElementById(&quot;local&quot;).hidden=true;window.scrollTo(0,0)">返回地图</button></aside><div style="overflow:auto;margin:14px 0">'+diagram+'</svg></div><small>'+routes[3].join('　·　')+'</small>';
- window.scrollTo(0,el.offsetTop-12)
+let sub='',returnX=0
+function controls(j){
+ const list=Object.entries(submaps).filter(([,d])=>d.j===j)
+ $('#locals').hidden=!list.length
+ $('#locals').innerHTML=(sub?'<button onclick="draw(region)">区域地图</button>':'')+list.map(([id,d])=>`<button aria-pressed="${id===sub}" onclick="draw(region,-1,'${id}')">${d.title}导览</button>`).join('')
+ $('footer').hidden=!!sub
+ $('#guideLegend').hidden=!sub
+ $('#more>aside').hidden=!!sub
+ if(sub)$('#guideLegend').innerHTML='<button style="margin-left:auto;order:3;background:#fff1d9;color:#854111" onclick="info('+submaps[sub].n+')">'+submaps[sub].title+'实景</button>'+'<span><i></i>观光车</span><span><i style="border-top:4px dashed #99532b"></i>步行</span>'+(sub==='xidao'?'<span><i style="border-top:4px dashed #217bc2"></i>客船</span>':'')
 }
-function update(j){
-$('#local').hidden=true
-$('#tools').hidden=!j;$('#more').hidden=!j
-$('#tools>button').hidden=j!==4
-$('#locals').innerHTML=(!j?[]:j===1?['西岛','南山']:j===3?['森林公园']:[]).map(n=>'<button onclick="guide(\''+n+'\')">'+n+'导览</button>').join('')
-$('#locals').hidden=!$('#locals').innerHTML
+function renderGuide(d,base,rand){
+ let s=base.replace(/<clipPath id="land">.*?<\/clipPath>/,'<clipPath id="land"><path d="'+d.coast+'"/></clipPath>')
+ const put=(name,x,y,z)=>s+='<use href="#'+name+'" transform="translate('+x+' '+y+') scale('+z+')"/>'
+ for(const [w,c] of [[96,'#80dacd'],[68,'#acede2'],[41,'#fffef0'],[30,'#ffdb93']])s+='<path d="'+d.coast+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>'
+ s+='<path d="'+d.coast+'" fill="url(#earth)"/><g clip-path="url(#land)">'
+ for(let i=0;i<52;i++)put('hill',rand()*1200,rand()*(sub==='forest'?590:230),.45+rand()*.97)
+ for(let i=0;i<160;i++)put('grove',rand()*1200,rand()*635,.25+rand()*.36)
+ for(let i=0;i<32;i++)put('palm',rand()*1200,rand()*635,.52+rand()*.45)
+ s+='</g>'
+ if(sub!=='forest'){put('boat',1091,548,1.1);put('boat',92,396,.73)}
+ put('cloud',218,82,.81);put('cloud',765,64,.65)
+ for(let route of d.paths){
+ const k=route[0],line=route.slice(2)
+ s+=`<g fill="none" stroke-linecap="round"><path d="${line}" stroke="white" stroke-width="10"/><path d="${line}" stroke="${k==='v'?'#137769':k==='s'?'#217bc2':'#99532b'}" stroke-width="5" stroke-dasharray="${k==='v'?'none':k==='s'?'14 9':'4 9'}"/></g>`
+ }
+ for(let [x,y,name,i] of d.points){
+ let w=name.length*18+(i==null?40:78)
+ s+=`<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-25" width="${w}" height="50" rx="15" stroke="#78a79d" stroke-width="2" fill="#fffef8"/>${i==null?'':'<g stroke="#21465b" stroke-width="1.7" transform="translate('+(-w/2+29)+' 0)">'+art[i]+'</g>'}<text text-anchor="middle" font-weight="bold" font-size="17" fill="#153e53" x="${i==null?0:21}" y="6">${name}</text></g>`
+ }
+ for(let [x,y,t] of d.labels){let w=t.length*14+21;s+=`<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-15" width="${w}" height="30" rx="9" fill="#15586e" stroke="white"/><text y="5" text-anchor="middle" font-size="14" fill="white">${t}</text></g>`}
+ if(season)s=s.replaceAll('#dce9b4','#a7d69b').replaceAll('#fcf1c6','#d5edb3').replaceAll('#58b9dd','#72b3ce')
+ return s+'</svg>'
+}
+
+function update(j){controls(j);$('#more').hidden=!j;
 $('#prep').hidden=!!j
 $('#tickets').hidden=j!==4
 $('#newtickets').hidden=j===4
@@ -130,13 +150,17 @@ function badges(j,h,i){
  return fixed[i]||routeLabel(routeSamples[j]?.[h]?.[i]);
 }
 let season=0,stay=5,region=4
-function weather(t){season=t;draw(region)}
-function draw(j,home=-1){
-if(typeof areas!=='undefined'&&j!==Math.max(0,areas.indexOf(location.hash.slice(1))))history.pushState(null,'','#'+areas[j])
-let changed=region!=j;region=j;if(home>=0)saved[j]=home;home=saved[j]
+function weather(t){season=t;draw(region,-1,sub)}
+function draw(j,home=-1,id='',fromURL=false){
+ const hash='#'+areas[j]+(id?'/'+id:'')
+ if(!fromURL&&hash!==(location.hash||'#overview'))history.pushState(null,'',hash)
+ const canvas=$('article'),prev=sub
+ if(!prev&&id)returnX=canvas.scrollLeft
+ sub=id
+ let changed=region!=j;region=j;if(home>=0)saved[j]=home;home=saved[j]
 if(j==4){if(home>=0)stay=home;home=stay}
 update(j)
-$('#island').hidden=true
+$('#wet').setAttribute('aria-pressed',!!season);$('#dry').setAttribute('aria-pressed',!season)
 $('#wet').className=season?'on':''
 $('#dry').className=season?'':'on'
 $('#climate').textContent=season?'雨季 · 出发前查客船与泳区开放状态':'旱季 · 登岛前确认返程末班船'
@@ -155,6 +179,13 @@ s+=`<defs>
 </defs>`
 let put=(id,x,y,z=1,o=1)=>{s+='<use href="#'+id+'" opacity="'+o+'" transform="translate('+x+' '+y+') scale('+z+')"/>'}
 for(let i=0;i<140;i++){let x=rand()*1200,y=rand()*640;s+=`<path stroke="white" opacity=".48" fill="none" stroke-width="2" d="M${x} ${y}q6 4 12 0t12 0m-9 6h16"/>`}
+if(sub){
+ const d=submaps[sub],left=prev===sub?canvas.scrollLeft:Math.max(0,d.points[0][0]/1200*canvas.scrollWidth-canvas.clientWidth/2)
+ canvas.innerHTML=renderGuide(d,s,rand);canvas.scrollLeft=left
+ canvas.setAttribute('aria-label',d.title+'导览')
+ return
+}
+canvas.setAttribute('aria-label',tabs[j]+'互动地图')
 for(let [width,color] of [[126,'#80dacd'],[94,'#9ce8d6'],[64,'#d2f6e5'],[42,'#fffdf0'],[32,'#ffdb93']])s+=`<path d="${coast}" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" fill="none"/>`
 s+=`<path d="${land}" fill="url(#earth)"/><g clip-path="url(#land)">`
 for(let i=0;i<24;i++)put('hill',rand()*1250,rand()*125,rand()*.9+.65,.74)
@@ -181,19 +212,22 @@ s+=`<g fill="none"><path stroke="white"  stroke-width="10" d="${d}"/><path strok
 pts.forEach(([x,y,n,k],i)=>{let a=data[n],title=a?a[1]:n,icon=a?art[n]:icons[k],w=Math.max(k=="b"?160:115,title.length*18+(icon?76:34)),h=a||k=="b"?66:44,act=a?'info('+n+')':k[0]=='a'?'draw('+k[1]+')':k=='b'?'draw('+j+','+i+')':'',blue=k[0]=='a',orange=k=='b',color=blue||i==home?'white':orange?'#a04b19':'#153e53',badge=badges(j,home,i),bw=Math.min(146,Math.max(70,[...badge].reduce((v,c)=>v+(c.charCodeAt(0)>127?12:7),16))),aria=title+(badge?'，'+badge:'')
 s+=`<g transform="translate(${x} ${y})" ${act?'onclick="'+act+'"':''} aria-label="${aria}" text-anchor="middle"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="15" stroke="${orange?'#dc7b33':blue?'white':k=='f'?'#4289ba':k=='r'?'#536f8e':'#8db9b4'}" stroke-width="2" fill="${blue?'#195875':i==home?'#b85219':orange?'#fff0ce':'#fffef8'}"/>${icon?'<g transform="translate('+(-w/2+31)+' 0)" stroke="#225160" stroke-width="1.7" stroke-linejoin="round">'+icon+'</g>':''}<text x="${icon?22:0}" y="${h==66?-3:6}" font-weight="bold" font-size="17" fill="${color}">${title}</text>${orange?'<text y="20" fill="'+color+'" font-size="15">'+prices[j][i]+'</text>':''}${a?'<text x="'+(icon?22:0)+'" y="19" font-size="14" fill="#477074">'+a[2].split('，')[0]+'</text>':''}${badge?'<rect x="'+(-bw/2)+'" y="'+(h/2+2)+'" width="'+bw+'" height="21" rx="6" fill="'+(k==='i'?'#176c9f':'#11675e')+'"/><text y="'+(h/2+16)+'" font-size="12" fill="white">'+badge+'</text>':''}</g>`})
 s+='<g transform="translate(56 60)" fill="#225563"><text x="-6" y="-18">N</text><path d="M0-11L-10 21 0 14 10 21Z"/></g><text x="'+(j==4?1010:135)+'" y="593" fill="#126885" letter-spacing="14" font-size="19">南海</text>'
-if(j){
+{
 if(season){s=s.replaceAll('#dce9b4','#a7d69b').replaceAll('#fcf1c6','#d5edb3').replaceAll('#58b9dd','#72b3ce');if(j==4){put('cloud',892,149,1.4);put('cloud',992,165,1.1);for(let q=0;q<15;q++)s+='<path stroke="#549abd" stroke-width="3" stroke-linecap="round" d="M'+(824+q*14)+' '+(180+q%3*12)+'l-6 13"/>'}
 }else if(j==4)s+='<circle cx="922" cy="105" r="38" fill="#fff2ac" stroke="#fff8d5" stroke-width="8"/>';if(j==4)put('cloud',957,138,1)
 
 }
-$('article').innerHTML=s+'</svg>';if(changed)$('article').scrollLeft=[0,0,330,215,265][j];document.querySelectorAll('g[onclick]').forEach(el=>{el.setAttribute('tabindex',0);el.setAttribute('role','button');el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.dispatchEvent(new MouseEvent('click'))}}})}
+$('article').innerHTML=s+'</svg>';if(prev&&!changed)canvas.scrollLeft=returnX;else if(changed)$('article').scrollLeft=[0,0,330,215,265][j];document.querySelectorAll('g[onclick]').forEach(el=>{el.setAttribute('tabindex',0);el.setAttribute('role','button');el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.dispatchEvent(new MouseEvent('click'))}}})}
 if(innerWidth<901){$('#zoom').textContent='全图'}
 const pics=["photos/spot-00.jpg", "photos/spot-01.jpg", "photos/spot-02.jpg", "photos/spot-03.jpg"]
 const gallery=["photos/spot-04.jpg", "photos/spot-05.jpg", "photos/spot-06.jpg", "photos/spot-07.jpg", "photos/spot-08.jpg", "photos/spot-09.jpg", "photos/spot-10.jpg", "photos/spot-11.jpg", "photos/spot-12.jpg", "photos/spot-13.jpg", "photos/spot-14.jpg", "photos/spot-15.jpg", "photos/spot-16.jpg"]
 function info(n){if(n<13){let a=data[n];$('dialog div').innerHTML='<h2>'+a[1]+'</h2><img alt="'+a[1]+'" src="'+gallery[n]+'"><p><strong>'+a[2]+'　'+fees[n]+'</strong></p><p>'+a[5]+'</p><small>实景 · '+(n==7?'搜狐旅游':'三亚市旅游发展局')+'</small>';$('dialog').showModal();return}let a=data[n];$('dialog div').innerHTML='<h2>'+a[1]+'</h2><img alt="'+a[1]+'" src="'+pics[n-13]+'"><p><strong>'+a[2]+'　'+['门船票 ¥133 起','体验另计','水族馆 ¥148 起 · 水世界 ¥188 起','购物配套'][n-13]+'</strong></p><p>'+a[5]+'</p><small>实景 · 三亚市旅游发展局</small>';$('dialog').showModal()}
-function expandIsland(){$('#island').hidden=false;window.scrollTo(0,$('#island').offsetTop-12)}
 const areas=['overview','sanyabay','dadonghai','yalong','haitang']
-function openArea(){draw(Math.max(0,areas.indexOf(location.hash.slice(1))))}
+function openArea(){
+ const [a,id]=location.hash.slice(1).split('/')
+ const j=Math.max(0,areas.indexOf(a))
+ draw(j,-1,submaps[id]?.j===j?id:'',true)
+}
 addEventListener('hashchange',openArea)
 openArea()
 </script>
