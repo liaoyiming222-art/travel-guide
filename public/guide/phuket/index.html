@@ -25,9 +25,8 @@ h3 .ink{position:relative}h3 .ink svg:last-child{position:absolute;top:94%;left:
 @media(max-width:700px){#more aside>svg{display:block;width:clamp(86px,22vw,146px);height:auto}
 #more section:has(.flight)>aside{display:grid;grid-template-columns:max-content 1fr auto}
 @media(max-width:470px){#more section:has(.flight)>aside{grid-template-columns:1fr auto;row-gap:10px}#more section:has(.flight)>aside>svg{grid-column:2;grid-row:1;width:clamp(82px,28vw,128px)}#more section:has(.flight)>aside small{grid-column:1/-1}}.flight{display:block;padding:9px}.flight b{border:0}.flight .rail{font-size:12px;margin:6px 0;gap:10px}.flight span{font-size:11px}#more aside{gap:10px}#tools h3>svg{width:22px}#tools h3{gap:3px}}
-.rail em{font-style:normal;white-space:nowrap;margin-left:12px;color:#93502d}.sample{display:block;margin:8px 0 12px}.arrival{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;border-top:1px dashed #b9c6bd;padding-top:12px}.arrival strong,.arrival span,.arrival small{display:block}.arrival span{font-weight:600;color:#12685c;margin:5px 0}.arrival small{line-height:1.65}#info figure{margin:0 0 12px}#info figcaption{font-size:11px;color:#52676b;overflow-wrap:anywhere}#info figure img{object-fit:contain;display:block;background:#f3f5ee}dialog{max-height:90dvh;overflow-y:auto}
-@media(max-width:730px){.arrival{grid-template-columns:1fr}.rail em{display:block;margin:0}#flight .rail{font-size:12px;gap:6px}#flight .rail span{font-size:12px;padding:4px 0}.flight{display:block;padding:8px}.flight b{border:none}#flight .rail{margin-top:6px}}
-</style><main><style>
+#info figure{margin:0 0 12px}#info figcaption{font-size:11px;color:#52676b;overflow-wrap:anywhere}#info figure img{object-fit:contain;display:block;background:#f3f5ee}dialog{max-height:90dvh;overflow-y:auto}
+@media(max-width:360px){#flight .rail{gap:6px}#flight .rail span{white-space:nowrap;padding-inline:0}}</style><main><style>
 #prep h3{margin:0 0 16px;font-size:22px}
 #tools h3,#tools #locals,#tools #seasons{flex:none}
 #tools #locals[hidden]{display:none}
@@ -59,9 +58,7 @@ footer i.stay{background:#ffdf99;border:1px solid #c4892b;width:19px;height:13px
 </style>
 <div id="tools" class="bar"><h3>互动地图</h3><div id="locals"></div><div id="seasons"></div></div>
 <article><svg id="map" viewBox="0 0 900 570"></svg></article>
-<footer id="key"></footer><div id="more"><section id="flight"><aside><h3>交通路线</h3><small>上海出发 · 直飞</small></aside><div class="flight"><b>直飞</b><div class="rail">上海浦东<span>约 5 小时 35 分 <em>单程约 ¥570 / 人</em></span>普吉国际机场</div></div>
-<small class="sample">春秋航空 · 2027 年 2 月 13 日直飞低价样本</small>
-<div class="arrival"><div id="drive"></div><div><strong>沿海巴士</strong><span>Smart Bus · 约 ¥20 / 人</span><small>机场沿西岸至拉威，途经芭东、卡伦、卡塔</small></div></div></section><section id="newtickets" hidden></section></div>
+<footer id="key"></footer><div id="more"><section id="flight"><aside><h3>交通路线</h3><small>上海出发 · 直飞</small></aside><div class="flight"><b>直飞</b><div class="rail">上海浦东<span>约5小时35分 · ¥570</span>普吉国际机场</div></div><small>春秋航空 2027 年 2 月 13 日单程低价样本</small></section><section id="newtickets" hidden></section></div>
 <section id="prep"><h3>行前准备</h3><p>抵泰前三天内，准备护照、航班号和首晚住宿地址，免费填写 TDAC。</p><p id="weather"></p><p>带好泳衣、防晒用品、防水袋和少量泰铢现金。</p></section>
 </main><dialog><div id="info"></div><button onclick="this.parentNode.close()">关闭</button></dialog><script>
 // Fare sources 2026-12-27
@@ -171,7 +168,6 @@ $('nav').innerHTML=['总览','本岛游玩','出海跳岛'].map((t,i)=>btn(t,'go
 $('#seasons').innerHTML=['旱季 · 11–4月','雨季 · 5–10月'].map((t,i)=>btn(t,'rain='+i+';draw()',rain==i)).join('')
 $('#locals').innerHTML=page===3?btn('‹ 出海地图','go(2)')+btn('直达浮桥','via=false;draw()',!via)+btn('途经天堂湾','via=true;draw()',via):page===2?btn('皮皮岛导览','go(3)'):''
 $('#weather').textContent=rain?'雨季出海先确认船班，海滩遇红旗请留在岸上。':'出海前确认接送地点、登船码头和末班船时间。'
-$('#drive').innerHTML='<strong>机场 → '+names[h]+'</strong><span>'+duration(air[h])+' · 约 ¥'+fares[air[h]]+' / 车</span><small>机场柜台出租车 · 单程</small>'
 $('#flight').hidden=$('#prep').hidden=page!==0
 $('#newtickets').hidden=!page
 lines=labels=pins=''
@@ -273,7 +269,7 @@ $('dialog').showModal();return}
 if(k=='phi'){go(3);return}
 let t='',s='',u='',img='boat',photo=''
 if(R[k]){let [,x,y,f]=R[k];t=x+' → '+y;s=f+' · '+duration(k);img=k=='J05'?'pin':f.includes('车')?'hill':'boat';u=fare(k)}
-else if(k=='airport'){t='普吉国际机场';s='到'+names[h]+' · '+duration(air[h])+'<br>'+fare(air[h])+'<br>机场至拉威沿线 Smart Bus 约 ¥20 / 人';img='plane'}
+else if(k=='airport'){t='普吉国际机场';s='到'+names[h]+' · '+duration(air[h])+'<br>'+fare(air[h])+'<br>沿海巴士 Smart Bus 约 ¥20 / 人，途经芭东、卡伦和卡塔前往拉威';img='plane'}
 else{let i=+k.slice(1),d=D[i];photo=picture(i,d[0]);t=d[0].replace('（候选）','');s=d[1]+' · '+d[2]+'<br>'+price(i);img=i==6?'temple':i==3?'town':i==7||i==8?'hill':'palm'
 if(i<6)u=feel[i]+' · 旱季每晚 ¥'+cost[i]+'<br>机场到这里'+duration(air[i])+' · 约 ¥'+fares[air[i]]+' / 车<br>'+btn('住在'+names[i],'pick('+i+');this.closest(\'dialog\').close()',true)
 if(i===11)u='2026 年 10 月 15 日至 2027 年 5 月 15 日<br>一日游样本约 ¥360–400，预订时核对公园票。'

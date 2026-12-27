@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 166 211">
+<g stroke="#352b25" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<!-- Back sandal, leg and arm -->
+<path fill="#e09a61" d="M54 117l25 8-24 35-34 30-9-11 29-36z"/>
+<path fill="#194957" d="M20 173q-5-2-14 5l1 7 13 18q6 5 11 0l-9-14 6-6-5-4-8 4-2-4z"/>
+<path fill="#efac68" d="M96 80l18 23 16-1q5-6 9-5l5 7-6 9-26 3q-8-2-23-21z"/>
+<!-- Swim shorts -->
+<path fill="#245472" d="M54 100l40 3 12 36-27 7-7-16-7 10-28-10z"/>
+<path fill="#518e99" stroke="none" d="M58 110l11 6-12 18-13-5zm19 7l12 3 12 16-16 4z"/>
+<path d="M43 126l22 9m14 5 24-6m-31-4 2-9" stroke="#fae8b1" stroke-width="2" fill="none"/>
+<path fill="#ffc680" d="M82 145l20-5 6 20 22 30-13 8-26-28z"/>
+<path fill="#c07a4b" stroke="none" d="M86 146l14-4 2 6-9 1 3 16 23 29-25-25z"/>
+<path fill="#224a5d" d="M114 192l12-7 5 4 17 1q8 4-3 9l-27 9-5-6z"/>
+<path d="M115 202l32-9M8 183l13 18" fill="none" stroke="#f8c75b" stroke-width="2.5"/>
+<!-- Sun shirt and flotation vest -->
+<path fill="#28a7a2" d="M62 59q-14 7-18 23l-3 23 24 3 3-19 25 8 13-16-16-16z"/>
+<path fill="#f68b34" d="M64 57l23 7q11 13 9 24l3 21-25 3-26-7 7-19z"/>
+<path fill="#ffd363" stroke="none" d="M68 60l17 9 6 15-15 1-5-9-12 7zm-11 34 16 4 1 9-21-5z"/>
+<path fill="#314451" d="M53 86l42 7 1 6-44-6z"/>
+<path fill="#efc364" d="M78 90l9 1-1 7-9-1z"/>
+<path fill="#ffc78c" d="M69 51l17-1-1 15q-11 6-20-2z"/>
+<!-- Profile, fringe and mask -->
+<path fill="#ffca89" d="M65 48q-13-30 19-36 22-1 23 20l6 12-5 3q0 19-25 13l-11-7z"/>
+<path fill="#4a3327" d="M53 46l-11-5 6-3-9-7 9-3q-5-11 5-15l-5-3 16 1Q64 4 75 7l8-5 5 6q15-8 25 4l-7 1 7 7q-12 6-23 0l-6 10-5-4-3 14-7 8-6 8-5-6-9 2z"/>
+<path fill="#845235" stroke="none" d="M47 27q3-10 19-11l-6 7 20-11-6 10-16 4-4 6zm41-15q11-6 19 1l-10 1 4 4z"/>
+<path fill="#20aab4" d="M47 30l43-4 1 8-42 4z"/>
+<path fill="#18475a" d="M84 25q16-5 25-1l4 14q-7 8-22 4l-5-3z"/>
+<path fill="#90ecdf" d="M91 28l15-1 3 10q-5 4-16 2z" stroke-width="1.8"/>
+<path d="M96 36l5-7" stroke="white" stroke-width="3"/>
+<path fill="#ffbd7c" d="M79 41q-11-10-12 1t12 8" stroke-width="2.3"/>
+<path d="M73 42l2 2m24 7 7-1" stroke-width="2" fill="none"/>
+<path d="M55 12l3 37q0 14 12 11" stroke-width="10" fill="none"/>
+<path d="M55 12l3 37q0 14 12 11" stroke="#47b8c6" stroke-width="5" fill="none"/>
+<path fill="#ff6338" d="M49 5l10-1 1 12-10 1z"/>
+<!-- Arm and paired fins -->
+<path fill="#169c9b" d="M66 70q13-6 18 7l3 15-20 4-5-13z"/>
+<path fill="#ffca89" d="M68 96l17-4 6 15 21 4 4 9q-27 2-34-3z"/>
+<path fill="#139ea6" d="M109 118q-2-14 9-13t7 18l12 49-26 3 3-37z"/>
+<path fill="#f9bd34" d="M114 119q-4-13 6-15t12 12l2 10 29 37-25 10-14-39z"/>
+<path d="M120 110l5 10m5 12 12 32m-7-31 21 28m-34-22-3 29" stroke="#69462b" stroke-width="2" fill="none"/>
+<path fill="#ffc484" d="M107 111q5-10 11-6l5 5-4 9q-5 5-11 0" stroke-width="2.8"/>
+</g></svg>
