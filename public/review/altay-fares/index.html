@@ -1,4 +1,12 @@
-<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>阿勒泰旅行手册 · 互动地图</title><style>
+<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>阿勒泰旅行手册 · 互动地图</title><meta name="description" content="从上海到阿勒泰，直飞还是空铁联程？打开四季地图，看看喀纳斯、禾木和可可托海怎么走。">
+<link rel="icon" type="image/png" sizes="48x48" href="../../assets/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<meta property="og:title" content="阿勒泰旅行手册 · 互动地图">
+<meta property="og:description" content="从上海到阿勒泰，直飞还是空铁联程？打开四季地图，看看喀纳斯、禾木和可可托海怎么走。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://liaoyiming222-art.github.io/travel-guide/assets/travel-icon.png">
+<meta property="og:image:alt" content="行走的蓝色行李箱">
+<meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><style>
 *{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:14px 12px;color:#193e4a;background-color:#fffbef;background-image:linear-gradient(#ceb78521 1px,transparent 1px),linear-gradient(90deg,#ceb78521 1px,transparent 1px);background-size:24px 24px;font:15px system-ui,"PingFang SC",sans-serif}header,h2,nav,.bar,footer,aside div{display:flex;align-items:center}header{gap:10px;font:700 22px "Songti SC","Noto Serif CJK SC",serif;letter-spacing:2px}header img{width:39px}header small{margin-left:auto;font:12px system-ui;color:#995437;background:#fae7c9;padding:5px 9px;border-radius:8px;letter-spacing:1px}button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0;font-weight:650}nav{background:#eeede0;border-radius:28px;padding:4px;justify-content:space-around;margin:13px 0 16px}nav button{height:37px;flex:auto;border-radius:25px;font-size:clamp(13px,3.8vw,16px)}nav .on,aside button{background:#145c70;color:white;box-shadow:0 3px 6px #174c5920}.bar{justify-content:space-between;margin-bottom:12px}h2{margin:0;gap:7px;font:bold 19px "Noto Serif CJK SC",serif}h2 span{border-bottom:2px solid #e5914c;border-radius:8%}h2 svg{width:30px}.bar button{border:1px solid #9bb5ac;border-radius:24px;padding:7px 14px;font-size:14px;background:#fffffa}article{overflow:auto;border-radius:21px;border:3px solid white;box-shadow:0 3px 12px #5654331a}article svg{display:block;width:100%}article.zoom svg{width:175%}g[role]{cursor:pointer}g[role]:hover rect,g[role]:focus rect{stroke:#cb681e;stroke-width:2.5}footer{font-size:13px;gap:18px;margin:12px 4px}i{display:inline-block;width:23px;border-top:3px solid #227669;margin-right:6px;vertical-align:middle}footer span+span i{border-top:3px dashed #bb5622}aside{padding:16px;border:1px solid #d6d5bf;background:#fffef9;border-radius:20px}aside div{justify-content:space-between;gap:8px}aside button{font-size:13px;border-radius:22px;padding:9px 13px}strong{font-size:18px}p{line-height:1.7;margin:9px 0 0;font-size:14px;color:#405e61}#line{color:#12685e;font-weight:650}summary{cursor:pointer;font-weight:650}details{border-top:1px dashed #c0c9bc;margin-top:16px;padding-top:14px}main{display:grid;gap:4px}#tip{font-size:12px;color:#65726d;margin:11px 2px}@media(min-width:760px){
 body{max-width:1240px;padding:18px 3vw}header{font-size:24px}nav{margin:12px 0}main{display:block}aside{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:14px 22px}aside div{grid-row:1/3;grid-column:2;gap:20px}details{grid-column:1/-1;margin-top:9px;padding-top:9px}p{margin:2px 0}footer{margin:10px 4px}article.zoom{max-height:75vh}article.zoom svg{width:145%}}
 footer{flex-wrap:wrap;gap:6px 13px}footer small{font-size:12px;color:#415953;margin-left:auto}.stubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px;margin-top:22px}
@@ -30,7 +38,7 @@ article>svg{width:100%;display:block}article.zoom>svg{width:185%}article svg svg
 <main><article></article><footer><span><i></i>公路</span><span><i></i>季节性公路</span></footer>
 <section id="prep" class="card"></section><section id="traffic" class="card"></section><section id="tickets" class="card"></section></main>
 <dialog><form method="dialog"><h3><span></span><button aria-label="关闭">×</button></h3></form><div id="detail"></div></dialog>
-<script>
+<script src="../../assets/transport-card.js?v=altay1"></script><script>
 const sketch=(v,body)=>'<svg aria-hidden="true" viewBox="0 0 '+v+'" fill="none" stroke="#244759" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+body+'</svg>'
 const swash=sketch('140 12','<path d="M3 8Q52 1 136 5M36 10Q61 7 108 8" stroke="#e59452" stroke-width="3"/>')
 const glyph={
@@ -169,14 +177,7 @@ dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
 function panel(){
  $('#prep').hidden=$('#traffic').hidden=!!page
  $('#prep').innerHTML=title('行前准备','prep')+'<p>'+['融雪期山路早晚易结冰，带防滑鞋和防风外套。','进村前备好防晒和薄外套。走阿禾公路，出发前加满油。','看三湾晨雾带保暖外套，提前订好老村或新村住宿。','阿禾公路冬季分时限行，限装雪地胎的7座及以下四驱越野车。出发前查当天路况。'][season]+'</p><p>前往白哈巴需办理边境通行证，随身携带身份证。</p>'
-const trip=(ic,type,a,b,c,n)=>'<div class="flight"><b>'+glyph[ic]+type+'</b><div class="rail">'+a+'<span>'+b+'</span>'+c+'</div></div><small>'+n+'</small>'
-const quote=(summer,winter)=>season===1?'夏季约 ¥'+summer:season===3?'冬季约 ¥'+winter:'夏季 ¥'+summer+' · 冬季 ¥'+winter
-const viaUrumqi=trip('plane','飞往乌鲁木齐','上海','约5小时半','乌鲁木齐', '虹桥 '+quote('1780','460–815')+'<br>浦东 '+quote('1485','600–700')+'<br>机场打车至乌鲁木齐站约30–40分 · ¥25–35/车')
- $('#traffic').innerHTML='<div class="title">'+title('交通路线','trip')+'<small>上海出发</small>'+glyph.paper+'</div>'+
-trip('plane','直飞','上海浦东','约6小时15分','阿勒泰雪都机场',quote('1480','1850–2240')+'<br>机场至金山广场约19分')+
-viaUrumqi+
-trip('train','火车','乌鲁木齐站','7小时13分起','阿勒泰站','V3735 · 7小时13分 · 硬座 ¥91 · 硬卧下 ¥169<br>Y995 · 9小时28分 · 硬座 ¥105 · 硬卧下 ¥197<br>V3741 · 13时24分 · 硬座 ¥105 · 硬卧下 ¥197')+
-trip('train','夜车','乌鲁木齐站','12小时07分','北屯市站','V3741 · 硬座 ¥93 · 至布尔津车程约1小时32分')
+if(!page)renderTransport($('#traffic'),'阿勒泰',season)
 }
 function changeSeason(j){season=j;$('#times').innerHTML=btns(seasons,j,'changeSeason');paint();panel()}
 function show(i){page=i;art.classList.remove('zoom');$('#zoom').textContent='放大';$('nav').innerHTML=btns(tabs,i,'show');$('h2').innerHTML=glyph.map+'<span>'+pages[i][0]+'</span>';changeSeason(season);window.scrollTo(0,0)}
