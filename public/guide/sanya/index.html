@@ -32,7 +32,7 @@ h3 .ink{position:relative}h3 .ink svg:last-child{position:absolute;top:94%;left:
 #tools.compact #locals{order:3;width:100%;flex-wrap:wrap}
 </style><header><a class="brand" href="../../index.html" title="返回全部目的地" aria-label="三亚旅行手册，返回全部目的地"><b><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="1" y="1" width="98" height="98" rx="20" fill="#fcefd5"/><g transform="rotate(-13 50 49)"><path d="M36 30V16Q36 11 41 11H61Q66 11 66 16V30" stroke="#075ea5" fill="none" stroke-width="8" stroke-linecap="round"/><path d="M32 69L21 80M64 68L72 85" stroke="#ed782d" stroke-width="8" stroke-linecap="round"/><path fill="#f87921" d="M23 77Q32 81 28 87C24 92 10 88 9 81Q9 73 15 73ZM68 84L80 79Q90 78 87 86Q81 94 69 94Q63 92 68 84Z"/><path fill="#0260a7" d="M13 40Q13 26 26 25L72 24Q86 24 87 39L86 63Q86 76 73 76L27 77Q13 77 13 65Z"/><g fill="#fff9e9"><ellipse cx="56" cy="45" rx="5.6" ry="6.8"/><ellipse cx="71" cy="45" rx="5.6" ry="6.8"/></g><g fill="#143d60"><circle cx="59" cy="45" r="2.6"/><circle cx="74" cy="45" r="2.6"/></g></g></svg>
  三亚旅行手册</b></a><nav></nav><button id="zoom" onclick="this.textContent=document.querySelector('article').classList.toggle('fit')?'放大':'全图'">放大</button></header><div id="tools" class="bar"><h3>互动地图</h3><div id="locals"></div><div id="seasons"><button id="dry" onclick="weather(0)">旱季 · 11-4月</button><button id="wet" onclick="weather(1)">雨季 · 5-10月</button></div></div><article class="fit"></article><footer><span><i></i>公路</span><span><i style="border:2px solid #254563;height:8px;background:repeating-linear-gradient(90deg,#254563 0 3px,transparent 3px 8px)"></i>铁路</span><span><i style="border-top:4px dashed #217bc2"></i>客船</span><span id="key"></span></footer><section id="prep"><h3>行前准备</h3><p>上岛前确认出发码头、停止检票和返程末班船，候船时间另留。</p><p>海边按现场开放泳区活动。雨季出发前查海况和景区公告。</p><p>带好实名购票证件。水世界购票前另查设施身高限制。</p></section><footer id="guideLegend" hidden></footer><div id="more"><aside><small id="climate"></small></aside>
-<section><aside><h3>交通路线</h3><small>上海出发 · 直飞</small></aside><div class="flight"><b>直飞</b><div class="rail">上海浦东<span>约 3 小时 35 分 · ¥720 起</span>三亚凤凰机场</div></div><small>南航 2027 年 1 月 2 日单程样本</small></section>
+<section id="transport"><aside><h3>交通路线</h3><small>上海出发 · 直飞</small></aside><div class="flight"><b>直飞</b><div class="rail">上海浦东<span>约 3 小时 35 分 · ¥720 起</span>三亚凤凰机场</div></div><small>南航 2027 年 1 月 2 日单程样本</small></section>
 <section id="newtickets"></section><section id="tickets"><aside><h3>门票预约</h3><small>成人起价样本 · 按出行日期核价</small></aside>
 <div class="line">蜈支洲岛 · 门船票<strong>¥133 起</strong><small>景区官网实名购票 · 上岛 08:00–16:00，船班按当天公告</small></div>
 <div class="line">后海村 · 皇后湾<strong>村落游览</strong><small>村口步行至海边，课程另计</small></div>
@@ -103,7 +103,7 @@ function controls(j){
  $('#locals').innerHTML=(sub?'<button onclick="draw(region)">区域地图</button>':'')+list.map(([id,d])=>`<button aria-pressed="${id===sub}" onclick="draw(region,-1,'${id}')">${d.title}导览</button>`).join('')
  $('footer').hidden=!!sub
  $('#guideLegend').hidden=!sub
- $('#more>aside').hidden=!!sub
+ $('#more>aside').hidden=!j||!!sub
  if(sub)$('#guideLegend').innerHTML='<button style="margin-left:auto;order:3;background:#fff1d9;color:#854111" onclick="info('+submaps[sub].n+')">'+submaps[sub].title+'实景</button>'+'<span><i></i>观光车</span><span><i style="border-top:4px dashed #99532b"></i>步行</span>'+(sub==='xidao'?'<span><i style="border-top:4px dashed #217bc2"></i>客船</span>':'')
 }
 function renderGuide(d,base,rand){
@@ -131,10 +131,10 @@ function renderGuide(d,base,rand){
  return s+'</svg>'
 }
 
-function update(j){controls(j);$('#more').hidden=!j;
+function update(j){controls(j);$('#transport').hidden=!!j;
 $('#prep').hidden=!!j
 $('#tickets').hidden=j!==4
-$('#newtickets').hidden=j===4
+$('#newtickets').hidden=!j||j===4
 $('#newtickets').innerHTML='<h3>门票预约</h3>'+ranges[j].map(n=>'<div class="line"><button onclick="info('+n+')">'+data[n][1]+'</button><strong>'+fees[n]+'</strong><small>'+notes[n]+'</small></div>').join('');ticketsArt(j)
 
 }
