@@ -58,9 +58,10 @@ footer i.stay{background:#ffdf99;border:1px solid #c4892b;width:19px;height:13px
 </style>
 <div id="tools" class="bar"><h3>互动地图</h3><div id="locals"></div><div id="seasons"></div></div>
 <article><svg id="map" viewBox="0 0 900 570"></svg></article>
-<footer id="key"></footer><div id="more"><section id="flight"><aside><h3>交通路线</h3><small>上海出发 · 直飞</small></aside><div class="flight"><b>直飞</b><div class="rail">上海浦东<span>约5小时35分 · ¥570</span>普吉国际机场</div></div><small>春秋航空 2027 年 2 月 13 日单程低价样本</small></section><section id="newtickets" hidden></section></div>
+<footer id="key"></footer><div id="more"><section id="flight"></section><section id="newtickets" hidden></section></div>
 <section id="prep"><h3>行前准备</h3><p>抵泰前三天内，准备护照、航班号和首晚住宿地址，免费填写 TDAC。</p><p id="weather"></p><p>带好泳衣、防晒用品、防水袋和少量泰铢现金。</p></section>
-</main><dialog><div id="info"></div><button onclick="this.parentNode.close()">关闭</button></dialog><script>
+</main><dialog><div id="info"></div><button onclick="this.parentNode.close()">关闭</button></dialog><script src="../../assets/transport-card.js"></script>
+<script>
 // Fare sources 2026-12-27
 // https://www.trip.com/flights/airport-pvg-city-hkt/
 // https://thailand-airport.com/phuket/taxi/
@@ -132,9 +133,7 @@ function mark(p,x,y,t,s,a,kind=0,w=146,img=''){let [u,v]=p;lines+=path('M'+p+'L'
 
 titleArt($('#tools h3'),'map')
 titleArt($('#prep h3'),'list')
-titleArt($('#flight h3'),'trip')
-$('#flight aside').insertAdjacentHTML('beforeend',glyph.paper)
-$('.flight b').insertAdjacentHTML('afterbegin',glyph.plane)
+
 function home(i,p,x,y,s){
 let minor=page===0&&i>=4&&h!==i
 mark(p,x,y,page===2?'住 · '+names[i]:(h===i?'住 · ':'')+names[i],page===2?'切换住宿区 ›':minor?'':s||'¥'+cost[i],page===2?'stay':'d'+i,h===i?2:1,minor?105:150)}
@@ -169,6 +168,7 @@ $('#seasons').innerHTML=['旱季 · 11–4月','雨季 · 5–10月'].map((t,i)=
 $('#locals').innerHTML=page===3?btn('‹ 出海地图','go(2)')+btn('直达浮桥','via=false;draw()',!via)+btn('途经天堂湾','via=true;draw()',via):page===2?btn('皮皮岛导览','go(3)'):''
 $('#weather').textContent=rain?'雨季出海先确认船班，海滩遇红旗请留在岸上。':'出海前确认接送地点、登船码头和末班船时间。'
 $('#flight').hidden=$('#prep').hidden=page!==0
+if(!page)renderTransport($('#flight'),'普吉岛',Number(rain))
 $('#newtickets').hidden=!page
 lines=labels=pins=''
 let b='<defs><g id="arthill"><path d="M-68 0Q-44-14-30-45T6-68Q18-65 30-39T66 0Q8 10-68 0" fill="#82b792"/><path d="M-68 0Q-44-14-30-45T6-68Q-10-58-9-41T-24-6L-8-18Q-13-8-5 2" fill="#a1c888"/><path d="M14-52Q21-26 44-11M1-38L9-23" fill="none" stroke="#6ca68a" stroke-width="3"/></g><g id="artgrove"><ellipse rx="38" ry="7" fill="#578e63" opacity=".25"/><path fill="#499976" d="M-36 0Q-44-18-28-19Q-27-36-13-30Q-6-51 9-38Q20-34 16-24Q34-27 29-13Q44-7 34 1Z"/><path fill="#90b95f" d="M-36 0Q-44-18-28-19Q-27-36-13-30Q-6-51 9-38Q-9-38-6-25Q-22-29-20-14Q-34-16-36 0"/><path fill="#66ab64" d="M-17 1Q-22-15-8-13Q0-30 13-18Q26-16 22 1"/><path stroke="#c1d779" stroke-width="3" d="M-12-7l5 2m11-8l4-4m10 9l7-4"/></g><g id="artcloud" fill="#fffef3"><path d="M-79 0Q-70-10-48-8Q-44-26-24-22Q-12-52 12-34Q24-31 25-21Q48-25 51-9L90 0Z"/><path d="M-27 9h66" stroke="#ffffed" stroke-width="4"/></g><g id="artpalm"><path d="M0 0Q9-35-4-68L0-69Q15-38 7 1Z" fill="#b37a4a"/><path fill="#16786b" d="M-2-66Q-31-77-39-44Q-33-50-26-55L-22-61 -22-56 -6-64Q-28-48-13-28Q-10-32-10-43L-6-43 -5-53 0-64Q25-60 29-31Q44-56 4-68Q31-63 46-54Q35-83 0-70Q-11-97-33-83Z"/><path fill="#529e4e" d="M-2-67Q-17-94-46-65L-30-69 -26-74 -26-70ZM0-67Q7-95 32-88L16-81 10-82 11-78Z"/><circle cy="-63" r="4" fill="#e39942"/></g><g id="artboat"><ellipse cy="16" rx="37" ry="4" fill="#419fb3" opacity=".5"/><path d="M-26 5H26L14 15H-15Z" fill="#215779"/><path d="M-23 5H25" stroke="#fff6d5" stroke-width="4"/><path d="M-21 0H1V-41Z" fill="#fffdf2"/><path d="M5 0V-32Q23-13 20 0Z" fill="#f48755"/><path d="M1-42L-11-38 1-34" fill="#eb6545"/></g><linearGradient id="water" x2="0" y2="1"><stop stop-color="'+(rain?'#c8e1e4':'#96e7db')+'"/><stop offset="1" stop-color="'+(rain?'#88b8ce':'#58b9dd')+'"/></linearGradient><linearGradient id="green" x2=".7" y2="1"><stop stop-color="'+(rain?'#abd1a0':'#b2d5a2')+'"/><stop offset="1" stop-color="'+(rain?'#78af8c':'#f9f0c0')+'"/></linearGradient></defs><rect width="900" height="570" fill="url(#water)"/>'

@@ -32,7 +32,7 @@ h3 .ink{position:relative}h3 .ink svg:last-child{position:absolute;top:94%;left:
 #tools.compact #locals{order:3;width:100%;flex-wrap:wrap}
 </style><header><a class="brand" href="../../index.html" title="返回全部目的地" aria-label="三亚旅行手册，返回全部目的地"><b><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="1" y="1" width="98" height="98" rx="20" fill="#fcefd5"/><g transform="rotate(-13 50 49)"><path d="M36 30V16Q36 11 41 11H61Q66 11 66 16V30" stroke="#075ea5" fill="none" stroke-width="8" stroke-linecap="round"/><path d="M32 69L21 80M64 68L72 85" stroke="#ed782d" stroke-width="8" stroke-linecap="round"/><path fill="#f87921" d="M23 77Q32 81 28 87C24 92 10 88 9 81Q9 73 15 73ZM68 84L80 79Q90 78 87 86Q81 94 69 94Q63 92 68 84Z"/><path fill="#0260a7" d="M13 40Q13 26 26 25L72 24Q86 24 87 39L86 63Q86 76 73 76L27 77Q13 77 13 65Z"/><g fill="#fff9e9"><ellipse cx="56" cy="45" rx="5.6" ry="6.8"/><ellipse cx="71" cy="45" rx="5.6" ry="6.8"/></g><g fill="#143d60"><circle cx="59" cy="45" r="2.6"/><circle cx="74" cy="45" r="2.6"/></g></g></svg>
  三亚旅行手册</b></a><nav></nav><button id="zoom" onclick="this.textContent=document.querySelector('article').classList.toggle('fit')?'放大':'全图'">放大</button></header><div id="tools" class="bar"><h3>互动地图</h3><div id="locals"></div><div id="seasons"><button id="dry" onclick="weather(0)">旱季 · 11-4月</button><button id="wet" onclick="weather(1)">雨季 · 5-10月</button></div></div><article class="fit"></article><footer><span><i></i>公路</span><span><i style="border:2px solid #254563;height:8px;background:repeating-linear-gradient(90deg,#254563 0 3px,transparent 3px 8px)"></i>铁路</span><span><i style="border-top:4px dashed #217bc2"></i>客船</span><span id="key"></span></footer><section id="prep"><h3>行前准备</h3><p>上岛前确认出发码头、停止检票和返程末班船，候船时间另留。</p><p>海边按现场开放泳区活动。雨季出发前查海况和景区公告。</p><p>带好实名购票证件。水世界购票前另查设施身高限制。</p></section><footer id="guideLegend" hidden></footer><div id="more"><aside><small id="climate"></small></aside>
-<section id="transport"><aside><h3>交通路线</h3><small>上海出发 · 直飞</small></aside><div class="flight"><b>直飞</b><div class="rail">上海浦东<span>约 3 小时 35 分 · ¥720 起</span>三亚凤凰机场</div></div><small>南航 2027 年 1 月 2 日单程样本</small></section>
+<section id="transport"></section>
 <section id="newtickets"></section><section id="tickets"><aside><h3>门票预约</h3><small>成人起价样本 · 按出行日期核价</small></aside>
 <div class="line">蜈支洲岛 · 门船票<strong>¥133 起</strong><small>景区官网实名购票 · 上岛 08:00–16:00，船班按当天公告</small></div>
 <div class="line">后海村 · 皇后湾<strong>村落游览</strong><small>村口步行至海边，课程另计</small></div>
@@ -41,6 +41,7 @@ h3 .ink{position:relative}h3 .ink svg:last-child{position:absolute;top:94%;left:
 <div class="line">C 秀 · 普通席<strong>¥196 起</strong><small>按日期选场次 · 12 月 19:30 场样本</small></div>
 <div class="line">三亚国际免税城<strong>10:00–22:00</strong><small>购物配套 · 按离岛时间安排提货</small></div></section></div>
 </main><dialog><button onclick="this.parentNode.close()">关闭</button><div></div></dialog>
+<script src="../../assets/transport-card.js"></script>
 <script>
 const data=[["西线", "大小洞天", "2–3小时", "08:30–17:30", "待核", "沿海步道看石船与小洞天。", "29"], ["西线", "南山文化旅游区", "3–4小时", "08:00–17:00", "入园待核，园内车往返 ¥30", "从不二法门入园，海上观音与南山寺分开定位。", "68.1 12.1"], ["西线", "天涯小镇", "1–2小时", "街区全天", "待核", "沿黄龙街走到海边，拍摄临海街巷。", "29.2 X1"], ["西线", "天涯海角", "1.5–2小时", "3–9月 08:00–18:30，其他月份至18:00", "携程免费预约", "沿海岸步行看天涯石刻。", "68 70"], ["西线", "西岛", "半天", "08:00–17:30，另看船班", "携程 ¥92／95 起", "渔村看珊瑚石墙和海上书房，牛王岭另留往返时间。", "9 37 70 70.1"], ["西线", "椰梦长廊", "1小时", "日落前后为建议时段", "待核", "沿椰林海岸散步看日落。", "0 X3"], ["市区", "大东海", "1–2小时", "泳区另核", "待核", "从公共入口到沙滩，沿滨海栈道散步。", "0.1 X14"], ["市区", "小东海", "45–60分", "入口待核", "待核", "从公共岸线看礁石海岸。", "X15 35"], ["市区", "半山半岛帆船港", "30–60分", "入港条件待核", "出海另计", "在港湾看帆船，出海按订单找登船点。", "15.1"], ["市区", "鹿回头", "1.5–2小时", "08:00–22:30", "携程免费预约", "上山俯瞰三亚湾与市区夜景。", "15.2 70.1"], ["市区", "三亚千古情", "2–3小时", "15:00–21:30，场次另核", "待核", "以剧场演出为主，按场次安排入园。", "22.1"], ["亚龙湾", "亚龙湾公共沙滩", "2–3小时", "泳区另核", "项目另计", "从公共沙滩入口到海边玩沙、看海。", "75 X1"], ["亚龙湾", "热带天堂森林公园", "2–3小时，含项目4–5小时", "08:00–18:00", "携程 ¥130／158 起", "乘车到山顶看海湾，索桥和玻璃栈桥按需选择。", "X12 30.3 70 70.1"], ["海棠湾", "蜈支洲岛", "半天至一天", "截检和返船待核", "携程 ¥133／140 起", "码头周边可步行，远端观景点另看环岛车。", "67 X8 X9 70 70.1"], ["海棠湾", "后海村", "1–2小时", "冲浪按场次", "课程另计", "从村口步行到皇后湾，冲浪集合点与登岛码头分开。", "30 55"], ["海棠湾", "亚特兰蒂斯", "按项目", "水世界10:00–18:00，17:00止入，随季节调整", "携程水世界 ¥188／232 起，水族馆 ¥148 起，C秀待核", "水世界、水族馆和C秀分开选。", "33 22.2 70 70.1"], ["海棠湾", "三亚国际免税城", "1–3小时", "10:00–22:00", "购物配套", "按离岛时间预留提货时间。", "13.3"]], tabs=['总览','西线 · 三亚湾','市区 · 大东海','亚龙湾','海棠湾'], $=q=>document.querySelector(q)
 const maps=[
@@ -132,6 +133,7 @@ function renderGuide(d,base,rand){
 }
 
 function update(j){controls(j);$('#transport').hidden=!!j;
+ if(!j)renderTransport($('#transport'),'三亚',season);
 $('#prep').hidden=!!j
 $('#tickets').hidden=j!==4
 $('#newtickets').hidden=!j||j===4
@@ -312,10 +314,6 @@ new ResizeObserver(([entry])=>{
 new MutationObserver(fitTools).observe(document.querySelector('#locals'),{attributes:true,childList:true})
 document.fonts.ready.then(fitTools)
 titleArt(document.querySelector('#tools h3'),'map')
-const flight=document.querySelector('.flight')
-titleArt(flight.previousElementSibling.querySelector('h3'),'trip')
-flight.previousElementSibling.insertAdjacentHTML('beforeend',glyph.paper)
-flight.querySelector('b').insertAdjacentHTML('afterbegin',glyph.plane)
 const sea=sketch('52 47','<circle cx="39" cy="10" r="7" fill="#ffc06b"/><path d="M8 31Q22 19 42 31Z" fill="#ffdc8a"/><path d="M23 26Q25 14 17 10M4 36q6 6 12 0t12 0t12 0t9 0"/><path d="M18 11Q7 2 3 17L18 11Q29 1 34 15Z" fill="#72c2a4"/>')
 function ticketsArt(j){
  if(!j)return

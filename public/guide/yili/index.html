@@ -30,6 +30,7 @@ dialog{color:inherit;width:min(390px,92vw);max-height:86dvh;padding:16px}dialog:
 <main><article></article><footer><span><i></i>公路</span><span><i></i>季节性公路</span></footer>
 <section id="prep" class="card"></section><section id="traffic" class="card"></section><section id="tickets" class="card"></section></main>
 <dialog><form method="dialog"><h3><span></span><button aria-label="关闭">×</button></h3></form><div id="detail"></div></dialog>
+<script src="../../assets/transport-card.js"></script>
 <script>
 const sketch=(v,body)=>'<svg aria-hidden="true" viewBox="0 0 '+v+'" fill="none" stroke="#244759" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+body+'</svg>'
 const swash=sketch('140 12','<path d="M3 8Q52 1 136 5M36 10Q61 7 108 8" stroke="#e59452" stroke-width="3"/>')
@@ -175,12 +176,7 @@ function panel(){
 const prep=$('#prep'),tickets=$('#tickets'),traffic=$('#traffic')
 prep.hidden=traffic.hidden=!!page;tickets.hidden=!page
 prep.innerHTML=title('行前准备','prep')+tips[season].map(t=>'<p>'+t+'</p>').join('')+'<p>随身带身份证，自驾带驾驶证。订票时分清景区门票、区间车和自驾车票。</p>'
-const trip=(ic,type,a,b,c,n)=>'<div class="flight"><b>'+glyph[ic]+type+'</b><div class="rail">'+a+'<span>'+b+'</span>'+c+'</div></div><small>'+n+'</small>'
-traffic.innerHTML='<div class="title">'+title('交通路线','trip')+'<small>上海出发</small>'+glyph.paper+'</div>'+
-(season===1?trip('plane','直飞','上海虹桥','约 5小时55分','伊宁机场','暑期 MU6253 · 单程约 ¥1,000 起 · 落地先游伊宁市区')+
-trip('plane','直飞','上海浦东','约 5小时25分','博乐机场','暑期 FM7327 · 先游赛里木湖，再经果子沟去伊宁'):season===3?trip('plane','直飞','上海浦东','约 6小时','伊宁机场','春运 MU6843 · 2027 年 1 月 23 日起计划执飞'):'')+
-trip('plane','空铁联程','上海虹桥','约 5小时35分','乌鲁木齐机场','冬季单程样本 ¥400 起 · 机场到乌鲁木齐站约 30–40 分钟。')+
-trip('train','城际','乌鲁木齐站','约 5小时30分 · ¥128 起','伊宁站','C841 早班车 · 前一晚抵达乌鲁木齐可选')
+if(!page)renderTransport(traffic,'伊犁',season)
 tickets.innerHTML=title('门票预约','ticket')+'<div class="stubs">'+groups[page].map(([n,i,...ts])=>'<div class="stub"><b>'+glyph[i]+n+'</b>'+ts.map(t=>'<div class="line"><button onclick="choose(\''+t+'\')">'+spots[t][0]+'</button><strong>'+fare(t)+'</strong><small>'+ticketNote(t)+'</small></div>').join('')+'</div>').join('')+'</div>'
 }
 function choose(t){

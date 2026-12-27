@@ -78,7 +78,7 @@ main{width:min(94%,1370px);margin:26px auto 55px;display:grid;gap:22px}.panel{ba
 <div class="stage" id="stage"><div class="surface" id="surface"><img class="map-image" id="mapImage" src="maps/winter.webp" alt="黄山冬季登山图，含步道、索道、景区接驳及暂停通行路段" width="1440" height="1963"><div id="hotspots"></div></div></div>
 
 <p class="caption" id="seasonNote">冬季西海大峡谷、天都峰暂停通行，莲花峰轮休。索道运营以当日公告为准。</p></section>
-<section class="panel body" id="transport" hidden><div class="title"><svg><use href="#bagIcon"/></svg><h2>交通路线</h2><svg style="margin-left:auto;width:48px"><use href="#planeIcon"/></svg></div><div class="travel-row"><div class="mode"><svg><use href="#trainIcon"/></svg>高铁</div><div class="segment"><span>上海松江</span><span class="mid">约1小时59分 · ¥190样本</span><span>黄山北站</span></div></div><div class="travel-row"><div class="mode"><svg><use href="#trainIcon"/></svg>高铁</div><div class="segment"><span>上海虹桥</span><span class="mid">约3小时6分 · ¥209样本</span><span>黄山北站</span></div></div><p class="smallnote">参考车次 G7301、G3073，实际以购票日期为准。黄山北站至汤口景区换乘中心约50–60分钟。</p></section>
+<section class="panel body" id="transport" hidden></section>
 <section class="panel body" id="tickets" hidden><div class="title"><svg><use href="#ticketIcon"/></svg><h2>门票预约</h2></div><div class="tickets">
 <article class="ticket"><h3><svg><use href="#ticketIcon"/></svg>景区及景交</h3><div class="item"><strong>黄山风景区 <b>¥150–190 参考</b></strong><p>按出行日期、入口和时段实名预约。普通观景点包含在景区门票内。</p></div><div class="item"><strong>南门景交 <b>¥19 单程参考</b></strong><p>前山慈光阁、后山云谷寺方向。</p></div></article>
 <article class="ticket"><h3><svg><use href="#cableIcon"/></svg>索道</h3><div class="item"><strong>云谷 / 太平索道 <b>¥65–80 参考</b></strong><p>单程，按照购票日期核价。</p></div><div class="item"><strong>玉屏索道 <b>平旺季 ¥90参考</b></strong><p>单程，冬游票价按官方公告。</p></div><div class="item"><strong>东海索道 <b>¥100–125参考</b></strong><p>单程，分季节核价。</p></div></article>
@@ -86,6 +86,7 @@ main{width:min(94%,1370px);margin:26px auto 55px;display:grid;gap:22px}.panel{ba
 </div><p class="smallnote" style="margin-top:13px">成人门票参考样本，黄山旅游官方平台按日期核价。</p></section>
 </main>
 <dialog class="detail" id="detail" aria-labelledby="detailName"><button class="close" aria-label="关闭景点详情">×</button><figure id="detailFigure" hidden><img id="detailPhoto" alt=""><figcaption><span id="photoCredit"></span> · <a href="photos/credits.html" target="_blank" rel="noopener">图片来源</a></figcaption></figure><div class="detail-body"><h3 id="detailName"></h3><p id="detailText"></p><div id="detailMeta" hidden></div></div></dialog>
+<script src="../../assets/transport-card.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const map=$('map'),hike=$('hike'),prep=$('prep'),transport=$('transport'),tickets=$('tickets'),stage=$('stage'),surface=$('surface'),image=$('mapImage');
@@ -121,6 +122,7 @@ function prepSeason(){document.querySelector('#prep p:last-child').textContent=s
 prepSeason();
 function setOverviewZoom(value){ovZoom=Math.max(1,Math.min(3,value));const base=ovStage.clientWidth;ovSurface.style.width=(base*ovZoom)+'px';ovSurface.style.maxWidth=ovZoom===1?'100%':'none';ovStage.style.maxHeight=ovZoom===1?'none':'min(75vh,850px)';if(ovZoom===1)ovStage.scrollTo(0,0);$('ovMinus').disabled=ovZoom===1;$('ovPlus').disabled=ovZoom===3}
 $('ovMinus').onclick=()=>setOverviewZoom(ovZoom-.5);$('ovFit').onclick=()=>setOverviewZoom(1);$('ovPlus').onclick=()=>setOverviewZoom(ovZoom+.5);
+renderTransport(transport,'黄山')
 function switchView(next,hash=true){document.querySelector('.close').click();view=next;map.hidden=prep.hidden=next!=='overview';hike.hidden=transport.hidden=tickets.hidden=next!=='hiking';$('overviewBtn').setAttribute('aria-pressed',next==='overview');$('hikingBtn').setAttribute('aria-pressed',next==='hiking');$('jump').innerHTML=next==='overview'?'<a href="#map" data-scroll>互动地图</a><a href="#prep" data-scroll>行前准备</a>':'<a href="#hike" data-scroll>互动地图</a><a href="#transport" data-scroll>交通路线</a><a href="#tickets" data-scroll>门票预约</a>'; $('jump').querySelector('a')?.setAttribute('aria-current','location');if(hash){history.replaceState(null,'',next==='hiking'?'#hiking':'#overview');window.scrollTo({top:0,behavior:'instant'})}if(next==='hiking')setZoom(1);else setOverviewZoom(1)}
 $('overviewBtn').onclick=()=>switchView('overview');$('hikingBtn').onclick=$('mountainLink').onclick=()=>switchView('hiking');$('mountainLink').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();switchView('hiking')}};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-scroll]');if(a){e.preventDefault();for(const x of $('jump').querySelectorAll('a'))x.removeAttribute('aria-current');a.setAttribute('aria-current','location');document.querySelector(a.hash)?.scrollIntoView({behavior:'smooth',block:'start'})}});
