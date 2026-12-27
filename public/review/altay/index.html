@@ -167,7 +167,7 @@ function panel(){
  $('#prep').hidden=$('#traffic').hidden=!!page
  $('#prep').innerHTML=title('行前准备','prep')+'<p>'+['融雪期山路早晚易结冰，带防滑鞋和防风外套。','进村前备好防晒和薄外套。走阿禾公路，出发前加满油。','看三湾晨雾带保暖外套，提前订好老村或新村住宿。','阿禾公路冬季分时限行，限装雪地胎的7座及以下四驱越野车。出发前查当天路况。'][season]+'</p><p>前往白哈巴需办理边境通行证，随身携带身份证。</p>'
 const trip=(ic,type,a,b,c,n)=>'<div class="flight"><b>'+glyph[ic]+type+'</b><div class="rail">'+a+'<span>'+b+'</span>'+c+'</div></div><small>'+n+'</small>'
- $('#traffic').innerHTML='<div class="title">'+title('交通路线','trip')+'<small>上海出发</small>'+glyph.paper+'</div>'+trip('plane','直飞','上海浦东',season===3?'约6小时15分':'约5小时40分','阿勒泰雪都机场','落地后驾车到金山广场约19分')+trip('plane','飞往乌鲁木齐','上海','约5小时30分','乌鲁木齐','天山国际机场打车到乌鲁木齐站约30–40分')+trip('train','夜车','乌鲁木齐站','约9小时28分','阿勒泰站','先去布尔津，可选停靠北屯市站的夜车，约8小时35分。')
+ $('#traffic').innerHTML='<div class="title">'+title('交通路线','trip')+'<small>上海出发</small>'+glyph.paper+'</div>'+trip('plane','直飞','上海浦东',season===3?'约6小时15分':'约5小时40分','阿勒泰雪都机场','落地后驾车到金山广场约19分')+trip('plane','飞往乌鲁木齐','上海','约5小时30分','乌鲁木齐','冬季单程样本 ¥400–780 · 机场打车到乌鲁木齐站约30–40分')+trip('train','夜车','乌鲁木齐站','约9小时28分','阿勒泰站','Y995 ¥105 起 · 先去布尔津可在北屯市站下车，约8小时35分，¥93 起。')
 }
 function changeSeason(j){season=j;$('#times').innerHTML=btns(seasons,j,'changeSeason');paint();panel()}
 function show(i){page=i;art.classList.remove('zoom');$('#zoom').textContent='放大';$('nav').innerHTML=btns(tabs,i,'show');$('h2').innerHTML=glyph.map+'<span>'+pages[i][0]+'</span>';changeSeason(season);window.scrollTo(0,0)}
