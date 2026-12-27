@@ -147,8 +147,11 @@ routes.forEach(([i,j,id,m,dx=0,dy=0],n)=>{
 })
 points.forEach(([x,y,a,icon,target],i)=>{
  if(page===2&&season===3&&(i===1||i===2))return
- let hub=['plane','train'].includes(icon),w=a.length*f+(hub?38:18),fill=target?'#214675':hub?'#edfaff':'#fffdf3',c=target?'white':hub?'#225984':'#19434a'
- glyphs+='<g class="point" '+action(i,a)+' transform="translate('+x*X+' '+y+')">'+(icons[icon]?'<g transform="translate(0 -16)" stroke="#234b50" stroke-width="1.6">'+icons[icon]+'</g>':'')+'<rect x="'+(-w/2)+'" y="-17" width="'+w+'" height="34" rx="10" fill="'+fill+'" stroke="'+(target?'white':hub?'#397799':'#487c70')+'" stroke-width="1.8"/>'+(hub?glyph[icon].replace('<svg ','<svg width="22" height="22" x="'+(-w/2+4)+'" y="-11" '):'')+'<text x="'+(hub?11:0)+'" y="5.5" font-size="'+f+'" font-weight="700" fill="'+c+'">'+a+'</text></g>'
+ const hub=['plane','train'].includes(icon),w=a.length*f+(hub?38:18)
+ // Jump targets can also be visitor facilities. Classify them before styling links.
+ const facility=/(游客中心|换乘中心|门票站|停车点| P3|游船码头|桥头站|湖边站|禾木山庄站)$/.test(a)
+ const [fill,c,border]=facility?['#ede5fa','#493466','#80679e']:hub?['#edfaff','#225984','#397799']:target?['#214675','white','white']:['#fffdf3','#19434a','#487c70']
+ glyphs+='<g class="point" '+action(i,a)+' transform="translate('+x*X+' '+y+')">'+(icons[icon]?'<g transform="translate(0 -16)" stroke="#234b50" stroke-width="1.6">'+icons[icon]+'</g>':'')+'<rect x="'+(-w/2)+'" y="-17" width="'+w+'" height="34" rx="'+(facility?5:10)+'" fill="'+fill+'" stroke="'+border+'" stroke-width="1.8"/>'+(hub?glyph[icon].replace('<svg ','<svg width="22" height="22" x="'+(-w/2+4)+'" y="-11" '):'')+'<text x="'+(hub?11:0)+'" y="5.5" font-size="'+f+'" font-weight="700" fill="'+c+'">'+a+'</text></g>'
 })
 art.innerHTML=s+labels+glyphs+'</svg>'
 $('footer').innerHTML=[...leg].filter(m=>!(season===3&&m==='hike')).map(m=>'<span><i style="border-top:3px '+(m==='foot'?'dotted':modes[m][2]?'dashed':'solid')+' '+(m==='bus'&&season===3?'#51667d':modes[m][1])+'"></i>'+(m==='bus'&&season===3?'景区交通方向':modes[m][0])+'</span>').join('')
