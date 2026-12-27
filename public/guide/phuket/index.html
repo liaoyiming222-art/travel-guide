@@ -128,7 +128,7 @@ let fs=16,ht=29,dy=1
 let w=Math.ceil(Math.max(...rows.map(([,t])=>Array.from(t).reduce((a,c)=>a+(c===' '?0.32:c.charCodeAt(0)<128||c==='–'?.61:1),0)))*fs+fs)
 rows.forEach(([id,t],i)=>{
 let cy=y+(i-(rows.length-1)/2)*(ht+2)/dy
-labels+='<g class="time" data="'+id+'" tabindex="0" role="button" aria-label="'+R[id][2]+'到'+R[id][3]+' '+t+'" transform="translate('+x+' '+cy+') scale(1 '+1/dy+')"><rect x="'+(-w/2)+'" y="'+(-ht/2)+'" width="'+w+'" height="'+ht+'" rx="'+(fs*.55)+'" fill="#925137" stroke="#fffdf6" stroke-width="'+(fs*.125)+'"/>'+txt(0,fs*.35,t,fs,'white',750)+'</g>'
+labels+='<g class="time" data="'+id+'" tabindex="0" role="button" aria-label="'+R[id][1]+'到'+R[id][2]+' '+t+'" transform="translate('+x+' '+cy+') scale(1 '+1/dy+')"><rect x="'+(-w/2)+'" y="'+(-ht/2)+'" width="'+w+'" height="'+ht+'" rx="'+(fs*.55)+'" fill="#925137" stroke="#fffdf6" stroke-width="'+(fs*.125)+'"/>'+txt(0,fs*.35,t,fs,'white',750)+'</g>'
 })
 }
 function mark(p,x,y,t,s,a,kind=0,w=146,img=''){let [u,v]=p;lines+=path('M'+p+'L'+[x,y],kind===1||kind===2?'#ad732d':'#507b78',1.7);pins+='<circle cx="'+u+'" cy="'+v+'" r="6" fill="#23675d" stroke="white" stroke-width="3"/>'+card(x,y,t,s,a,kind,w)+(img?icon(img,x,y-46,42):'')}
