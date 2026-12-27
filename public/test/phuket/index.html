@@ -89,7 +89,25 @@ function btn(t,f,on){return '<button class="'+(on?'on':'')+'" onclick="'+f+'">'+
 function txt(x,y,t,n=16,c='#173f4b',w=650){return '<text text-anchor="middle" x="'+x+'" y="'+y+'" font-size="'+n+'" font-weight="'+w+'" fill="'+c+'">'+t+'</text>'}
 function path(d,c,w=3,dash='',fill='none'){return '<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+dash+'" fill="'+fill+'"/>'}
 function card(x,y,t,s='',a='',kind=0,w=146){let [f,b,c]=[['#fffef5','#91afa5','#153e4c'],['#fff0c9','#cfa256','#77491c'],['#ffd276','#aa641a','#643812'],['#1c6676','#fffbea','#fffef2'],['#fffffff2','#96bcb6','#255964']][kind],ht=kind==4?27:s?54:34;return '<g '+(a?'data="'+a+'" tabindex="0" role="button" aria-label="'+t+'"':'')+'><rect x="'+(x-w/2)+'" y="'+(y-ht/2)+'" width="'+w+'" height="'+ht+'" rx="10" fill="'+f+'" stroke="'+b+'" stroke-width="1.4"/>'+txt(x,y+(s?-4:5),t,kind==4?14:17,c)+(s?txt(x,y+17,s,14,c,500):'')+'</g>'}
-function route(k,p,x,y,m=0,pre='',custom=''){let [t]=R[k],v=custom||pre+t+' 分钟';lines+=path('M'+p.join(' L'),['#227666','#176998','#a35b2c','#778a89'][m],3.6,['','8 7','2 6','5 8'][m]);labels+=card(x,y,v,'',k,4,Math.max(100,v.replace(/[^\x00-\xff]/g,'aa').length*7.4+16))}
+const narrow=matchMedia('(max-width:700px)')
+narrow.addEventListener('change',()=>draw())
+function duration(k){
+const t=R[k][0]
+if(t.includes('–'))return t+'分'
+return +t>=60?Math.floor(t/60)+'小时'+(+t%60?+t%60+'分':''):t+'分'
+}
+function route(k,p,x,y,m=0,prefix='',second='',other=''){
+const color=['#0e6556','#165d82','#99451d','#496373'][m],d='M'+p.join(' L')
+lines+=path(d,'#fffdf5',narrow.matches?10:8)+path(d,color,narrow.matches?6:4.6,['','10 7','3 7','6 8'][m])
+let rows=[[k,prefix+duration(k)]]
+if(second)rows.push([second,other+duration(second)])
+let fs=narrow.matches?25:17,ht=narrow.matches?46:32,dy=narrow.matches?1.85:1
+let w=Math.ceil(Math.max(...rows.map(([,t])=>Array.from(t).reduce((a,c)=>a+(c===' '?0.32:c.charCodeAt(0)<128||c==='–'?.61:1),0)))*fs+fs)
+rows.forEach(([id,t],i)=>{
+let cy=y+(i-(rows.length-1)/2)*(ht+2)/dy
+labels+='<g class="time" data="'+id+'" tabindex="0" role="button" aria-label="'+R[id][2]+'到'+R[id][3]+' '+t+'" transform="translate('+x+' '+cy+') scale(1 '+1/dy+')"><rect x="'+(-w/2)+'" y="'+(-ht/2)+'" width="'+w+'" height="'+ht+'" rx="'+(fs*.55)+'" fill="'+color+'" stroke="white" stroke-width="'+(fs*.125)+'"/>'+txt(0,fs*.35,t,fs,'white',750)+'</g>'
+})
+}
 function mark(p,x,y,t,s,a,kind=0,w=146,img=''){let [u,v]=p;lines+=path('M'+p+'L'+[x,y],kind===1||kind===2?'#ad732d':'#507b78',1.7);pins+='<circle cx="'+u+'" cy="'+v+'" r="6" fill="#23675d" stroke="white" stroke-width="3"/>'+card(x,y,t,s,a,kind,w)+(img?icon(img,x,y-46,42):'')}
 
 titleArt($('#tools h3'),'map')
@@ -130,7 +148,7 @@ b+=art('boat',page===1?760:64,516,.67)+art('boat',page===1?799:103,530,.4)
 if(page==0){
 b+=land(64,18,.72,.78)+isle(107,95,58)+isle(773,367,74)+isle(533,436,46)+isle(442,484,48)+icon('plane',327,50,44)+icon('town',550,228,47)+icon('boat',650,395,53)+txt(126,493,'安  达  曼  海',20,'#407e88')
 let P=[[301,245],[308,327],[318,389],[522,277],[306,187],[316,130]]
-route(a,[[337,81],[366,126],[367,Math.max(P[h][1]-20,142)],P[h]],474,137,0,'机场 → '+names[h]+'  ')
+route(a,[[337,81],[385,123],[385,Math.max(P[h][1]-20,146)],P[h]],385,h==5?125:h==4?143:173)
 mark([337,81],460,66,'普吉国际机场','','airport',3,166)
 ;[5,4,0,1,2].forEach((i,j)=>home(i,P[i],205,117+j*69,feel[i]))
 home(3,P[3],684,242,feel[3])
@@ -148,12 +166,12 @@ b+=txt(748,89,'普 吉 岛',27,'#417f80')+txt(748,114,rain?'雨季 · 留意海�
 if(page==1){
 b+=land(-78,-90,1.17,1)+icon('palm',84,456,70)+txt(100,524,'安 达 曼 海',19,'#47838c')
 let P=[[291,210],[310,292],[322,374],[699,270],[305,128],[331,46]],q=[5,4,0,1,2]
-q.forEach((i,j)=>{home(i,P[i],132,46+j*82);if(j)route(['','F09','F10','B01','B02'][j],[P[q[j-1]],P[i]],264,5+j*82)})
+q.forEach((i,j)=>{home(i,P[i],132,46+j*82);if(j)route(['','F09','F10','B01','B02'][j],[P[q[j-1]],P[i]],(P[q[j-1]][0]+P[i][0])/2,5+j*82)})
 home(3,P[3],805,269)
-if(z)route(z,[P[h],[484,P[h][1]],[645,270],P[3]],496,P[h][1])
-route('B06',[[547,361],P[3]],689,331)
-route('B07',[P[2],[357,435]],305,410)
-route('B08',[[357,435],[418,526]],398,480)
+if(z)route(z,[P[h],[484,P[h][1]],[645,270],P[3]],479,P[h][1])
+route('B06',[[547,361],P[3]],621,317)
+route('B07',[P[2],[357,435]],340,406)
+route('B08',[[357,435],[418,526]],386,478)
 mark([547,361],685,420,'查龙寺','佛塔 · 45–60 分','d6',0,164,'temple')
 mark([357,435],217,453,'三海滩观景台','','d7',0,166)
 mark([418,526],544,528,'神仙半岛','日落 · 45–60 分','d8',0,175)
@@ -161,23 +179,23 @@ b+=icon('town',795,208,64)+icon('hill',479,437,51)+icon('palm',797,449,60)
 }
 if(page==2){
 b+=path('M345 -6H680L596 43Q502 25 451 87L396 117L368 72Z','#fff0be',4,'','url(#green)')+land(165,125,.4,.39)+isle(96,130,61)+isle(741,375,80)+isle(502,459,43)+isle(359,493,42)
-let p=[[292,239],[300,281],[304,311],[428,251],[298,205],[310,177]][h],u=[386,84],v=[446,273],w=[402,319]
+let p=[[292,239],[300,281],[304,311],[380,254],[298,230],[303,213]][h],u=[386,84],v=[446,273],w=[402,319]
 home(h,p,119,258)
-route(g,[p,[332,141],u],294,155)
-route(c,[p,w],299,337)
-route(e,[p,v],473,222,0,names[h]+' → 拉萨达  ')
+route(g,[p,[324,158],u],324,158)
+route(c,[p,[287,340],w],287,340)
+route(e,[p,[470,207],v],470,207)
 mark(u,501,54,'塔普拉姆码头','攀牙府 · SeaStar',g,3,180)
 mark(v,560,262,'拉萨达码头','',e,3)
 mark(w,517,314,'查龙码头','',c,3)
 mark([96,130],103,45,'斯米兰群岛',rain?'5月中旬起休养':'4号岛 · 8号岛','d11',0,180)
-route('H04',[u,[96,130]],232,89,rain?3:1,'','4号岛 70–80 分钟')
-labels+=card(104,180,'8号岛 75–85 分钟','','H05',4,155)
-route('D01',[v,[741,375]],689,319,1,'','客轮 120 分钟')
-labels+=card(738,278,'快艇 60 分钟','','E01',4,115)
+route('H04',[u,[96,130]],228,109,rain?3:1,'4号岛 ','H05','8号岛 ')
+
+route('D01',[v,[642,356],[741,375]],642,356,1,'客轮 ','E01','快艇 ')
+
 mark([741,375],750,435,'皮皮岛','进入导览 ›','phi',0,166)
-route('H01',[w,[502,459]],512,389,1)
-route('H02',[w,[359,493]],320,406,1)
-route('H03',[[502,459],[359,493]],420,447,1)
+route('H01',[w,[516,399],[502,459]],516,399,1)
+route('H02',[w,[314,411],[359,493]],314,411,1)
+route('H03',[[502,459],[359,493]],430,476,1)
 mark([502,459],571,525,'珊瑚岛','','d10',0,132)
 mark([359,493],266,528,'皇帝岛','','d9',0,132)
 b+=icon('boat',113,393,68)+txt(120,460,'安 达 曼 海',18,'#47838c')+txt(704,111,'普吉岛出海',22,'#347078')+txt(704,140,rain?'雨季 · 出发前确认船班':'旱季 · 快艇与客轮',15,'#347078')
@@ -191,16 +209,26 @@ mark(l,778,206,'长滩','海边休闲','d13')
 mark(v,547,383,'天堂湾','长尾船游览','d15')
 mark(f,477,515,'洛萨玛湾浮桥','','J05',3,162)
 mark(m,110,421,'玛雅湾',rain?'8–9 月休养':'沙滩观景','d14')
-route('J01',[o,l],556,185,1)
-route('J02',[o,[417,277],v],398,252,1)
-if(via)route('J04',[v,[432,441],f],495,450,1)
-else route('J03',[o,[542,267],[668,370],[661,471],f],655,300,1)
-route('J05',[f,m],194,478,2,'步行 ')
+route('J01',[o,l],541,179,1)
+route('J02',[o,[417,277],v],415,252,1)
+if(via)route('J04',[v,[432,441],f],431,440,1)
+else route('J03',[o,[542,267],[728,362],[728,471],f],728,362,1)
+route('J05',[f,m],282,453,2,'步行 ')
 b+=txt(749,478,'安 达 曼 海',17,'#407e88')
 }
-$('#map').setAttribute('aria-label',['普吉岛总览','本岛游玩','出海跳岛','皮皮岛导览'][page]);$('#map').innerHTML=b+lines+pins+labels
+$('#map').setAttribute('aria-label',['普吉岛总览','本岛游玩','出海跳岛','皮皮岛导览'][page]);let sy=narrow.matches?1.85:1
+$('#map').setAttribute('viewBox','0 0 900 '+(570*sy))
+$('#map').innerHTML='<g transform="scale(1 '+sy+')">'+b+lines+pins+labels+'</g>'
+if(narrow.matches){
+ for(let node of $('#map').querySelectorAll('g[data]:not(.time),text,use:not([transform])')){
+ if(node.closest('g[data]')&&node.tagName!=='g')continue
+ let box=node.getBBox(),cx=box.x+box.width/2,cy=box.y+box.height/2
+ let scale=node.matches('g[data]')?Math.min(1.33,(Math.min(cx,900-cx)-6)*2/box.width):1
+ node.setAttribute('transform','translate('+cx+' '+cy+') scale('+scale+' '+scale/sy+') translate('+(-cx)+' '+(-cy)+') '+(node.getAttribute('transform')||''))
+ }
+}
 
-$('#key').innerHTML=(page!=3?'<span><i class="stay"></i>住宿区域</span><span><i></i>驾车</span>':'<span><i style="border-top:3px dotted #a35b2c"></i>步行</span>')+(page!=1?'<span><i style="border-top:3px dashed #176998"></i>乘船</span>':'')
+$('#key').innerHTML=(page!=3?'<span><i class="stay"></i>住宿区域</span><span><i></i>驾车</span>':'<span><i style="border-top:3px dotted #a35b2c"></i>步行</span>')+(page!=1?'<span><i style="border-top:3px dashed #165d82"></i>乘船</span>':'')
 if(page){
 let groups=[[],[['西岸海滩','漂流',0,1,2,4,5],['老镇与寺庙','镇内',3,6],['观景与日落','景区内',7,8]],[['皇帝岛与珊瑚岛','漂流',9],['皮皮岛船票','ferry',12],['斯米兰群岛','景区内',11]],[['大皮皮岛','ferry',12,13],['小皮皮岛','漂流',14,15]]][page]
 $('#newtickets').innerHTML='<aside><h3>门票预约</h3></aside><div class="stubs">'+groups.map(([title,id,...arr])=>'<div class="stub"><b>'+glyph[id]+title+'</b>'+arr.map(i=>'<div class="line">'+btn(i===9?'双岛一日游':i===12?'通塞码头':D[i][0].replace('（候选）','').split('·').pop(),"openCard(\'d"+i+"\')")+'<strong>'+price(i)+'</strong></div>').join('')+'</div>').join('')+'</div>'
