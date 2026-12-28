@@ -1,6 +1,6 @@
 # 小箱出发 · 总站明信片
 
-[五张实卡](https://liaoyiming222-art.github.io/travel-guide/components/postcards/) · [下载封面、人物、邮戳和玩法图标](https://liaoyiming222-art.github.io/travel-guide/components/postcards/#assets) · [目的地数据](../public/assets/postcards/destinations.json) · [组件目录](../public/assets/postcards/)
+[总站实卡](https://liaoyiming222-art.github.io/travel-guide/components/postcards/) · [下载封面、人物、邮戳和玩法图标](https://liaoyiming222-art.github.io/travel-guide/components/postcards/#assets) · [目的地数据](../public/assets/postcards/destinations.json) · [组件目录](../public/assets/postcards/)
 
 ## 封面设计风格
 

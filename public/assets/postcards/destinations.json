@@ -108,5 +108,28 @@
       ]
     ],
     "theme": "green"
+  },
+  {
+    "name": "阿勒泰",
+    "region": "新疆",
+    "href": "guide/altay/index.html",
+    "cover": "altay.webp",
+    "person": "person-snowboard.svg",
+    "features": [
+      [
+        "湖湾",
+        "river-bend"
+      ],
+      [
+        "木屋",
+        "cabin"
+      ],
+      [
+        "滑雪",
+        "ski"
+      ]
+    ],
+    "theme": "ocean",
+    "crop": "center"
   }
 ]
