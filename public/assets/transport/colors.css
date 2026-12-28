@@ -1,0 +1,12 @@
+:root {
+  --trip-paper: #fffdf4;
+  --trip-border: #456676;
+  --trip-panel: #edf4ec;
+  --trip-text: #173947;
+  --trip-accent: #e9904c;
+  --trip-flight: #09669d;
+  --trip-rail: #965020;
+  --trip-metro: #744d95;
+  --trip-road: #08735f;
+  --trip-walk: #4b6470;
+}

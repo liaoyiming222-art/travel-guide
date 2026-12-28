@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex">
 <title>交通卡片 · 小箱出发视觉资产库</title>
 <link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../assets/transport/colors.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#193e4d;background:#fcf9ef;background-image:linear-gradient(#b0955b0c 1px,transparent 1px),linear-gradient(90deg,#b0955b0c 1px,transparent 1px);background-size:26px 26px;font:15px/1.6 system-ui,sans-serif}
@@ -32,13 +33,39 @@ small{font:500 13px system-ui;color:#536c6d;margin-left:9px}
 #count{font-size:14px;color:#506765}
 @media(max-width:890px){#list{grid-template-columns:100%}main{max-width:640px}#key>div{flex-direction:column;gap:5px}#key{padding:10px 7px;gap:4px}.sample{width:12vw;max-width:72px}}
 @media(max-width:540px){header span{font-size:12px}header a:first-child{font-size:15px;gap:6px}button{padding:8px 10px;font-size:13px}#count{display:none}#key{margin-bottom:20px}#key>div{font-size:13px}h2{font-size:18px}h1{margin-top:17px}}
+.switch{display:flex;gap:24px;border-bottom:1px solid #c8d3cb;margin-bottom:22px}
+.switch a{font-weight:650;padding:9px 2px;font-size:16px;text-decoration:none;color:#506765}
+.switch a[aria-current]{color:#163e50;border-bottom:3px solid #e9904c}
+#assets h2{display:flex;align-items:center;margin:26px 0 12px;font-size:18px}
+#assets h2 a{margin-left:auto}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tile{padding:16px 10px;border:1px solid #cfdbd2;border-radius:16px;display:grid;justify-items:center;align-items:center;text-align:center;gap:6px;background:#fffdf5;color:#173947;text-decoration:none}
+.tile:hover{border-color:#08735f}
+.tile img{width:85%;height:48px;object-fit:contain;margin:4px 0 8px}
+#lines img{width:100%;height:20px;object-fit:fill}
+.tile code{font-size:12px;color:#536c6d}
+.tile span{color:#106459;font-size:13px}
+.tile i{width:100%;height:34px;border-radius:8px;border:1px solid #193e4d21}
+#colors .tile{padding:10px}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile code{font-size:11px}#icons a:last-child,#lines a:last-child{grid-column:1/-1}#lines img{max-width:260px}}
 </style>
 <main>
 <header><a href="../../"><img src="../../assets/logo.svg" width="34" height="34" alt="">小箱出发<span>视觉资产库</span></a><a href="https://github.com/liaoyiming222-art/travel-guide/blob/main/docs/transport.md">制作规范 ↗</a></header>
 <h1>交通路线卡片</h1>
+<div class="switch"><a href="#cards">卡片示例</a><a href="#assets">基础资产</a></div>
+<section id="cards">
 <div class="controls"><nav aria-label="筛选卡片"></nav><span id="count" role="status"></span></div>
 <div id="key" aria-label="交通线型"></div>
 <div id="list"></div>
+</section>
+<section id="assets" hidden>
+<h2>图标 <small>SVG</small></h2>
+<div class="tiles" id="icons"></div>
+<h2>路线 <small>SVG</small></h2>
+<div class="tiles" id="lines"></div>
+<h2>配色 <a href="../../assets/transport/colors.css" download>下载 CSS ↓</a></h2>
+<div class="tiles" id="colors"></div>
+</section>
 </main>
 <script src="../../assets/transport-card.js"></script>
 <script>
@@ -103,5 +130,46 @@ for(const [mode,label] of Object.entries({flight:'飞机',rail:'铁路',metro:'�
  document.querySelector('#key').append(item)
 }
 filter(current)
+const folder='../../assets/transport/'
+const modes={flight:'飞机',rail:'铁路',metro:'地铁',road:'汽车',walk:'步行'}
+function downloads(id,labels,prefix=''){
+ for(const [key,label] of Object.entries(labels)){
+   const filename=prefix+key+'.svg'
+   const link=document.createElement('a')
+   link.href=folder+filename
+   link.download=filename
+   link.className='tile'
+   link.innerHTML='<img alt="" src="'+link.href+'"><b>'+label+'</b><code>'+filename+'</code><span>下载 SVG ↓</span>'
+   document.getElementById(id).append(link)
+ }
+}
+downloads('icons',{trip:'行李箱',plane:'飞机',train:'列车',change:'换乘',paper:'纸飞机'})
+downloads('lines',modes,'line-')
+const palette={paper:'卡片底色',border:'边框',panel:'路线底色',text:'站名',accent:'标题下划线',...modes}
+function switchPanel(){
+ const assets=location.hash==='#assets'
+ document.getElementById('assets').hidden=!assets
+ document.getElementById('cards').hidden=assets
+ for(const a of document.querySelectorAll('.switch a')){
+   if((a.hash==='#assets')===assets)a.setAttribute('aria-current','page')
+   else a.removeAttribute('aria-current')
+ }
+ if(assets){
+   const colors=document.querySelector('#colors')
+   colors.replaceChildren()
+   const style=getComputedStyle(document.documentElement)
+   for(const [key,label] of Object.entries(palette)){
+     const value=style.getPropertyValue('--trip-'+key).trim()
+     const box=document.createElement('div')
+     box.className='tile'
+     box.innerHTML='<i style="background:'+value+'"></i><b>'+label+'</b><code>'+value+'</code><code>--trip-'+key+'</code>'
+     colors.append(box)
+   }
+ }
+ if(assets||location.hash==='#cards')scrollTo(0,0)
+ else if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
+}
+window.addEventListener('hashchange',switchPanel)
+switchPanel()
 </script>
 </html>

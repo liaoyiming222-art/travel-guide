@@ -22,6 +22,34 @@
 | --- | --- | --- |
 | ![直飞](transport/sanya.png) | ![两条高铁](transport/huangshan.png) | ![直飞、空铁联程和高铁](transport/west.png) |
 
+## 单独使用图标、线型或配色
+
+[预览并下载](https://liaoyiming222-art.github.io/travel-guide/components/transport/#assets) · [源文件目录](../public/assets/transport/) · [配色 CSS](../public/assets/transport/colors.css)
+
+整卡用下方的 `renderTransport`。只需要图标或路线时，在攻略页直接引用 SVG，无需加载卡片脚本。
+
+| 用途 | 文件 |
+| --- | --- |
+| 卡头 | 行李箱 `trip.svg`、纸飞机 `paper.svg` |
+| 方案图标 | 飞机 `plane.svg`、列车 `train.svg`、换乘 `change.svg` |
+| 路线 | `line-flight.svg`、`line-rail.svg`、`line-metro.svg`、`line-road.svg`、`line-walk.svg` |
+
+从 `public/guide/目的地/index.html` 引用的例子如下。图标保持原比例，线型设为 20 px 高，宽度跟随容器。自带起终点和方向箭头，适合独立路段。
+
+```html
+<link rel="stylesheet" href="../../assets/transport/colors.css">
+<div style="color:var(--trip-text)">
+  <img src="../../assets/transport/plane.svg" width="30" alt=""> 直飞
+  <img src="../../assets/transport/line-flight.svg" width="100%" height="20" alt="飞往">
+</div>
+```
+
+同一文件多次使用时，优先通过 `img` 引用，隔离 SVG 内部的图案和遮罩 ID。颜色变量见在线资产页。
+
+### 维护方式
+
+正式卡片仍由 `transport-card.js` 渲染。修改组件后，在仓库根目录运行 `node tools/export-transport.mjs`，再运行 `node tools/export-transport.mjs --check` 核对导出文件。脚本提取图标、配色和航线曲线。其余 CSS 线型、端点和箭头由[导出脚本](../tools/export-transport.mjs)用 SVG 绘制，改动形状时同步调整脚本，并在展示页对照「卡片示例」和「基础资产」。
+
 ## 新目的地接入
 
 1. 在公共组件的 `data` 中新增目的地，沿用相近案例的结构。路线格式为 `[标题, 图标, 站点数组, 路段数组]`，每段为 `[方式, 耗时, 价格]`。站点数比路段数多一。图标用 `plane`、`train` 或 `change`。金额省略 ¥，免费段填「免费」。
