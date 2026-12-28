@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>明信片人物对比 · 小箱出发</title>
+<link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../assets/postcards/cards.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ee;background-image:linear-gradient(#ad966013 1px,transparent 1px),linear-gradient(90deg,#ad966013 1px,transparent 1px);background-size:24px 24px;font:15px/1.55 system-ui,sans-serif;color:#193e4d}
+.intro,main,header,nav{width:91%;max-width:1370px;margin:auto}
+header,header a,nav,.bar{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;padding:18px 0;border-bottom:1px solid #ddd9cd}
+header a{font-weight:750;text-decoration:none;color:inherit;font-size:17px}
+header span{font-size:13px;color:#53706c}
+h1{font:700 clamp(26px,4vw,35px) 'Songti SC',serif;margin:24px 0 8px}
+p{margin:6px 0 14px;color:#496467;font-size:14px}
+.bar{position:sticky;top:0;z-index:3;background:#faf7eef7;padding:10px 0;border-bottom:1px solid #dfdece}
+nav{gap:5px}
+button{border:none;cursor:pointer;font:650 14px system-ui;color:#264b57;border-radius:25px;background:#e5ebe2;padding:10px 19px}
+button[aria-pressed=true]{background:#174966;color:white}
+nav button:last-child{margin-left:auto}
+#cards{padding-top:50px}
+#cards.pair{row-gap:58px}
+.pair .post{position:relative}
+.pair .post:before{content:attr(data-label);position:absolute;bottom:calc(100% + 7px);left:12px;color:#176253;font:bold 14px system-ui}
+[hidden]{display:none!important}
+#zoom{padding-top:20px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));padding-bottom:45px}
+figure{margin:0;display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:12px 0;background:#fffdf6;border-radius:22px;border:1px solid #e3dfd3}
+figcaption{font-weight:700;grid-column:1/-1;margin-bottom:12px}
+figure img{height:112px;display:block;margin:0 auto 10px}
+figure div{font-size:13px;color:#446762}
+figure div+div{border-left:1px dashed #c1cbc5}
+@media(max-width:1000px){.intro,main,header,nav{width:93%}}
+@media(orientation:portrait),(max-width:700px){.intro,main,header,nav{max-width:760px}}
+@media(max-width:520px){button{padding:10px 0;flex:1;font-size:13px}nav button:last-child{flex:1.13}header{padding:12px 0}h1{margin-top:15px}}
+</style>
+<header><a href="../../"><img alt="" width="34" src="../../assets/logo.svg">小箱出发</a><span>明信片设计审核</span></header>
+<div class="intro"><h1>卡片上的小旅行家</h1><p>切换 A、B 看同一位置的 28 px 人物。当前总站用的是普吉岛 B 版和其余四站的 A 版。</p></div>
+<div class="bar"><nav aria-label="人物风格"><button id="a">A 手绘</button><button id="b">B 几何</button><button id="pair">逐站对照</button><button id="large">放大 4 倍</button></nav></div>
+<main><section id="cards" class="postcards"></section><section id="zoom" hidden></section></main>
+<script src="../../assets/postcards/cards.js"></script>
+<script>
+const cards=document.querySelector('#cards'),zoom=document.querySelector('#zoom'),buttons=[...document.querySelectorAll('button')]
+async function start(){
+ const data=await (await fetch('../../assets/postcards/destinations.json')).json()
+ const others={skier:'ski',beach:'surf',traveler:'hike','phuket-diver':'diver','yili-rider':'ride'}
+ const sets=data.filter(d=>d.person.slice(0,-4) in others)
+ const variants=sets.map(d=>{
+   const key=d.person.slice(0,-4)
+   const files=['../../assets/'+d.person,others[key]+'.svg']
+   return key==='phuket-diver'?files.reverse():files
+ })
+ const labels=['A 手绘','B 几何']
+ sets.forEach((d,i)=>{
+   const group=document.createElement('figure'),caption=document.createElement('figcaption')
+   caption.textContent=d.name
+   group.append(caption)
+   variants[i].forEach((src,j)=>{
+     const cell=document.createElement('div'),img=new Image()
+     img.alt=d.name+labels[j]
+     img.src=src
+     cell.append(img,labels[j])
+     group.append(cell)
+   })
+   zoom.append(group)
+ })
+ function draw(){
+   const mode=buttons.find(b=>'#'+b.id===location.hash)?.id||'a'
+   buttons.forEach(b=>b.setAttribute('aria-pressed',b.id===mode))
+   const pair=mode==='pair'
+   const changeLayout=cards.classList.contains('pair')!==pair||cards.hidden!==(mode==='large')
+   zoom.hidden=mode!=='large'
+   cards.hidden=!zoom.hidden
+   if(!cards.hidden){
+     if(!cards.childElementCount||changeLayout)renderPostcards(cards,pair?sets.flatMap(d=>[d,d]):sets,'../../')
+     cards.classList.toggle('pair',pair)
+     Array.from(cards.children).forEach((card,i)=>{
+       const k=pair?i%2:Number(mode==='b')
+       card.dataset.label=labels[k]
+       card.querySelector('.person').src=variants[pair?Math.floor(i/2):i][k]
+     })
+   }
+   if(changeLayout)scrollTo(0,0)
+ }
+ buttons.forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.id);draw()})
+ addEventListener('hashchange',draw)
+ draw()
+}
+start().catch(()=>cards.textContent='加载失败，请刷新重试。')
+</script></html>
