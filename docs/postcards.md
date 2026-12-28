@@ -4,7 +4,7 @@
 
 ## 新增目的地
 
-1. 从当地最有辨识度的景色选封面。对照长白山和三亚的手绘插画，保持明亮天空、清晰前后景，主体在手机裁切后仍完整。把 WebP 封面和透明背景 SVG 人物放在 public/assets 下。人物按 28 px 高度观察动作和轮廓，沿用已定稿的简化精度。
+1. 从当地最有辨识度的景色选封面。对照长白山和三亚的手绘插画，保持明亮天空、清晰前后景，主体在手机裁切后仍完整。把 WebP 封面和透明背景 SVG 人物放在 public/assets 下。人物统一采用 [B 版几何风](https://liaoyiming222-art.github.io/travel-guide/review/people/#b)。
 2. 选三个能帮助游客区分目的地的短标签。按含义从资产页选择图标，填文件名去掉 .svg。新增玩法图标采用 48 × 48 画布、深蓝圆角描边和清晰色块，存入 public/assets/postcards。
 3. 在 destinations.json 中增加一条记录。标题默认深蓝，可选 green 或 ocean。封面和邮票共用原图，按主体位置选用 crop 为 center 或 stamp 为 left。五张卡片统一使用深蓝「查看攻略」和同一枚邮戳。
 4. 在仓库根目录运行下方命令。将生成的 public/index.html 与所改数据、素材一起提交。展示页自动读取同一份数据。
@@ -20,7 +20,7 @@ node tools/build-postcards.mjs --check
 {
   "name": "黄山", "region": "安徽",
   "href": "guide/huangshan/index.html",
-  "cover": "huangshan.webp", "person": "traveler.svg",
+  "cover": "huangshan.webp", "person": "person-hike.svg",
   "theme": "green", "stamp": "left",
   "features": [["奇松", "pine"], ["云海", "clouds"], ["登山", "hike"]]
 }
@@ -40,6 +40,12 @@ node tools/build-postcards.mjs --check
     .then(data => renderPostcards(document.getElementById('destinations'), data, '../../'))
 </script>
 ```
+
+## 人物绘制与验收
+
+以普吉岛浮潜和黄山登山人物为参照。人物面向右侧，约三到四头身，深棕色圆角描边，清晰的平涂色块。优先用动作和装备表现当地玩法，例如滑雪板、登山杖或脚蹼。使用透明背景 SVG，收紧画布留白，脚底或装备落在卡片上沿。
+
+先把新人物放到总站五个现有人物旁，按 28 px 实际高度检查轮廓、头身比和线条粗细，再放大检查手脚与装备的衔接。用视觉对照决定简化程度，文件大小仅用于记录加载成本。
 
 ## 验收
 

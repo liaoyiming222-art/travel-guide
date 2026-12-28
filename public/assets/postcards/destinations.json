@@ -4,7 +4,7 @@
     "region": "吉林",
     "href": "guide/changbaishan/index.html",
     "cover": "lake.webp",
-    "person": "skier.svg",
+    "person": "person-ski.svg",
     "features": [
       [
         "天池",
@@ -25,7 +25,7 @@
     "region": "海南",
     "href": "guide/sanya/index.html",
     "cover": "sanya.webp",
-    "person": "beach.svg",
+    "person": "person-surf.svg",
     "features": [
       [
         "海岛",
@@ -46,7 +46,7 @@
     "region": "安徽",
     "href": "guide/huangshan/index.html",
     "cover": "huangshan.webp",
-    "person": "traveler.svg",
+    "person": "person-hike.svg",
     "features": [
       [
         "奇松",
@@ -92,7 +92,7 @@
     "region": "新疆",
     "href": "guide/yili/index.html",
     "cover": "yili.webp",
-    "person": "yili-rider.svg",
+    "person": "person-ride.svg",
     "features": [
       [
         "草原",

@@ -36,7 +36,7 @@ figure div+div{border-left:1px dashed #c1cbc5}
 @media(max-width:520px){button{padding:10px 0;flex:1;font-size:13px}nav button:last-child{flex:1.13}header{padding:12px 0}h1{margin-top:15px}}
 </style>
 <header><a href="../../"><img alt="" width="34" src="../../assets/logo.svg">小箱出发</a><span>明信片设计审核</span></header>
-<div class="intro"><h1>卡片上的小旅行家</h1><p>切换 A、B 看同一位置的 28 px 人物。当前总站用的是普吉岛 B 版和其余四站的 A 版。</p></div>
+<div class="intro"><h1>卡片上的小旅行家</h1><p>切换 A、B 看同一位置的 28 px 人物。总站已统一采用 B 版几何风。</p></div>
 <div class="bar"><nav aria-label="人物风格"><button id="a">A 手绘</button><button id="b">B 几何</button><button id="pair">逐站对照</button><button id="large">放大 4 倍</button></nav></div>
 <main><section id="cards" class="postcards"></section><section id="zoom" hidden></section></main>
 <script src="../../assets/postcards/cards.js"></script>
@@ -44,13 +44,9 @@ figure div+div{border-left:1px dashed #c1cbc5}
 const cards=document.querySelector('#cards'),zoom=document.querySelector('#zoom'),buttons=[...document.querySelectorAll('button')]
 async function start(){
  const data=await (await fetch('../../assets/postcards/destinations.json')).json()
- const others={skier:'ski',beach:'surf',traveler:'hike','phuket-diver':'diver','yili-rider':'ride'}
- const sets=data.filter(d=>d.person.slice(0,-4) in others)
- const variants=sets.map(d=>{
-   const key=d.person.slice(0,-4)
-   const files=['../../assets/'+d.person,others[key]+'.svg']
-   return key==='phuket-diver'?files.reverse():files
- })
+ const handDrawn={'长白山':'../../assets/skier.svg','三亚':'../../assets/beach.svg','黄山':'../../assets/traveler.svg','普吉岛':'diver.svg','伊犁':'../../assets/yili-rider.svg'}
+ const sets=data.filter(d=>Object.hasOwn(handDrawn,d.name))
+ const variants=sets.map(d=>[handDrawn[d.name],'../../assets/'+d.person])
  const labels=['A 手绘','B 几何']
  sets.forEach((d,i)=>{
    const group=document.createElement('figure'),caption=document.createElement('figcaption')
