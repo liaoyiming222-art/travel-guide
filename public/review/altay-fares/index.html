@@ -37,7 +37,7 @@ article>svg{width:100%;display:block}article.zoom>svg{width:185%}article svg svg
 #detail svg{width:100%;display:block;border-radius:13px;margin-top:12px}
 #detail .journey{border-top:1px dashed #ced7ce;padding-top:7px;font-size:13px}
 #detail button{margin-top:8px}button:focus-visible{outline:3px solid #ea914d}
-</style><link rel="stylesheet" href="../../assets/tickets/cards.css"><script src="../../assets/tickets/cards.js"></script>
+</style><link rel="stylesheet" href="../../assets/tickets/cards.css"><script src="../../assets/map-visual.js?v=1"></script><script src="../../assets/tickets/cards.js"></script>
 <header><a href="../../" aria-label="旅行手册总站"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTgiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iI2ZjZWZkNSIvPjxnIHRyYW5zZm9ybT0icm90YXRlKC0xMyA1MCA0OSkiPjxwYXRoIGQ9Ik0zNiAzMFYxNlEzNiAxMSA0MSAxMUg2MVE2NiAxMSA2NiAxNlYzMCIgc3Ryb2tlPSIjMDc1ZWE1IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMiA2OUwyMSA4ME02NCA2OEw3MiA4NSIgc3Ryb2tlPSIjZWQ3ODJkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGZpbGw9IiNmODc5MjEiIGQ9Ik0yMyA3N1EzMiA4MSAyOCA4N0MyNCA5MiAxMCA4OCA5IDgxUTkgNzMgMTUgNzNaTTY4IDg0TDgwIDc5UTkwIDc4IDg3IDg2UTgxIDk0IDY5IDk0UTYzIDkyIDY4IDg0WiIvPjxwYXRoIGZpbGw9IiMwMjYwYTciIGQ9Ik0xMyA0MFExMyAyNiAyNiAyNUw3MiAyNFE4NiAyNCA4NyAzOUw4NiA2M1E4NiA3NiA3MyA3NkwyNyA3N1ExMyA3NyAxMyA2NVoiLz48ZyBmaWxsPSIjZmZmOWU5Ij48ZWxsaXBzZSBjeD0iNTYiIGN5PSI0NSIgcng9IjUuNiIgcnk9IjYuOCIvPjxlbGxpcHNlIGN4PSI3MSIgY3k9IjQ1IiByeD0iNS42IiByeT0iNi44Ii8+PC9nPjxnIGZpbGw9IiMxNDNkNjAiPjxjaXJjbGUgY3g9IjU5IiBjeT0iNDUiIHI9IjIuNiIvPjxjaXJjbGUgY3g9Ijc0IiBjeT0iNDUiIHI9IjIuNiIvPjwvZz48L2c+PC9zdmc+Cg==" alt="">阿勒泰旅行手册</a></header><nav aria-label="阿勒泰地图分区"></nav>
 <div class="bar"><h2></h2><div id="times" aria-label="季节"></div><button id="zoom">放大</button></div>
 <main><article></article><footer><span><i></i>公路</span><span><i></i>季节性公路</span></footer>
@@ -47,6 +47,7 @@ article>svg{width:100%;display:block}article.zoom>svg{width:185%}article svg svg
 const sketch=(v,body)=>'<svg aria-hidden="true" viewBox="0 0 '+v+'" fill="none" stroke="#244759" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+body+'</svg>'
 const swash=sketch('140 12','<path d="M3 8Q52 1 136 5M36 10Q61 7 108 8" stroke="#e59452" stroke-width="3"/>')
 const glyph={
+ferry:sketch('56 52','<path d="M13 27V13h30v14M23 13V6h10v7" fill="#fff7d8"/><path fill="#51b8b0" d="M4 28l24-7 24 7-10 14H14Z"/><path d="M28 22v15M17 17h6m10 0h6M4 44q6 6 12 0t12 0t12 0t12 0" stroke-width="3"/>'),
 map:sketch('58 52','<path d="M4 14l16-6 14 6 18-6v34l-17 6-15-6-16 5Z" fill="#ffefc9"/><path d="M20 8v34l15 6-1-34Z" fill="#85c7b5"/><path stroke-dasharray="3 4" d="M10 37q3-17 13-10t21 7"/><path d="M37 29Q17 6 35 3q21 1 2 26Z" fill="#ea7753"/><circle cx="36" cy="12" r="4" fill="#fff7eb"/>'),
 plane:sketch('56 52','<path d="M6 20l6-4 14 3L42 6Q53 2 49 12L34 26l3 15-5 4-8-13-10 7v7l-4 2-4-9-3-5 4-3 6 1 7-7Z" fill="#b1dfed"/><path d="M19 26l6-6M5 40l7-6M25 32l9-7"/><path d="M37 10l4 5 5-5-4-4Z" fill="#ee9956"/>'),
 change:sketch('56 52','<circle cx="28" cy="26" r="22" fill="#b0ded2"/><path d="M13 21h29l-8-8m8 17H13l8 8" stroke-width="3.5"/>'),
@@ -168,7 +169,7 @@ function tip(a){
  }
  return notes[a]||''
 }
-const modes={ski:['雪场方向','#7b4773','9 4 2 4'],car:['自驾','#106957'],bus:['景区交通','#215c90','7 5'],foot:['步行','#854275','2 5'],hike:['户外徒步','#874471','8 4 2 4'],pass:['阿禾公路','#a84612','11 5'],transfer:['进山换乘','#475764','4 5']}
+const modes={ski:['雪场方向','#7b4773','9 4 2 4'],car:['自驾','#126858'],bus:['景区交通','#425e98','5 6'],foot:['步行','#705078','.1 7'],hike:['户外徒步','#705078','.1 7'],pass:['阿禾公路','#126858','11 5'],transfer:['进山换乘','#475764','4 5']}
 const both=(id)=>mins[id]? (mins[id]>=60?Math.floor(mins[id]/60)+'小时':'')+(mins[id]%60?mins[id]%60+'分':''):extra[id]
 let routes,points
 function paint(){
@@ -189,25 +190,26 @@ routes.forEach(([i,j,id,m,dx=0,dy=0],n)=>{
  if(m==='ski'&&season!==3)return
  let [name,c,dash]=modes[m];leg.add(m)
  if(m==='hike'&&season===3)return
- if(m==='bus'&&season===3)c='#51667d'
- s+='<path d="'+d+'" fill="none" stroke="#fffdf6" stroke-width="8"/><path class="route" data-n="'+n+'" d="'+d+'" fill="none" stroke="'+c+'" stroke-width="4" stroke-dasharray="'+(dash||'none')+'"/><path d="'+d+'" fill="none" stroke="transparent" stroke-width="16" cursor="pointer" onclick="inspectPoint('+(-n-1)+')"/>'
+ if(m==='pass'&&season!==3)dash='';if(m==='pass'&&season===3)c='#777d80'
+ s+='<path d="'+d+'" fill="none" stroke="#fffdf6" stroke-width="8"/><path class="route" data-route="'+n+'" data-n="'+n+'" d="'+d+'" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(dash||'none')+'"/><path d="'+d+'" fill="none" stroke="transparent" stroke-width="16" cursor="pointer" onclick="inspectPoint('+(-n-1)+')"/>'
  let val=m==='pass'?('阿禾公路'+(season===3?'限行':'')):both(id)
  if(!val||season===3&&extra[id])return
  const w=Array.from(val).reduce((a,v)=>a+(v.charCodeAt(0)>255?1:.62)*tf,12)
  let t=({B01:.47,B03:.48,A05:.58,A08:.48,A06:.46,A03:.49,A11:page===3?.38:.48,D01:page===0?.60:.5})[id]??.5,at=(x,y,z)=>x*(1-t)**2+2*y*t*(1-t)+z*t*t
- labels+='<g class="time" data-n="'+n+'" '+action(-n-1,a+'到'+b+' '+val)+' transform="translate('+at(x,cx,u)*X+' '+at(y,cy,v)+')"><rect x="'+(-w/2)+'" y="-12" width="'+w+'" height="24" rx="5" fill="#ffedb6" stroke="#986022" stroke-width="1.45"/><text y="4.6" font-size="'+tf+'" font-weight="700" fill="#582f0d">'+val+'</text></g>'
+ labels+='<g class="time" data-place="time" data-focus="'+n+'" data-n="'+n+'" '+action(-n-1,a+'到'+b+' '+val)+' transform="translate('+at(x,cx,u)*X+' '+at(y,cy,v)+')"><rect x="'+(-w/2)+'" y="-12" width="'+w+'" height="24" rx="5" fill="#ffedb6" stroke="#986022" stroke-width="1.45"/><text y="4.6" font-size="'+tf+'" font-weight="700" fill="#582f0d">'+val+'</text></g>'
 })
 points.forEach(([x,y,a,icon,target],i)=>{
  if(page===2&&season===3&&(i===1||i===2))return
  if(season!==3&&((page===2&&i===10)||(page===4&&i===7)))return
- const hub=['plane','train'].includes(icon),w=a.length*f+(hub?38:18)
+ if(a==='游船码头')icon='ferry';const hub=['plane','train','ferry'].includes(icon),w=a.length*f+(hub?38:18)
  // Jump targets can also be visitor facilities. Classify them before styling links.
  const facility=/(游客中心|换乘中心|门票站|停车点|停车场|游船码头|桥头站|湖边站|禾木山庄站)$/.test(a)
- const [fill,c,border]=facility?['#ede5fa','#493466','#80679e']:hub?['#edfaff','#225984','#397799']:target?['#214675','white','white']:['#fffdf3','#19434a','#487c70']
- glyphs+='<g class="point" '+action(i,a)+' transform="translate('+x*X+' '+y+')">'+(icons[icon]?'<g transform="translate(0 -16)" stroke="#234b50" stroke-width="1.6">'+icons[icon]+'</g>':'')+'<rect x="'+(-w/2)+'" y="-17" width="'+w+'" height="34" rx="'+(facility?5:10)+'" fill="'+fill+'" stroke="'+border+'" stroke-width="1.8"/>'+(hub?glyph[icon].replace('<svg ','<svg width="22" height="22" x="'+(-w/2+4)+'" y="-11" '):'')+'<text x="'+(hub?11:0)+'" y="5.5" font-size="'+f+'" font-weight="700" fill="'+c+'">'+a+'</text></g>'
+ const kind=hub?({plane:'air',train:'rail',ferry:'pier'})[icon]:facility?'service':a.endsWith('住宿区')?'stay':/市$|县$|镇$/.test(a)?'city':'spot'
+ const [fill,border,c]=GuideMap.colors[kind]
+ glyphs+='<g class="point" data-place="'+kind+'" '+action(i,a)+' transform="translate('+x*X+' '+y+')">'+(!facility&&icons[icon]?'<g transform="translate(0 -16)" stroke="#234b50" stroke-width="1.6">'+icons[icon]+'</g>':'')+'<rect x="'+(-w/2)+'" y="-17" width="'+w+'" height="34" rx="'+(facility?5:10)+'" fill="'+fill+'" stroke="'+border+'" stroke-width="1.8"/>'+(hub?glyph[icon].replace('<svg ','<svg width="22" height="22" x="'+(-w/2+4)+'" y="-11" '):'')+'<text x="'+(hub?11:0)+'" y="5.5" font-size="'+f+'" font-weight="700" fill="'+c+'">'+a+'</text></g>'
 })
 art.innerHTML=s+labels+glyphs+'</svg>'
-$('footer').innerHTML=[...leg].filter(m=>!(season===3&&m==='hike')).map(m=>'<span><i style="border-top:3px '+(m==='foot'?'dotted':modes[m][2]?'dashed':'solid')+' '+(m==='bus'&&season===3?'#51667d':modes[m][1])+'"></i>'+(m==='bus'&&season===3?'景区交通方向':modes[m][0])+'</span>').join('')
+$('footer').innerHTML=[...leg].filter(m=>!(season===3&&m==='hike')).map(m=>'<span><i style="border-top:3px '+(m==='foot'||m==='hike'?'dotted':m==='pass'&&season!==3?'solid':modes[m][2]?'dashed':'solid')+' '+(m==='bus'&&season===3?'#51667d':m==='pass'&&season===3?'#777d80':modes[m][1])+'"></i>'+(m==='bus'&&season===3?'景区交通方向':modes[m][0])+'</span>').join('')
 }
 function postcard(a){
  const village=/禾木村|白哈巴|哈登|老村住宿|日落观景/.test(a)

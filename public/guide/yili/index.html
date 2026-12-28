@@ -31,7 +31,7 @@ dialog{color:inherit;width:min(390px,92vw);max-height:86dvh;padding:16px}dialog:
 <section id="prep" class="card"></section><section id="traffic" class="card"></section><section id="tickets" class="card"></section></main>
 <dialog><form method="dialog"><h3><span></span><button aria-label="关闭">×</button></h3></form><div id="detail"></div></dialog>
 <link rel="stylesheet" href="../../assets/tickets/cards.css">
-<script src="../../assets/transport-card.js"></script>
+<script src="../../assets/map-visual.js?v=1"></script><script src="../../assets/transport-card.js"></script>
 <script>
 const sketch=(v,body)=>'<svg aria-hidden="true" viewBox="0 0 '+v+'" fill="none" stroke="#244759" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+body+'</svg>'
 const swash=sketch('140 12','<path d="M3 8Q52 1 136 5M36 10Q61 7 108 8" stroke="#e59452" stroke-width="3"/>')
@@ -129,7 +129,7 @@ const routes={
 '乔尔玛':'经 S315、S316 去那拉提镇约 3 小时 14 分。到景区游客中心约 3 小时 19 分。',
 '独山子':'独库公路北端，夏季开放后从零起点翻越山口前往乔尔玛。'}
 const current=()=>season
-const roadColor=()=>season===3?'#666b78':'#b54e1c'
+const roadColor=()=>[0,3].includes(current())?'#777d80':'#126858'
 function landscape(s,r,X,W){
  const p=palette[season]
  ;['#aed9ca','#e4efbb','#f6eabc','#acd6b9'].forEach((c,i)=>s=s.replace(c,p[i]))
@@ -152,19 +152,37 @@ s=landscape(s,r,X,W)
 if(page<2)s+='<g transform="translate('+((page?102:76)*X+(page?' 76':' 50'))+') rotate(-14)"><path d="M-43-6Q-32-30 4-21T44-2Q51 15 15 18T-43-6" fill="'+(season===3?'#a6ddee':'#56c3d4')+'" stroke="#fdf4cb" stroke-width="4"/><path stroke="white" stroke-width="2" d="M-26-7h11M12 4h16M-5 8h5"/></g>'
 s+='<g fill="#235662" transform="translate(24 28)"><text font-size="12" font-weight="700">N</text><path d="M0 5L7 25L0 20L-7 25Z"/></g>'
 s+='<g transform="scale('+X+' 1)">'
-roads.forEach((d,i)=>{if(d)s+='<path d="'+d+'" fill="none" stroke="#fffdf3" vector-effect="non-scaling-stroke" stroke-width="7"/><path d="'+d+'" fill="none" stroke="'+(i?roadColor():'#238171')+'" vector-effect="non-scaling-stroke" stroke-width="3.5" '+(i?'stroke-dasharray="7 6"':'')+'/>'})
+const legs=[['bo bo bo lake D07 D07 D07 gl gl C05 C05 tek tz','zhao du du'],['bo bo A02 A03 A04 A05 A06'],['tek tz xt B01 qt qt','zhao zhao'],['gl C02 C03 C04 qx C01 C01'],['nl D02 D03 D04 jo jo','D05 du']][page]
+roads.forEach((path,i)=>{
+ if(!path)return
+ let start='',key='',d='',keys=legs[i].split(' ')
+ function emit(){
+  if(!d)return
+  const mode=i&&[0,3].includes(current())?'closed':'road'
+  s+=GuideMap.route(d,mode,key,3.5).replaceAll('<path ','<path vector-effect="non-scaling-stroke" ')
+ }
+ for(const cmd of path.replace('S36','C82 238 36').match(/[MLCTQ][^MLCTQ]+/g)){
+  if(cmd[0]!=='M'){
+   const k=keys.shift()
+   if(k!==key){emit();d='M'+start;key=k}
+   d+=cmd
+  }
+  start=cmd.trim().slice(1).split(/\s+/).slice(-2).join(' ')
+ }
+ emit()
+})
 s+='</g>'
-if(!page){for(let [u,v] of [[47,161],[143,148]])s+='<path d="M'+u*X+' '+v+'L'+96*X+' 220" stroke="#fff" stroke-width="5"/><path d="M'+u*X+' '+v+'L'+96*X+' 220" stroke="#268377" stroke-width="2.6"/>'}
+if(!page){for(let [u,v] of [[47,161],[143,148]])s+='<path d="M'+u*X+' '+v+'L'+96*X+' 220" stroke="#fff" stroke-width="5"/><path d="M'+u*X+' '+v+'L'+96*X+' 220" stroke="#126858" stroke-width="2.6"/>'}
 tags=[[[54,305,'伊昭公路'],[343,213,'独库公路'],[226,218,'伊 犁 河 谷']],tags,[[79,169,'伊昭公路'],[255,181,'八卦城']],tags,[[331,69,'G217'],[322,332,'独库公路'],[198,299,'S315 · S316'],[242,176,'百里画廊']]][page]
 for(let [x,y,t] of tags)s+='<text x="'+x*X+'" y="'+y+'" font-size="12.8" paint-order="stroke" stroke="#fffbe9" stroke-width="4" fill="#365654" font-weight="600">'+t+'</text>'
 for(let [x,y,k,season] of badges[page]){
 let val=season&&[0,3].includes(current())?(current()===3?'冬季封闭':'春季多封闭'):seg[k],width=(val.length*6.6+val.replace(/[ -~]/g,'').length*5+14),bx=Math.max(width/2+3,Math.min(W-width/2-3,x*X))
-s+='<g transform="translate('+bx+' '+y+')"><rect x="'+(-width/2)+'" y="-12" rx="7" width="'+width+'" height="24" fill="'+(season?roadColor():'#106456')+'" stroke="#fffdf5" stroke-width="1.6"/><text fill="white" y="4.4" font-size="12.4" font-weight="600">'+val+'</text></g>'
+s+='<g data-place="time" data-focus="'+k+'" role="button" tabindex="0" transform="translate('+bx+' '+y+')"><rect x="'+(-width/2)+'" y="-12" rx="7" width="'+width+'" height="24" fill="'+(season?roadColor():'#106456')+'" stroke="#fffdf5" stroke-width="1.6"/><text fill="white" y="4.4" font-size="12.4" font-weight="600">'+val+'</text></g>'
 }
 
-for(let [x,y,t,ic] of pts){x*=X;let label=titles[page][t]||t,hub=t.endsWith('机场')||t==='伊宁站',w=label.length*15+(hub?35:22),active=sel==t;
-if(hub){s+='<g role="button" tabindex="0" aria-label="'+t+'" transform="translate('+x+' '+y+')" onclick="choose(\''+t+'\')" onkeydown="if(event.key===\'Enter\')this.onclick()"><rect x="'+(-w/2)+'" y="-15" width="'+w+'" height="30" rx="9" fill="#edf9ff" stroke="#397999" stroke-width="1.6"/>'+glyph[t==='伊宁站'?'train':'plane'].replace('<svg ','<svg x="'+(-w/2+3)+'" y="-11" width="23" height="22" ')+'<text x="11" y="5" fill="#1d5773" font-weight="700" font-size="14">'+t+'</text></g>';continue}
-s+='<g role="button" tabindex="0" aria-label="'+label+'" transform="translate('+x+' '+y+')" onclick="choose(\''+t+'\')" onkeydown="if(event.key===\'Enter\')this.onclick()">'+(ic?'<g transform="translate(0 -16)" stroke="#284f56" stroke-width="1.45">'+icons[ic]+'</g>':'')+'<rect x="'+(-w/2)+'" y="-17" width="'+w+'" height="34" rx="11" fill="'+(active?'#115a66':'#fffef5')+'" stroke="'+(active?'#fff':'#689991')+'" stroke-width="1.6"/><text y="5.5" font-size="15" font-weight="700" fill="'+(active?'white':'#193f4c')+'">'+label+'</text></g>'}
+for(let [x,y,t,ic] of pts){x*=X;let label=titles[page][t]||t,hub=t.endsWith('机场')||t==='伊宁站',w=label.length*15+(hub?35:22),active=sel==t;const kind=label.endsWith('停车场')?'service':['伊宁','博乐','特克斯','昭苏','巩留','新源','独山子','尼勒克','那拉提镇','乔尔玛'].includes(t)?'city':'spot';
+if(hub){s+='<g data-place="'+(t==='伊宁站'?'rail':'air')+'" role="button" tabindex="0" aria-label="'+t+'" transform="translate('+x+' '+y+')" onclick="choose(\''+t+'\')" onkeydown="if(event.key===\'Enter\')this.onclick()"><rect x="'+(-w/2)+'" y="-15" width="'+w+'" height="30" rx="9" fill="#edf9ff" stroke="#397999" stroke-width="1.6"/>'+glyph[t==='伊宁站'?'train':'plane'].replace('<svg ','<svg x="'+(-w/2+3)+'" y="-11" width="23" height="22" ')+'<text x="11" y="5" fill="#1d5773" font-weight="700" font-size="14">'+t+'</text></g>';continue}
+s+='<g data-place="'+kind+'" data-active="'+active+'" role="button" tabindex="0" aria-label="'+label+'" transform="translate('+x+' '+y+')" onclick="choose(\''+t+'\')" onkeydown="if(event.key===\'Enter\')this.onclick()">'+(ic&&kind==='spot'?'<g transform="translate(0 -16)" stroke="#284f56" stroke-width="1.45">'+icons[ic]+'</g>':'')+'<rect x="'+(-w/2)+'" y="-17" width="'+w+'" height="34" rx="11" fill="'+(active?'#115a66':'#fffef5')+'" stroke="'+(active?'#fff':'#689991')+'" stroke-width="1.6"/><text y="5.5" font-size="15" font-weight="700" fill="'+(active?'white':'#193f4c')+'">'+label+'</text></g>'}
 art.innerHTML=s+'</svg>'
 }
 
@@ -201,7 +219,7 @@ const btns=(arr,val,fn)=>arr.map((v,j)=>'<button class="'+(val===j?'on':'')+'" a
 function changeSeason(j){
  season=j;$('#times').innerHTML=btns(seasons,season,'changeSeason')
  const key=$('footer span+span');key.hidden=!maps[page][2][1]
- key.innerHTML='<i style="border-color:'+roadColor()+'"></i>'+['季节性公路','季节性公路','季节性公路','冬季封闭'][season]
+ key.innerHTML='<i style="border-style:'+([0,3].includes(season)?'dashed':'solid')+';border-color:'+roadColor()+'"></i>'+['季节性公路','季节性公路','季节性公路','冬季封闭'][season]
  paint();panel()
 }
 function show(i){
