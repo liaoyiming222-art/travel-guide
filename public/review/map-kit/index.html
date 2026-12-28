@@ -1,0 +1,175 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>地图视觉审核 · 小箱出发</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:24px;color:#183f4c;background:#faf7eb;background-image:linear-gradient(#7a907715 1px,transparent 1px),linear-gradient(90deg,#7a907715 1px,transparent 1px);background-size:26px 26px;font:15px system-ui,"PingFang SC",sans-serif}header,h2,nav,.row,footer{display:flex;align-items:center;gap:10px}header{margin:0 0 22px}header img{width:43px}h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;margin:0}h1{font-size:25px;letter-spacing:2px}header span{margin-left:auto;color:#8e572e;background:#f8e6c9;padding:5px 10px;border-radius:10px;font-size:13px}main{display:grid;grid-template-columns:1fr 1.14fr;gap:20px;align-items:start}section{background:#fffdf5;border:1.5px solid #58717b;padding:19px;border-radius:22px;box-shadow:3px 4px #26465617}section+section{margin-top:18px}h2{font-size:20px;margin-bottom:16px}h2 b{color:#aa5327;font:700 14px system-ui;border-bottom:3px solid #e89756}button{font:inherit;font-weight:650;color:inherit;cursor:pointer;border:none;background:none;border-radius:24px;padding:8px}button[aria-pressed=true]{color:white;background:#165c66}nav{padding:4px;border-radius:25px;background:#eeefe3;gap:2px;margin-bottom:13px}nav button{flex:1;font-size:14px}svg{display:block;width:100%}#map{overflow:hidden;border-radius:16px;position:relative}#map>svg+svg{position:absolute;inset:0}g[role]{cursor:pointer;outline:none}g[role]:focus-visible>rect,g[role]:hover>rect{stroke-width:3}#samples{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{text-align:center;border-radius:13px;background:#eff2e9;padding:9px 2px 0;color:#526865;font-size:13px}.tile svg{max-width:190px;margin:auto}h2 button{margin-left:auto;font:600 13px system-ui;border:1px solid #a4b9ad;padding:6px 12px}.row{border-top:1px dashed #c1cec3;padding:8px 0}.row svg{flex:1;min-width:0}.row span{font-weight:650;width:74px}#info{margin-top:12px;font-size:14px;line-height:1.8;min-height:52px}#info b{color:#116359}footer{margin-top:15px;flex-wrap:wrap;gap:8px 14px;color:#425762;font-size:13px}footer span{display:flex;align-items:center;gap:5px}footer svg{width:32px}#routes{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}#routes h2{grid-column:1/-1}#routes svg{max-width:320px;margin:auto}small{font:400 12px system-ui;margin-left:auto;color:#59716e}
+@media(max-width:830px){main,#routes{grid-template-columns:1fr}body{padding:14px 10px;max-width:550px}section{padding:13px}h1{font-size:21px}header{margin-bottom:16px}header img{width:36px}nav button{padding:9px 0;font-size:13px}h2{font-size:18px}.row span{width:62px;font-size:14px}#samples{gap:6px}}
+</style>
+<header><img src="../../assets/logo.svg" alt=""><h1>互动地图视觉审核</h1><span>小箱出发</span></header>
+<main><section><h2><b>01</b>地图组合预览<small>路线节选</small></h2><nav id="tabs"></nav><div id="map"></div><footer id="legend"></footer><div id="info" aria-live="polite"></div></section>
+<section><h2><b>02</b>卡片样式<button id="switcher" aria-pressed="false">全部选中</button></h2><div id="samples"></div></section></main>
+<section id="routes"><h2><b>03</b>交通线型<small>时长为排版示例</small></h2></section>
+<script>
+const sketch=(v,body)=>'<svg aria-hidden="true" viewBox="0 0 '+v+'" fill="none" stroke="#244759" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+body+'</svg>'
+const glyph={ferry:sketch('56 52','<path d="M13 27V13h30v14M23 13V6h10v7" fill="#fff7d8"/><path fill="#51b8b0" d="M4 28l24-7 24 7-10 14H14Z"/><path d="M28 22v15M17 17h6m10 0h6M4 44q6 6 12 0t12 0t12 0t12 0" stroke-width="3"/>'),
+plane:sketch('56 52','<path d="M6 20l6-4 14 3L42 6Q53 2 49 12L34 26l3 15-5 4-8-13-10 7v7l-4 2-4-9-3-5 4-3 6 1 7-7Z" fill="#b1dfed"/><path d="M19 26l6-6M5 40l7-6M25 32l9-7"/><path d="M37 10l4 5 5-5-4-4Z" fill="#ee9956"/>'),
+train:sketch('56 52','<rect x="10" y="4" width="36" height="37" rx="9" fill="#f8b964"/><path d="M11 27h34v5H11Z" fill="#fff9e8" stroke="none"/><rect x="15" y="11" width="26" height="13" rx="3" fill="#e0f5fb"/><path d="M28 12v11M18 41l-6 8m26-8 6 8M17 46h22"/><circle cx="18" cy="34" r="3" fill="white"/><circle cx="38" cy="34" r="3" fill="white"/>'),}
+function sea(){let j=0,season=0,maps=[
+['M0 300 Q130 225 170 316 T310 365 Q490 302 545 447 T685 501 Q720 428 758 490 Q810 420 880 475 Q960 460 932 422 Q895 380 966 337 Q1030 275 1080 0',
+'100 188 南山北站 r;320 145 天涯海角站 r;488 126 凤凰机场站 r;665 126 三亚站 r;844 175 亚龙湾站 r;280 289 西线·三亚湾 a1;625 406 市区·大东海 a2;823 388 亚龙湾 a3;1035 143 海棠湾 a4;375 365 肖旗港 p;342 503 西岛 i;946 302 后海码头 p;1080 410 蜈支洲岛 i;475 230 凤凰机场 f',
+'0r1r2r3r4 0-5-13-6-7-8 2-13 3-6 4-7 5-9s10 8-11s12'],
+]
+let [coast,nodes,edges]=maps[j],pts=nodes.split(';').map(v=>v.split(' ')),seed=47+j,rand=()=>((seed=seed*16807%2147483647)/2147483647),land=coast+(j==4?"H-40V-30H755Z":"V-10H0Z")
+let s=`<svg viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sea" x2=".3" y2="1"><stop stop-color="#96e7db"/><stop offset="1" stop-color="#58b9dd"/></linearGradient><clipPath id="land"><path d="${land}"/></clipPath><g id="tree"><path d="M0 0Q8-15 2-31" fill="none" stroke="#a77949" stroke-width="4"/><path fill="#26947a" d="M2-31Q-17-50-22-23Q-12-30 0-29Q-18-24-10-8L4-28Q16-28 23-14Q28-33 6-33Q18-41 24-37Q14-51 3-36Q-1-49-12-48Z"/><path fill="#83b749" d="M2-32Q-15-46-23-27L-8-34ZM3-33Q16-44 24-37Q15-52 3-33"/></g></defs><rect width="1200" height="640" fill="url(#sea)"/>`
+s+=`<defs>
+<linearGradient id="earth" x2=".1" y2="1"><stop stop-color="#accfa0"/><stop offset=".48" stop-color="#dce9b4"/><stop offset="1" stop-color="#fcf1c6"/></linearGradient>
+<g id="hill"><path d="M-68 0Q-44-14-30-45T6-68Q18-65 30-39T66 0Q8 10-68 0" fill="#82b792"/><path d="M-68 0Q-44-14-30-45T6-68Q-10-58-9-41T-24-6L-8-18Q-13-8-5 2" fill="#a1c888"/><path d="M14-52Q21-26 44-11M1-38L9-23" fill="none" stroke="#6ca68a" stroke-width="3"/></g>
+<g id="grove"><ellipse rx="38" ry="7" fill="#578e63" opacity=".25"/><path fill="#499976" d="M-36 0Q-44-18-28-19Q-27-36-13-30Q-6-51 9-38Q20-34 16-24Q34-27 29-13Q44-7 34 1Z"/><path fill="#90b95f" d="M-36 0Q-44-18-28-19Q-27-36-13-30Q-6-51 9-38Q-9-38-6-25Q-22-29-20-14Q-34-16-36 0"/><path fill="#66ab64" d="M-17 1Q-22-15-8-13Q0-30 13-18Q26-16 22 1"/><path stroke="#c1d779" stroke-width="3" d="M-12-7l5 2m11-8l4-4m10 9l7-4"/></g>
+<g id="cloud" fill="#fffef3"><path d="M-79 0Q-70-10-48-8Q-44-26-24-22Q-12-52 12-34Q24-31 25-21Q48-25 51-9L90 0Z"/><path d="M-27 9h66" stroke="#ffffed" stroke-width="4"/></g>
+<g id="palm"><path d="M0 0Q9-35-4-68L0-69Q15-38 7 1Z" fill="#b37a4a"/><path fill="#16786b" d="M-2-66Q-31-77-39-44Q-33-50-26-55L-22-61 -22-56 -6-64Q-28-48-13-28Q-10-32-10-43L-6-43 -5-53 0-64Q25-60 29-31Q44-56 4-68Q31-63 46-54Q35-83 0-70Q-11-97-33-83Z"/><path fill="#529e4e" d="M-2-67Q-17-94-46-65L-30-69 -26-74 -26-70ZM0-67Q7-95 32-88L16-81 10-82 11-78Z"/><circle cy="-63" r="4" fill="#e39942"/></g>
+<g id="boat"><ellipse cy="16" rx="37" ry="4" fill="#419fb3" opacity=".5"/><path d="M-26 5H26L14 15H-15Z" fill="#215779"/><path d="M-23 5H25" stroke="#fff6d5" stroke-width="4"/><path d="M-21 0H1V-41Z" fill="#fffdf2"/><path d="M5 0V-32Q23-13 20 0Z" fill="#f48755"/><path d="M1-42L-11-38 1-34" fill="#eb6545"/></g>
+</defs>`
+let put=(id,x,y,z=1,o=1)=>{s+='<use href="#'+id+'" opacity="'+o+'" transform="translate('+x+' '+y+') scale('+z+')"/>'}
+for(let i=0;i<140;i++){let x=rand()*1200,y=rand()*640;s+=`<path stroke="white" opacity=".48" fill="none" stroke-width="2" d="M${x} ${y}q6 4 12 0t12 0m-9 6h16"/>`}
+for(let [width,color] of [[126,'#80dacd'],[94,'#9ce8d6'],[64,'#d2f6e5'],[42,'#fffdf0'],[32,'#ffdb93']])s+=`<path d="${coast}" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" fill="none"/>`
+s+=`<path d="${land}" fill="url(#earth)"/><g clip-path="url(#land)">`
+for(let i=0;i<24;i++)put('hill',rand()*1250,rand()*125,rand()*.9+.65,.74)
+for(let i=0;i<56;i++)put('grove',rand()*1200,rand()*165,rand()*.57+.28,.85)
+for(let i=0;i<400;i++)s+=`<path stroke="#99bd71" opacity=".55" stroke-width="2" d="M${rand()*1200} ${rand()*540}l-3-4m7 4l1-6m3 6l4-3"/>`
+for(let i=0;i<20;i++){let x=rand()*1200,y=rand()*490+60;put('grove',x,y,.56);put('grove',x+22,y+6,.41);if(i%3==0)put('tree',x-18,y,.96)}
+s+='</g>'
+for(let [x,y] of [[[108,279],[187,311],[505,363],[707,467],[959,188]],[[61,435],[360,332],[540,392],[880,300],[1126,360]],[[95,282],[437,494],[620,466],[1080,396]],[[120,453],[529,415],[875,397],[1110,430]],[[692,124],[567,287],[464,492]]][j]){put('palm',x,y,.88);put('tree',x+24,y,1.04);put('grove',x+5,y+5,.46)}
+for(let [x,y,z] of [[198,56,.66],[515,82,.9],[882,62,.68],[1168,185,.72]])put('cloud',x,y,z,.8)
+put('boat',j==4?868:1080,j==3?587:552,1.12);put('boat',j==4?1078:245,j==3?586:543,.54)
+for(let [x,y] of [[800,562],[840,546],[828,577],[760,542]])s+=`<path transform="translate(${x} ${y})" d="M-12-3Q-2-4 0 3Q6-6 14-6" stroke="white" stroke-width="3" fill="none"/>`
+for(let [x,y,n,k] of pts)if(k=='i')s+=`<g transform="translate(${x} ${y})"><path fill="#98cb83" stroke="#ffe9ac" stroke-width="11" d="M-91 8Q-75-40-31-34Q5-60 54-39T91 18Q52 61-9 47T-91 8"/><use href="#tree" x="44" y="-36"/></g>`
+return s.replace('0 0 1200 640','100 0 533.333 640')+'</svg>'}
+function summer(){let X=1,W=400,page=1,season=1,seed=58,r=()=> (seed=seed*16807%2147483647)/2147483647
+const palette=[
+['#baded5','#e1efbd','#f8ecc9','#c3dfb9','#699e78','#ed9a9c'],
+['#98d5d7','#c3e6ab','#e1efae','#94cfad','#338870','#9980d0'],
+['#baced4','#e0dfac','#f4ddad','#ccd39f','#527e67','#dd8a48'],
+['#c4dce8','#e6eef1','#f8f7ef','#c4d9df','#4e7983','#ffffff']]
+function landscape(s,r,X,W){
+ const p=palette[season]
+ ;['#aed9ca','#e4efbb','#f6eabc','#acd6b9'].forEach((c,i)=>s=s.replace(c,p[i]))
+ s=s.replace('#72a9a0',['#88afa7','#69a69a','#a8a892','#9db6c8'][season]).replace('#48838d',['#53878c','#43848b','#818778','#6488a2'][season])
+ for(let y of [38,66,467,501])for(let x=-25;x<W+50;x+=39+r()*42)s+='<use href="#mt" opacity="'+(y==38?.34:.64)+'" transform="translate('+x+' '+(y+r()*22)+') scale('+(r()+.75)+')"/>'
+ for(let j=0;j<5;j++)s+='<path fill="white" opacity=".12" d="M0 '+(j*70+116)+' q'+W*.25+' -50 '+W*.56+' -15 T'+W+' '+(j*70+96)+'v18q-'+W*.24+' -16 -'+W*.49+' 6T0 '+(j*70+116)+'"/>'
+ for(let k=0;k<138*X;k++){let x=r()*W,y=r()*450
+ s+='<g transform="translate('+x+' '+y+')" opacity=".53">'+(season===3?'<circle r="1.9" fill="white"/>':'<path stroke="'+p[4]+'" stroke-width="1.5" opacity=".51" d="M-4-2L-2 0M0-4V-1M3-1L5-3"/>')+((season===0||season===1&&page===1)&&k%3===0?'<path stroke="'+p[5]+'" stroke-width="4" d="M0-5h.3m6 2h.2m-11-1h.2"/><circle cy="-5" r="1.1" fill="#ffeb86"/>':'')+'</g>'}
+ for(let k=0;k<20*X;k++){let x=r()*W,y=r()*422+40;for(let j=0;j<3;j++){
+ const tree=season===2&&j!==1,sz=r()*.5+.5
+ s+='<g opacity=".76" transform="translate('+(x+j*10)+' '+(y+r()*10)+') scale('+sz+')"><ellipse rx="11" ry="3" fill="#467b63" opacity=".19"/><path d="M0 0V-11" stroke="#785d3d" stroke-width="2"/>'+(tree?'<ellipse cy="-14" rx="8" ry="11" fill="'+(j?'#eeae50':'#d88141')+'"/>':'<path fill="'+p[4]+'" d="M-9-4L-4-12H-7L0-25L7-12H4L9-4Z"/>')+(season===3?'<path fill="white" d="M-7-12L0-25L7-12L0-15ZM-8-6L-4-12L0-10L4-12L8-6L0-8Z"/>':'')+'</g>'}}
+ return s
+}
+let s='<svg viewBox="0 0 '+W+' 480" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round"><defs><linearGradient id="land" x2="0" y2="1"><stop stop-color="#aed9ca"/><stop offset=".42" stop-color="#e4efbb"/><stop offset=".72" stop-color="#f6eabc"/><stop offset="1" stop-color="#acd6b9"/></linearGradient><g id="mt"><path fill="#72a9a0" d="M-42 1L-21-17L-16-16L-4-36L1-38L15-17L20-18L40 0Z"/><path fill="#48838d" d="M1-38L15-17L20-18L40 0L8-1L-5-10L4-22Z"/><path fill="#fffff4" d="M-16-16L-4-36L1-38L15-17L5-22L1-17L-5-24L-9-20Z"/></g></defs><path fill="url(#land)" d="M0 0H'+W+'V480H0Z"/>'
+s=landscape(s,r,X,W)
+if(page<2)s+='<g transform="translate('+((page?102:76)*X+(page?' 76':' 50'))+') rotate(-14)"><path d="M-43-6Q-32-30 4-21T44-2Q51 15 15 18T-43-6" fill="'+(season===3?'#a6ddee':'#56c3d4')+'" stroke="#fdf4cb" stroke-width="4"/><path stroke="white" stroke-width="2" d="M-26-7h11M12 4h16M-5 8h5"/></g>'
+s+='<g fill="#235662" transform="translate(24 28)"><text font-size="12" font-weight="700">N</text><path d="M0 5L7 25L0 20L-7 25Z"/></g>'
+return s+'</svg>'}
+function snow(){let X=1,W=400,page=0,season=3
+const palette=[
+['#baded5','#e1efbd','#f8ecc9','#c3dfb9','#699e78','#ed9a9c'],
+['#98d5d7','#c3e6ab','#e1efae','#94cfad','#338870','#9980d0'],
+['#baced4','#e0dfac','#f4ddad','#ccd39f','#527e67','#dd8a48'],
+['#c4dce8','#e6eef1','#f8f7ef','#c4d9df','#4e7983','#ffffff']]
+function landscape(s,r,X,W){
+ const p=palette[season]
+ ;['#aed9ca','#e4efbb','#f6eabc','#acd6b9'].forEach((c,i)=>s=s.replace(c,p[i]))
+ s=s.replace('#72a9a0',['#88afa7','#69a69a','#a8a892','#9db6c8'][season]).replace('#48838d',['#53878c','#43848b','#818778','#6488a2'][season])
+ for(let y of [38,66,549,574])for(let x=-25;x<W+50;x+=39+r()*42)s+='<use href="#mt" opacity="'+(y==38?.34:.64)+'" transform="translate('+x+' '+(y+r()*22)+') scale('+(r()+.75)+')"/>'
+ for(let j=0;j<5;j++)s+='<path fill="white" opacity=".12" d="M0 '+(j*70+116)+' q'+W*.25+' -50 '+W*.56+' -15 T'+W+' '+(j*70+96)+'v18q-'+W*.24+' -16 -'+W*.49+' 6T0 '+(j*70+116)+'"/>'
+ for(let k=0;k<138*X;k++){let x=r()*W,y=r()*534
+ s+='<g transform="translate('+x+' '+y+')" opacity=".53">'+(season===3?'<circle r="1.9" fill="white"/>':'<path stroke="'+p[4]+'" stroke-width="1.5" opacity=".51" d="M-4-2L-2 0M0-4V-1M3-1L5-3"/>')+((season===0||season===1&&page===1)&&k%3===0?'<path stroke="'+p[5]+'" stroke-width="4" d="M0-5h.3m6 2h.2m-11-1h.2"/><circle cy="-5" r="1.1" fill="#ffeb86"/>':'')+'</g>'}
+ for(let k=0;k<20*X;k++){let x=r()*W,y=r()*494+40;for(let j=0;j<3;j++){
+ const tree=season===2&&j!==1,sz=r()*.5+.5
+ s+='<g opacity=".76" transform="translate('+(x+j*10)+' '+(y+r()*10)+') scale('+sz+')"><ellipse rx="11" ry="3" fill="#467b63" opacity=".19"/><path d="M0 0V-11" stroke="#785d3d" stroke-width="2"/>'+(tree?'<ellipse cy="-14" rx="8" ry="11" fill="'+(j?'#eeae50':'#d88141')+'"/>':'<path fill="'+p[4]+'" d="M-9-4L-4-12H-7L0-25L7-12H4L9-4Z"/>')+(season===3?'<path fill="white" d="M-7-12L0-25L7-12L0-15ZM-8-6L-4-12L0-10L4-12L8-6L0-8Z"/>':'')+'</g>'}}
+ return s
+}
+let seed=238+page,r=()=> (seed=seed*16807%2147483647)/2147483647
+let s='<svg viewBox="0 0 '+W+' 550" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round"><defs><linearGradient id="land" x2="0" y2="1"><stop stop-color="#aed9ca"/><stop offset=".42" stop-color="#e4efbb"/><stop offset=".72" stop-color="#f6eabc"/><stop offset="1" stop-color="#acd6b9"/></linearGradient><g id="mt"><path fill="#72a9a0" d="M-42 1L-21-17L-16-16L-4-36L1-38L15-17L20-18L40 0Z"/><path fill="#48838d" d="M1-38L15-17L20-18L40 0L8-1L-5-10L4-22Z"/><path fill="#fffff4" d="M-16-16L-4-36L1-38L15-17L5-22L1-17L-5-24L-9-20Z"/></g></defs><path fill="url(#land)" d="M0 0H'+W+'V550H0Z"/>'
+
+s=landscape(s,r,X,W)
+return s+'</svg>'}
+
+const $=id=>document.getElementById(id)
+const cards=[
+['景点','赛里木湖','#fffef5','#457965','#173f45','lake'],
+['航空','凤凰机场','#e0f3ff','#3686b6','#124f77','plane'],
+['铁路','三亚站','#ecebff','#6969aa','#363c80','train'],
+['水运','肖旗港','#d9f6ef','#298878','#11594f','ferry'],
+['中转设施','游客中心','#f3f4f1','#818c8e','#435459'],
+['住宿区域','老村住宿区','#fff0ce','#cf7b35','#874519','bed'],
+['城市及区域','伊宁市','#155565','#fffdf6','#ffffff'],
+['路线时长','约25分','#30495f','#fffdf6','#ffffff']]
+glyph.bed=sketch('52 48','<path fill="#fac37a" d="M5 11h5v17h36v8H5Z"/><path d="M7 36v5m37-5v5M12 27V17h12v10" fill="#fff"/><path d="M24 28V16h13q10 0 10 12Z" fill="#63bdb4"/>')
+glyph.lake=sketch('54 50','<circle cx="39" cy="11" r="8" fill="#ffba69"/><path d="M3 37L21 7l10 17 6-7 14 20Z" fill="#77b8ae"/><path d="M14 19L21 7l8 14-9-4Z" fill="white"/><ellipse cx="26" cy="38" rx="23" ry="6" fill="#7dd3ef"/>')
+glyph.isle=sketch('54 50','<ellipse cx="26" cy="39" rx="22" ry="6" fill="#ffc47a"/><path d="M23 39Q30 30 25 15L31 16Q34 30 27 39Z" fill="#be8442"/><path d="M27 15Q6 0 4 22L23 16Q8 18 12 31L27 18Q39 17 46 27Q49 15 31 13Q43 6 51 11Q37-2 27 15Z" fill="#59b88c"/>')
+glyph.hut=sketch('54 50','<path d="M8 22V44H46V22" fill="#f2be7a"/><path d="M2 24L27 3L52 24H40L27 14L14 24Z" fill="#bb654a"/><path d="M22 44V29H33V44" fill="#fffbdf"/>')
+const wrap=(w,h,v)=>'<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg">'+v+'</svg>'
+function card(x,y,k,t,id,on=false,ic,price=''){
+ let [type,,fill,edge,ink,key]=cards[k],f=k===7?13:k===4?14:15,h=price?53:k===7?25:k===4?31:38
+ key=ic??key
+ let w=[...t].reduce((m,ch)=>m+(ch.charCodeAt(0)>255?1:.62)*f,(key?42:k===7?13:19))
+ if(on&&k===5){fill='#ac501a';ink='white'}
+ let icon=key?glyph[key].replace('<svg ','<svg width="25" height="24" x="'+(-w/2+6)+'" y="-12" '):''
+ let rx=k===7?6:k===4?5:11
+ return `<g transform="translate(${x} ${y})" tabindex="0" role="button" aria-pressed="${on}" aria-label="${t}" data-id="${id}" text-anchor="middle">${on?`<rect x="${-w/2-4}" y="${-h/2-4}" width="${w+8}" height="${h+8}" rx="${rx+4}" fill="white" stroke="#165c66" stroke-width="1.5" style="filter:drop-shadow(0 3px 2px #163e4e55)"/>`:''}<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${edge}" stroke-width="${on?2.6:1.6}"/>${icon}<text x="${key?12:0}" y="${price?-3:f*.355}" font-weight="700" font-size="${f}" fill="${ink}">${t}</text>${price?'<text x="12" y="17" fill="'+ink+'" font-size="13">'+price+'</text>':''}</g>`
+}
+const ways=[['飞机','#1976B5','10 6','约3小时'],['高铁','#985527','','约45分'],['驾车','#126858','','约25分'],['步行','#705078','0.4 6','约15分'],['接驳车','#425E98','5 5','约20分'],['轮船','#087F92','','约20分'],['索道','#80569B','','约8分'],['关闭','#777d80','7 6','冬季关闭']]
+function line(k,x,y,u,v,bend=0,focus=false){
+ const [,c,dash]=ways[k],length=Math.hypot(u-x,v-y),angle=Math.atan2(v-y,u-x)*180/Math.PI
+ let d='M0 0Q'+length/2+' '+(bend*2)+' '+length+' 0'
+ if(k===5){d='M0 0';for(let i=0,n=Math.round(length/9);i<n;i++)d+='q'+length/n/2+' '+(i%2?5:-5)+' '+length/n+' 0'}
+ function stroke(path,col,w,ds=''){return '<path d="'+path+'" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="'+(ds||'none')+'" fill="none" stroke-linecap="round"/>'}
+ let rail=k===1,lift=k===6
+ let out=stroke(d,'#fffdf6',focus?13:rail||lift?10:7)
+ if(rail||lift)out+=stroke(d,c,7)+stroke(d,'#fffdf6',3.5)+(rail?Array.from({length:Math.floor(length/8)},(_,i)=>stroke('M'+(4+i*8)+' -3v6',c,1.7)).join(''):'')
+ else out+=stroke(d,c,focus?5:3.6,dash)
+ return '<g transform="translate('+x+' '+y+') rotate('+angle+')">'+out+'</g>'
+}
+const scenes=[
+['三亚 · 海岛',sea,480,[[65,90,2,'天涯海角站'],[213,72,2,'凤凰机场站'],[339,96,2,'三亚站'],[211,174,1,'凤凰机场'],[71,213,5,'海坡酒店区'],[310,266,6,'三亚市区'],[181,268,3,'肖旗港'],[181,395,0,'西岛','isle']],
+[[0,1,1],[1,2,1],[1,3,3],[3,4,2],[3,5,2],[4,6,2],[6,7,5,'约15分']]],
+['伊犁 · 夏季',summer,480,[[102,80,0,'赛里木湖'],[316,57,6,'博乐市'],[110,193,0,'果子沟观景台',''],[93,309,0,'解忧公主薰衣草园',''],[191,397,6,'伊宁市'],[323,257,0,'六星街',''],[346,456,0,'伊犁老城','']],
+[[1,0,2],[0,2,2,'47分'],[2,3,2,'59分'],[3,4,2,'1小时12分'],[4,5,2,'17分'],[4,6,2,'16分']]],
+['阿勒泰 · 冬季',snow,550,[[62,68,0,'白哈巴','hut'],[189,60,0,'喀纳斯'],[329,66,0,'禾木村','hut'],[66,192,4,'铁热克提门票站'],[173,144,4,'喀纳斯P3停车场'],[329,150,4,'禾木游客中心'],[59,303,6,'哈巴河县'],[132,367,6,'布尔津县'],[330,308,6,'阿勒泰市'],[102,498,2,'北屯市站'],[281,515,6,'富蕴县'],[344,379,6,'可可托海镇']],
+[[0,1,4],[1,4,4],[0,3,4],[2,5,4],[3,6,2,'1小时45分'],[4,5,2,'1小时32分',42],[7,4,2,'2小时6分'],[7,5,2,'2小时48分'],[6,7,2,'51分',44],[7,8,2,'1小时25分'],[9,7,2,'1小时32分'],[9,8,2,'1小时18分'],[8,10,2,'2小时38分',33],[10,11,2,'51分',32]]]
+]
+let current=0,chosen='',selected=new Set()
+function draw(){
+ let [name,bg,h,pts,roads]=scenes[current],lines='',labels='',detail=''
+ $('tabs').innerHTML=scenes.map(([n],i)=>`<button data-tab="${i}" aria-pressed="${i===current}">${n}</button>`).join('')
+ roads.forEach(([a,b,k,t,bend=0],i)=>{
+  let [x,y,,A]=pts[a],[u,v,,B]=pts[b],len=Math.hypot(u-x,v-y),on=chosen==='r'+i
+  lines+=line(k,x,y,u,v,bend,on)
+  let q=current===2?({'2小时38分':.72,'1小时18分':.47,'1小时48分':.43,'2小时48分':.56}[t]??(a===6?.30:.5)):.5; if(t)labels+=card(x+(u-x)*q-4*q*(1-q)*bend*(v-y)/len,y+(v-y)*q+4*q*(1-q)*bend*(u-x)/len,7,t,'r'+i,on)
+  if(on)detail='<b>'+A+' ↔ '+B+'</b><br>'+ways[k][0]+' · '+t
+ })
+ pts.forEach(([x,y,k,t,key],i)=>{
+  const on=chosen==='m'+i
+  labels+=card(x,y,k,t,'m'+i,on,key)
+  if(on)detail='<b>'+t+'</b> · '+cards[k][0]+'<br>'+roads.filter(([a,b])=>a===i||b===i).map(([a,b,k])=>ways[k][0]+'至'+pts[i===a?b:a][3]).join('、')
+ })
+ $('map').innerHTML=bg()+wrap(400,h,lines+labels)
+ $('legend').innerHTML=[...new Set(roads.map(r=>r[2]))].map(k=>'<span>'+wrap(36,16,line(k,2,8,34,8))+ways[k][0]+'</span>').join('')
+ $('info').innerHTML=detail||'<b>'+['三亚湾 · 西岛','赛里木湖 · 伊宁市','布尔津 · 禾木'][current]+'</b><br>点击地点查看交通方式，点击时长查看起点和终点。'
+}
+function samples(){
+ $('samples').innerHTML=cards.map(([type,t],i)=>'<div class="tile">'+type+wrap(174,78,card(87,39,i,t,'s'+i,selected.has(i),undefined,i===5?'¥380':''))+'</div>').join('')
+ $('switcher').textContent=selected.size===8?'恢复默认':'全部选中'
+ $('switcher').setAttribute('aria-pressed',selected.size===8)
+}
+$('routes').innerHTML+=ways.map(([n,c,d,t],i)=>'<div class="row"><span>'+n+'</span>'+wrap(268,56,line(i,6,32,262,32,i===0?-13:0)+card(134,i===0?19:32,7,t,'l'+i))+'</div>').join('')
+$('switcher').onclick=()=>{selected=new Set(selected.size===8?[]:cards.map((_,i)=>i));samples()}
+document.addEventListener('click',e=>{
+ let el=e.target.closest('[data-id],[data-tab]');if(!el)return
+ let {id,tab}=el.dataset
+ if(tab!=null){current=+tab;chosen='';draw()}
+ else if(id[0]==='s'){let n=+id.slice(1);selected.has(n)?selected.delete(n):selected.add(n);samples()}
+ else if(id[0]==='l'){let i=+id.slice(1),on=el.getAttribute('aria-pressed')!=='true';el.parentNode.innerHTML=line(i,6,32,262,32,i===0?-13:0,on)+card(134,i===0?19:32,7,ways[i][3],id,on)}
+ else{chosen=chosen===id?'':id;draw()}
+ if(!e.detail)document.querySelector(id?'[data-id="'+id+'"]':'[data-tab="'+tab+'"]').focus({preventScroll:true})
+})
+document.addEventListener('keydown',e=>{if(e.target.dataset.id&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})
+draw();samples()
+</script></html>
