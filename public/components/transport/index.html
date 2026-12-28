@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>交通卡片 · 小箱出发视觉资产库</title>
+<link rel="icon" href="../../assets/logo.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#193e4d;background:#fcf9ef;background-image:linear-gradient(#b0955b0c 1px,transparent 1px),linear-gradient(90deg,#b0955b0c 1px,transparent 1px);background-size:26px 26px;font:15px/1.6 system-ui,sans-serif}
+main{width:min(1150px,94%);margin:auto;padding-bottom:70px}
+header,header a,.controls,nav,.bar{display:flex;align-items:center;gap:10px}
+header,.controls,.bar{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid #d9d9cb}
+a{color:#106459;text-underline-offset:4px;font-size:14px}
+header a:first-child{font-weight:750;text-decoration:none;color:inherit;font-size:17px}
+header span{color:#647570;font-weight:500;font-size:14px;border-left:1px solid #b3bfba;padding-left:10px}
+h1{font:700 clamp(29px,4vw,40px)/1.4 'Songti SC',serif;margin:26px 0 14px}
+.controls{flex-wrap:wrap}
+nav{gap:4px;background:#e8ecdf;border-radius:23px;padding:4px}
+button,select{font:600 14px system-ui;color:#234753;background:none;cursor:pointer;border:0;border-radius:20px;padding:8px 15px}
+button[aria-pressed=true]{background:#194c5c;color:white}
+select{background:#fffdf5;border:1px solid #93aaa5;padding:6px 9px}
+#key{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;background:#edf4ec;border:1px solid #cbdaca;border-radius:15px;padding:15px 20px;margin:18px 0 28px}
+#key>div{display:flex;gap:20px;align-items:center;font-weight:650;font-size:14px}
+.sample{width:min(8vw,105px)}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px;align-items:start}
+article{min-width:0;scroll-margin-top:20px}
+.bar{margin:0 3px 10px;min-height:36px}
+h2{font-size:20px;margin:0}
+small{font:500 13px system-ui;color:#536c6d;margin-left:9px}
+#count{font-size:14px;color:#506765}
+@media(max-width:890px){#list{grid-template-columns:100%}main{max-width:640px}#key>div{flex-direction:column;gap:5px}#key{padding:10px 7px;gap:4px}.sample{width:12vw;max-width:72px}}
+@media(max-width:540px){header span{font-size:12px}header a:first-child{font-size:15px;gap:6px}button{padding:8px 10px;font-size:13px}#count{display:none}#key{margin-bottom:20px}#key>div{font-size:13px}h2{font-size:18px}h1{margin-top:17px}}
+</style>
+<main>
+<header><a href="../../"><img src="../../assets/logo.svg" width="34" height="34" alt="">小箱出发<span>视觉资产库</span></a><a href="https://github.com/liaoyiming222-art/travel-guide/blob/main/docs/transport.md">制作规范 ↗</a></header>
+<h1>交通路线卡片</h1>
+<div class="controls"><nav aria-label="筛选卡片"></nav><span id="count" role="status"></span></div>
+<div id="key" aria-label="交通线型"></div>
+<div id="list"></div>
+</main>
+<script src="../../assets/transport-card.js"></script>
+<script>
+const four=['春季','夏季','秋季','冬季'], tropical=['旱季','雨季']
+const examples=[
+ ['sanya','三亚',tropical],['phuket','普吉岛',tropical],
+ ['huangshan','黄山',['全年']],['yili','伊犁',four],
+ ['west','长白山西坡',four],['north','长白山北坡',four],['altay','阿勒泰',four]
+]
+const list=document.querySelector('#list'),nav=document.querySelector('nav')
+let current='全部'
+const types=['全部','单条直达','多条直达','含换乘']
+function filter(type){
+ current=type
+ for(const b of nav.children)b.setAttribute('aria-pressed',b.textContent===type)
+ let count=0
+ for(const el of list.children){
+   el.hidden=type!=='全部'&&el.dataset.type!==type
+   if(!el.hidden)count++
+ }
+ document.querySelector('#count').textContent=count+' 组示例'
+}
+for(const type of types){
+ const b=document.createElement('button')
+ b.textContent=type
+ b.onclick=()=>filter(type)
+ nav.append(b)
+}
+for(const [id,name,seasons] of examples){
+ const el=document.createElement('article')
+ el.id=id
+ el.innerHTML='<div class="bar"><h2>'+name+'<small></small></h2></div><div class="preview"></div>'
+ const bar=el.firstChild,host=el.lastChild,select=document.createElement('select')
+ seasons.forEach(t=>select.add(new Option(t,t)))
+ select.setAttribute('aria-label',name+'季节')
+ select.selectedIndex=seasons===four?1:0
+ if(seasons.length>1)bar.append(select)
+ else bar.insertAdjacentHTML('beforeend','<small>全年</small>')
+ function draw(){
+   renderTransport(host,name,seasons.length===1?false:select.selectedIndex)
+   const root=host.shadowRoot
+   const type=root.querySelector('.segments')?types[3]:root.querySelectorAll('.route').length>1?types[2]:types[1]
+   el.dataset.type=type
+   el.querySelector('small').textContent=type
+ }
+ select.onchange=()=>{draw();filter(current)}
+ list.append(el)
+ draw()
+}
+// 直接取组件实际生成的线段和样式，随组件更新。
+const roots=Array.from(list.children,el=>el.lastChild.shadowRoot)
+for(const [mode,label] of Object.entries({flight:'飞机',rail:'铁路',metro:'地铁',road:'汽车',walk:'步行'})){
+ const source=roots.find(root=>root.querySelector('.line.'+mode))
+ if(!source)continue
+ const item=document.createElement('div')
+ item.innerHTML=label+'<div class="sample"></div>'
+ const shadow=item.lastChild.attachShadow({mode:'open'})
+ const wrap=document.createElement('div')
+ wrap.className='a'
+ wrap.append(source.querySelector('.line.'+mode).cloneNode(true))
+ shadow.append(source.querySelector('style').cloneNode(true),wrap)
+ document.querySelector('#key').append(item)
+}
+filter(current)
+</script>
+</html>
