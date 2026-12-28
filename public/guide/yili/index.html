@@ -31,7 +31,7 @@ dialog{color:inherit;width:min(390px,92vw);max-height:86dvh;padding:16px}dialog:
 <section id="prep" class="card"></section><section id="traffic" class="card"></section><section id="tickets" class="card"></section></main>
 <dialog><form method="dialog"><h3><span></span><button aria-label="关闭">×</button></h3></form><div id="detail"></div></dialog>
 <link rel="stylesheet" href="../../assets/tickets/cards.css">
-<script src="../../assets/map-visual.js?v=1"></script><script src="../../assets/transport-card.js"></script>
+<script src="../../assets/map-visual.js?v=3"></script><script src="../../assets/transport-card.js"></script>
 <script>
 const sketch=(v,body)=>'<svg aria-hidden="true" viewBox="0 0 '+v+'" fill="none" stroke="#244759" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+body+'</svg>'
 const swash=sketch('140 12','<path d="M3 8Q52 1 136 5M36 10Q61 7 108 8" stroke="#e59452" stroke-width="3"/>')
@@ -158,8 +158,8 @@ roads.forEach((path,i)=>{
  let start='',key='',d='',keys=legs[i].split(' ')
  function emit(){
   if(!d)return
-  const mode=i&&[0,3].includes(current())?'closed':'road'
-  s+=GuideMap.route(d,mode,key,3.5).replaceAll('<path ','<path vector-effect="non-scaling-stroke" ')
+  const closed=i&&[0,3].includes(current())
+  s+=GuideMap.route(d,'road',key,3.5,closed).replaceAll('<path ','<path vector-effect="non-scaling-stroke" ')
  }
  for(const cmd of path.replace('S36','C82 238 36').match(/[MLCTQ][^MLCTQ]+/g)){
   if(cmd[0]!=='M'){
@@ -181,7 +181,7 @@ s+='<g data-place="time" data-focus="'+k+'" role="button" tabindex="0" transform
 }
 
 for(let [x,y,t,ic] of pts){x*=X;let label=titles[page][t]||t,hub=t.endsWith('机场')||t==='伊宁站',w=label.length*15+(hub?35:22),active=sel==t;const kind=label.endsWith('停车场')?'service':['伊宁','博乐','特克斯','昭苏','巩留','新源','独山子','尼勒克','那拉提镇','乔尔玛'].includes(t)?'city':'spot';
-if(hub){s+='<g data-place="'+(t==='伊宁站'?'rail':'air')+'" role="button" tabindex="0" aria-label="'+t+'" transform="translate('+x+' '+y+')" onclick="choose(\''+t+'\')" onkeydown="if(event.key===\'Enter\')this.onclick()"><rect x="'+(-w/2)+'" y="-15" width="'+w+'" height="30" rx="9" fill="#edf9ff" stroke="#397999" stroke-width="1.6"/>'+glyph[t==='伊宁站'?'train':'plane'].replace('<svg ','<svg x="'+(-w/2+3)+'" y="-11" width="23" height="22" ')+'<text x="11" y="5" fill="#1d5773" font-weight="700" font-size="14">'+t+'</text></g>';continue}
+if(hub){s+='<g data-place="'+(t==='伊宁站'?'rail':'air')+'" data-active="'+active+'" role="button" tabindex="0" aria-label="'+t+'" transform="translate('+x+' '+y+')" onclick="choose(\''+t+'\')" onkeydown="if(event.key===\'Enter\')this.onclick()"><rect x="'+(-w/2)+'" y="-15" width="'+w+'" height="30" rx="9" fill="#edf9ff" stroke="#397999" stroke-width="1.6"/>'+glyph[t==='伊宁站'?'train':'plane'].replace('<svg ','<svg x="'+(-w/2+3)+'" y="-11" width="23" height="22" ')+'<text x="11" y="5" fill="#1d5773" font-weight="700" font-size="14">'+t+'</text></g>';continue}
 s+='<g data-place="'+kind+'" data-active="'+active+'" role="button" tabindex="0" aria-label="'+label+'" transform="translate('+x+' '+y+')" onclick="choose(\''+t+'\')" onkeydown="if(event.key===\'Enter\')this.onclick()">'+(ic&&kind==='spot'?'<g transform="translate(0 -16)" stroke="#284f56" stroke-width="1.45">'+icons[ic]+'</g>':'')+'<rect x="'+(-w/2)+'" y="-17" width="'+w+'" height="34" rx="11" fill="'+(active?'#115a66':'#fffef5')+'" stroke="'+(active?'#fff':'#689991')+'" stroke-width="1.6"/><text y="5.5" font-size="15" font-weight="700" fill="'+(active?'white':'#193f4c')+'">'+label+'</text></g>'}
 art.innerHTML=s+'</svg>'
 }
@@ -203,7 +203,11 @@ if(page===0){
  const area={'赛里木湖':1,'昭苏':2,'特克斯':2,'巩留':3,'那拉提':3,'唐布拉':4}[t]
  if(area){show(area);return}
 }
-const el=$('dialog'),d=spots[t]
+sel=t
+ for(const node of art.querySelectorAll('[data-place][role=button]:not([data-focus])')){
+  node.dataset.active=String(node.getAttribute('aria-label')===(titles[page][t]||t))
+ }
+ const el=$('dialog'),d=spots[t]
 $('dialog h3 span').textContent=d?d[0]:t
 let body='<p>'+routes[t]+'</p>'
 if(d){

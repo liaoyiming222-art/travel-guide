@@ -12,7 +12,8 @@ const GuideMap=(()=>{
   `g[data-place="${kind}"]>rect:first-of-type{fill:${f};stroke:${b}}g[data-place="${kind}"]>text{fill:${c}}`).join('')+
  'g[data-place=service]>rect:first-of-type{rx:6px}g[data-place=spot]>use{filter:drop-shadow(0 0 1px white)}g[data-place=spot]>g[stroke]{stroke:#f5fffa}g[data-focus]{cursor:pointer}g[data-focus]:focus-visible{outline:2px solid #db7127}g[data-place][data-active=true]>rect:first-of-type{stroke:#e0842c;stroke-width:3px}'
  document.head.append(style)
- function route(d,kind,id,w=4){
+ function route(d,mode,id,w=4,closed=false){
+  const kind=closed?'closed':mode
   let p=d
   if(kind==='boat'){
    const path=document.createElementNS('http://www.w3.org/2000/svg','path')
@@ -31,7 +32,13 @@ const GuideMap=(()=>{
   let out=stroke('#fffdf7',w*(rail?2.6:1.9))
   if(rail||kind==='cable')out+=stroke(c,w*1.9)+stroke('#fffdf7',w)+(rail?stroke(c,w*1.7,w*.48+' '+w*1.6,'butt'):'')
   else out+=stroke(c,w,({walk:'.1 7',bus:'5 6',closed:'7 6',flight:'11 6'})[kind])
-  return `<g data-route="${id}" data-mode="${kind}">${out}</g>`
+  return `<g data-route="${id}" data-mode="${mode}"${closed?' data-closed="true"':''}>${out}</g>`
+ }
+ function legend(svg){
+  const names={road:'驾车',rail:'高铁',walk:'步行',bus:'接驳车',boat:'乘船',flight:'飞机',cable:'索道'}
+  const keys=new Set(Array.from(svg.querySelectorAll('[data-route][data-mode]'),g=>g.dataset.mode))
+  return Object.keys(names).filter(k=>keys.has(k)).map(k=>
+   `<span style="display:inline-flex;align-items:center;gap:5px"><svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true">${route('M3 7H31',k,k,3).replace(/ data-route="[^"]*"/,'')}</svg>${names[k]}</span>`).join('')
  }
  function focus(e){
   const el=e.target.closest('[data-focus]'),svg=e.target.closest('svg')
@@ -75,8 +82,8 @@ const GuideMap=(()=>{
   return badge(safe(id),`<g data-place="time" transform="translate(${x} ${y})"><rect x="${-w/2}" y="-12.5" width="${w}" height="25" rx="6" stroke-width="1.6"/><text font-size="13" text-anchor="middle" font-weight="700" y="4.5">${safe(label)}</text></g>`)
  }
  function leg({id,d,mode,label,x,y,closed=false}){
-  if(!/^[a-zA-Z0-9_-]+$/.test(id||'')||!Object.hasOwn(ink,mode)||!d)throw Error('Invalid segment')
-  return {line:route(d,closed?'closed':mode,id),tag:(closed||label)?duration(id,closed?'关闭':label,x,y):''}
+  if(!/^[a-zA-Z0-9_-]+$/.test(id||'')||!Object.hasOwn(ink,mode)||mode==='closed'||!d)throw Error('Invalid segment')
+  return {line:route(d,mode,id,4,closed),tag:(closed||label)?duration(id,closed?'关闭':label,x,y):''}
  }
- return {colors,ink,route,badge,card,duration,leg}
+ return {colors,ink,route,legend,badge,card,duration,leg}
 })()

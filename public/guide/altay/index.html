@@ -37,7 +37,7 @@ article>svg{width:100%;display:block}article.zoom>svg{width:185%}article svg svg
 #detail svg{width:100%;display:block;border-radius:13px;margin-top:12px}
 #detail .journey{border-top:1px dashed #ced7ce;padding-top:7px;font-size:13px}
 #detail button{margin-top:8px}button:focus-visible{outline:3px solid #ea914d}
-</style><link rel="stylesheet" href="../../assets/tickets/cards.css"><script src="../../assets/map-visual.js?v=1"></script><script src="../../assets/tickets/cards.js"></script>
+</style><link rel="stylesheet" href="../../assets/tickets/cards.css"><script src="../../assets/map-visual.js?v=3"></script><script src="../../assets/tickets/cards.js"></script>
 <header><a href="../../" aria-label="小箱出发总站"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTgiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iI2ZjZWZkNSIvPjxnIHRyYW5zZm9ybT0icm90YXRlKC0xMyA1MCA0OSkiPjxwYXRoIGQ9Ik0zNiAzMFYxNlEzNiAxMSA0MSAxMUg2MVE2NiAxMSA2NiAxNlYzMCIgc3Ryb2tlPSIjMDc1ZWE1IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMiA2OUwyMSA4ME02NCA2OEw3MiA4NSIgc3Ryb2tlPSIjZWQ3ODJkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGZpbGw9IiNmODc5MjEiIGQ9Ik0yMyA3N1EzMiA4MSAyOCA4N0MyNCA5MiAxMCA4OCA5IDgxUTkgNzMgMTUgNzNaTTY4IDg0TDgwIDc5UTkwIDc4IDg3IDg2UTgxIDk0IDY5IDk0UTYzIDkyIDY4IDg0WiIvPjxwYXRoIGZpbGw9IiMwMjYwYTciIGQ9Ik0xMyA0MFExMyAyNiAyNiAyNUw3MiAyNFE4NiAyNCA4NyAzOUw4NiA2M1E4NiA3NiA3MyA3NkwyNyA3N1ExMyA3NyAxMyA2NVoiLz48ZyBmaWxsPSIjZmZmOWU5Ij48ZWxsaXBzZSBjeD0iNTYiIGN5PSI0NSIgcng9IjUuNiIgcnk9IjYuOCIvPjxlbGxpcHNlIGN4PSI3MSIgY3k9IjQ1IiByeD0iNS42IiByeT0iNi44Ii8+PC9nPjxnIGZpbGw9IiMxNDNkNjAiPjxjaXJjbGUgY3g9IjU5IiBjeT0iNDUiIHI9IjIuNiIvPjxjaXJjbGUgY3g9Ijc0IiBjeT0iNDUiIHI9IjIuNiIvPjwvZz48L2c+PC9zdmc+Cg==" alt="">阿勒泰旅行手册</a></header><nav aria-label="阿勒泰地图分区"></nav>
 <div class="bar"><h2></h2><div id="times" aria-label="季节"></div><button id="zoom">放大</button></div>
 <main><article></article><footer><span><i></i>公路</span><span><i></i>季节性公路</span></footer>
@@ -209,7 +209,7 @@ points.forEach(([x,y,a,icon,target],i)=>{
  glyphs+='<g class="point" data-place="'+kind+'" '+action(i,a)+' transform="translate('+x*X+' '+y+')">'+(!facility&&icons[icon]?'<g transform="translate(0 -16)" stroke="#234b50" stroke-width="1.6">'+icons[icon]+'</g>':'')+'<rect x="'+(-w/2)+'" y="-17" width="'+w+'" height="34" rx="'+(facility?5:10)+'" fill="'+fill+'" stroke="'+border+'" stroke-width="1.8"/>'+(hub?glyph[icon].replace('<svg ','<svg width="22" height="22" x="'+(-w/2+4)+'" y="-11" '):'')+'<text x="'+(hub?11:0)+'" y="5.5" font-size="'+f+'" font-weight="700" fill="'+c+'">'+a+'</text></g>'
 })
 art.innerHTML=s+labels+glyphs+'</svg>'
-$('footer').innerHTML=[...leg].filter(m=>!(season===3&&m==='hike')).map(m=>'<span><i style="border-top:3px '+(m==='foot'||m==='hike'?'dotted':m==='pass'&&season!==3?'solid':modes[m][2]?'dashed':'solid')+' '+(m==='bus'&&season===3?'#51667d':m==='pass'&&season===3?'#777d80':modes[m][1])+'"></i>'+(m==='bus'&&season===3?'景区交通方向':modes[m][0])+'</span>').join('')
+$('footer').innerHTML=[...leg].filter(m=>!(season===3&&m==='hike')).map(m=>'<span><i style="border-top:3px '+(m==='foot'||m==='hike'?'dotted':m==='pass'&&season!==3?'solid':modes[m][2]?'dashed':'solid')+' '+(m==='pass'&&season===3?'#777d80':modes[m][1])+'"></i>'+(m==='bus'&&season===3?'景区交通方向':m==='pass'&&season===3?'阿禾公路限行':modes[m][0])+'</span>').join('')
 }
 function postcard(a){
  const village=/禾木村|白哈巴|哈登|老村住宿|日落观景/.test(a)

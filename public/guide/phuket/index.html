@@ -61,7 +61,7 @@ footer i.stay{background:#ffdf99;border:1px solid #c4892b;width:19px;height:13px
 <footer id="key"></footer><div id="more"><section id="flight"></section><section id="newtickets" hidden></section></div>
 <section id="prep"><h3>行前准备</h3><p>抵泰前三天内，准备护照、航班号和首晚住宿地址，免费填写 TDAC。</p><p id="weather"></p><p>带好泳衣、防晒用品、防水袋和少量泰铢现金。</p></section>
 </main><dialog><div id="info"></div><button onclick="this.parentNode.close()">关闭</button></dialog><link rel="stylesheet" href="../../assets/tickets/cards.css">
-<script src="../../assets/map-visual.js?v=1"></script><script src="../../assets/transport-card.js"></script>
+<script src="../../assets/map-visual.js?v=3"></script><script src="../../assets/transport-card.js"></script>
 <script>
 // Fare sources 2026-12-27
 // https://www.trip.com/flights/airport-pvg-city-hkt/
@@ -120,7 +120,7 @@ return '约'+(t>=60?Math.floor(t/60)+'小时'+(t%60?t%60+'分':''):t+'分钟')
 }
 function route(k,p,x,y,m=0,prefix='',second='',other=''){
 const color=['#0e6556','#165d82','#99451d','#496373'][m],d='M'+p.join(' L')
-lines+=GuideMap.route(d,['road','boat','walk','closed'][m],k+(second?' '+second:''))
+lines+=GuideMap.route(d,['road','boat','walk','boat'][m],k+(second?' '+second:''),4,m===3)
 let rows=[[k,prefix+duration(k)]]
 if(second)rows.push([second,other+duration(second)])
 let fs=16,ht=29,dy=1
@@ -162,6 +162,7 @@ if(k==='J05')return '步行免费 · 玛雅湾公园票约 ¥80 / 人'
 return '长尾船 3 小时包船样本约 ¥1,100 / 船，含两人及公园票，按整趟计费。'
 }
 function draw(){
+ delete $('#map').dataset.focused
 let a=air[h],e=east[h],c=south[h],g='G0'+(h+1),z=town[h]
 $('nav').innerHTML=['总览','本岛游玩','出海跳岛'].map((t,i)=>btn(t,'go('+i+')',i==Math.min(2,page))).join('')
 
@@ -249,7 +250,8 @@ route('J05',[f,m],282,453,2,'步行 ')
 b+=txt(749,478,'安 达 曼 海',17,'#407e88')
 }
 $('#map').setAttribute('aria-label',['普吉岛总览','本岛游玩','出海跳岛','皮皮岛导览'][page]);$('#map').innerHTML=b+lines+pins+labels
-$('#key').innerHTML=(page!=3?'<span><i class="stay"></i>住宿区域</span><span><i></i>驾车</span>':'<span><i style="border-top:3px dotted #705078"></i>步行</span>')+(page!=1?'<span><svg width="26" height="10" viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5q4-6 8 0t8 0t8 0" stroke="#087f92" stroke-width="2.5" fill="none"/></svg>乘船</span>':'')
+$('#key').innerHTML=(page!==3?'<span><i class="stay"></i>住宿区域</span>':'')+GuideMap.legend($('#map'))+
+ ($('#map [data-closed]')?'<span><i style="border-top:3px dashed #777d80"></i>季节性休养</span>':'')
 if(page){
 let groups=[[],[['西岸海滩','漂流',0,1,2,4,5],['老镇与寺庙','镇内',3,6],['观景与日落','景区内',7,8]],[['皇帝岛与珊瑚岛','漂流',9],['皮皮岛船票','ferry',12],['斯米兰群岛','景区内',11]],[['大皮皮岛','ferry',12,13],['小皮皮岛','漂流',14,15]]][page]
 $('#newtickets').innerHTML='<aside><h3>门票预约</h3></aside><div class="booking" style="--ticket-paper:#fffdf2">'+groups.map(([title,id,...arr])=>'<article><h4>'+glyph[id]+title+'</h4>'+arr.map(i=>'<div class="booking-row">'+btn(i===9?'双岛一日游':i===12?'通塞码头':D[i][0].replace('（候选）','').split('·').pop(),"openCard(\'d"+i+"\')")+'<strong>'+price(i)+'</strong></div>').join('')+'</article>').join('')+'</div>'
@@ -280,6 +282,6 @@ if(i==9||i==10)u='皇帝岛与珊瑚岛两岛合计，水上项目另付。'}
 $('#info').innerHTML=(photo||'<svg viewBox="0 0 90 90">'+icon(img,45,45,80)+'</svg>')+'<h2>'+t+'</h2><p>'+s+'</p><p>'+u+'</p>';$('dialog').showModal()
 }
 $('#map').onclick=e=>{let a=e.target.closest('[data]');if(a)openCard(a.getAttribute('data'))}
-$('#map').onkeydown=e=>{if(e.key=='Enter')e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+$('#map').onkeydown=e=>{if(e.target.matches('[data]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}
 draw()
 </script></html>
