@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>目的地明信片 · 小箱出发视觉资产库</title>
+<link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../assets/postcards/cards.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ee;background-image:linear-gradient(#ad966013 1px,transparent 1px),linear-gradient(90deg,#ad966013 1px,transparent 1px);background-size:24px 24px;font:15px/1.6 system-ui,sans-serif;color:#193e4d}
+main{width:min(93%,1150px);margin:auto;padding-bottom:60px}
+header,header a,nav,footer{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;border-bottom:1px solid #ddd9cd;padding:18px 0}
+header a:first-child{font-weight:750;text-decoration:none;color:inherit;font-size:17px}
+header span{font-size:14px;color:#57706d;padding-left:10px;border-left:1px solid #b1c3be}
+h1{font:700 clamp(28px,4vw,40px)/1.4 'Songti SC',serif;margin:26px 0 14px}
+a:not(.post){color:#126458;text-underline-offset:4px;font-size:14px}
+nav{border-bottom:1px solid #c8d3cb;gap:24px}
+nav a:not(.post){font-weight:650;padding:8px 1px;color:#506765;font-size:16px;text-decoration:none}
+nav a[aria-current]:not(.post){color:#193e4d;border-bottom:3px solid #e9904c}
+#cards{padding-top:48px}
+#assets h2{font-size:19px;margin:24px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.grid a,.grid div{padding:12px;background:#fffdf6;border:1px solid #dcded2;border-radius:15px;text-align:center;text-decoration:none;display:grid;justify-items:center;gap:5px;align-items:center}
+.grid a:hover{border-color:#08735f}
+.grid img{width:100%;object-fit:contain;height:54px}
+#covers img{aspect-ratio:1.36;height:auto;object-fit:cover;border-radius:9px}
+#people img{height:76px}
+.grid span{width:100%;height:28px;border-radius:6px;border:1px solid #193e4d21}
+code{color:#506765;font-size:12px}
+footer{flex-wrap:wrap;gap:10px 20px;border-top:1px solid #cccfc0;padding-top:16px;margin-top:26px}
+[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid a,.grid div{padding:9px}header a:first-child{gap:6px;font-size:15px}header span{font-size:12px}code{font-size:11px}}
+@media(orientation:portrait){main{max-width:760px}}
+</style>
+<main>
+<header><a href="../../"><img width="34" height="34" src="../../assets/logo.svg" alt="">小箱出发<span>视觉资产库</span></a><a href="https://github.com/liaoyiming222-art/travel-guide/blob/main/docs/postcards.md">制作规范 ↗</a></header>
+<h1>目的地明信片</h1>
+<nav><a href="#cards">明信片示例</a><a href="#assets">基础资产</a></nav>
+<section id="cards" class="postcards"></section>
+<section id="assets" hidden>
+<h2>邮戳与玩法图标</h2><div class="grid" id="icons"></div>
+<h2>目的地人物</h2><div class="grid" id="people"></div>
+<h2>封面与邮票原图</h2><div class="grid" id="covers"></div>
+<h2>常用配色</h2><div class="grid" id="colors"></div>
+</section>
+<footer>
+<a download href="../../assets/postcards/cards.css">公共样式 CSS ↓</a>
+<a download href="../../assets/postcards/cards.js">明信片组件 JS ↓</a>
+<a download href="../../assets/postcards/destinations.json">目的地数据 JSON ↓</a>
+<a href="../transport/">交通路线 →</a><a href="../tickets/">门票预约 →</a>
+</footer>
+</main>
+<script src="../../assets/postcards/cards.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+function panel(){
+ const assets=location.hash==='#assets'
+ el('cards').hidden=assets
+ el('assets').hidden=!assets
+ for(const a of document.querySelectorAll('nav a')){
+  if((a.hash==='#assets')===assets)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ }
+ scrollTo(0,0)
+}
+function asset(section,name,file){
+ const a=document.createElement('a'),img=new Image(),b=document.createElement('b'),code=document.createElement('code')
+ a.href='../../assets/'+file
+ a.download=file.split('/').pop()
+ img.src=a.href
+ img.alt=''
+ b.textContent=name+' ↓'
+ code.textContent=a.download
+ a.append(img,b,code)
+ el(section).append(a)
+}
+async function init(){
+ const data=await (await fetch('../../assets/postcards/destinations.json')).json()
+ renderPostcards(el('cards'),data,'../../')
+ const icons=new Map([['postmark',new Set(['邮戳'])]])
+ for(const d of data){
+   asset('people',d.name,d.person)
+   asset('covers',d.name,d.cover)
+   for(const [label,id] of d.features){
+     if(!icons.has(id))icons.set(id,new Set())
+     icons.get(id).add(label)
+   }
+ }
+ for(const [id,labels] of icons)asset('icons',[...labels].join(' / '),'postcards/'+id+'.svg')
+ const style=getComputedStyle(el('cards'))
+ for(const [key,label] of Object.entries({paper:'卡片',edge:'描边',title:'名称',region:'地区',text:'玩法',button:'查看攻略',hover:'悬停与聚焦',pressed:'按下'})){
+   const value=style.getPropertyValue('--pc-'+key).trim()
+   const box=document.createElement('div')
+   box.innerHTML='<span style="background:'+value+'"></span><b>'+label+'</b><code>'+value+'</code><code>--pc-'+key+'</code>'
+   el('colors').append(box)
+ }
+ panel()
+}
+addEventListener('hashchange',panel)
+init().catch(()=>{el('cards').textContent='明信片加载失败，请刷新页面。'})
+</script>
+</html>

@@ -1,0 +1,112 @@
+[
+  {
+    "name": "长白山",
+    "region": "吉林",
+    "href": "guide/changbaishan/index.html",
+    "cover": "lake.webp",
+    "person": "skier.svg",
+    "features": [
+      [
+        "天池",
+        "lake-snow"
+      ],
+      [
+        "漂流",
+        "raft"
+      ],
+      [
+        "滑雪",
+        "ski"
+      ]
+    ]
+  },
+  {
+    "name": "三亚",
+    "region": "海南",
+    "href": "guide/sanya/index.html",
+    "cover": "sanya.webp",
+    "person": "beach.svg",
+    "features": [
+      [
+        "海岛",
+        "island"
+      ],
+      [
+        "沙滩",
+        "sunshade"
+      ],
+      [
+        "雨林",
+        "forest"
+      ]
+    ]
+  },
+  {
+    "name": "黄山",
+    "region": "安徽",
+    "href": "guide/huangshan/index.html",
+    "cover": "huangshan.webp",
+    "person": "traveler.svg",
+    "features": [
+      [
+        "奇松",
+        "pine"
+      ],
+      [
+        "云海",
+        "clouds"
+      ],
+      [
+        "登山",
+        "hike"
+      ]
+    ],
+    "theme": "green",
+    "stamp": "left"
+  },
+  {
+    "name": "普吉岛",
+    "region": "泰国",
+    "href": "guide/phuket/index.html",
+    "cover": "phuket-longtail.webp",
+    "person": "phuket-diver.svg",
+    "features": [
+      [
+        "海滩",
+        "island"
+      ],
+      [
+        "跳岛",
+        "boat"
+      ],
+      [
+        "老镇",
+        "town"
+      ]
+    ],
+    "theme": "ocean",
+    "crop": "center"
+  },
+  {
+    "name": "伊犁",
+    "region": "新疆",
+    "href": "guide/yili/index.html",
+    "cover": "yili.webp",
+    "person": "yili-rider.svg",
+    "features": [
+      [
+        "草原",
+        "meadow"
+      ],
+      [
+        "湖泊",
+        "lake"
+      ],
+      [
+        "花海",
+        "flowers"
+      ]
+    ],
+    "theme": "green"
+  }
+]
