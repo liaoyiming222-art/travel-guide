@@ -141,7 +141,7 @@ function card(x,y,k,t,id,on=false,ic,price=''){
  let w=[...t].reduce((m,ch)=>m+(ch.charCodeAt(0)>255?1:.62)*f,(key?42:k===7?13:19))
  if(on&&k===5){fill='#ac501a';ink='white'}
  const pin=id[0]==='m'||id[0]==='r'
- if(variant&&pin){f=k===7?14:k===4?14:16;w+=k===7?2:t.length;h+=k===7?1:2}
+ if(variant&&pin&&k!==7){f=k===4?14:16;w+=t.length;h+=2}
  let icon=key?glyph[key].replace('<svg ','<svg width="25" height="24" x="'+(-w/2+6)+'" y="-12" '):''
  if(k===0&&variant&&key)icon='<circle cx="'+(-w/2+18.5)+'" cy="0" r="13" fill="#fff9e7"/>'+icon
  let rx=k===7?6:k===4?5:11
@@ -182,7 +182,6 @@ function version(n){
  if(n){
  cards[0].splice(2,3,'#09634f','#fffdf3','#fff')
  cards[6].splice(2,3,'#fffdf4','#687a76','#23495a')
- cards[7].splice(2,3,'#fff7dd','#91702c','#503619')
  }
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==n))
  draw();samples();renderLines()
