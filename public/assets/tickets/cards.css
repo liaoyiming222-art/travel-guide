@@ -1,0 +1,70 @@
+/* Ticket group: article > h4, then one div per ticket. */
+.booking {
+  --ticket-paper:#fffdf4;
+  --ticket-edge:#a7c4bc;
+  --ticket-ink:#183e50;
+  --ticket-price:#11665f;
+  --ticket-note:#526970;
+  --ticket-aqua:#eaf5f4;
+  --ticket-leaf:#f4f6ed;
+  --ticket-peach:#fff0df;
+  --ticket-lilac:#f0eff8;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));
+  gap:16px;
+  margin-top:20px;
+  text-align:left;
+}
+.booking.booking > article,
+.booking.booking > article *:not(svg,svg *) {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  background:none;
+  border:0;
+  box-shadow:none;
+  color:inherit;
+  font:inherit;
+  text-align:left;
+  letter-spacing:normal;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  min-width:0;
+}
+.booking.booking > article {
+  position:relative;
+  border:1px solid var(--ticket-edge);
+  border-radius:13px;
+  padding:12px 17px 17px;
+  background:var(--ticket-aqua);
+  font:600 15px/1.45 system-ui,sans-serif;
+  color:var(--ticket-ink);
+}
+.booking.booking > article:nth-child(4n+2){background:var(--ticket-leaf)}
+.booking.booking > article:nth-child(4n+3){background:var(--ticket-peach)}
+.booking.booking > article:nth-child(4n){background:var(--ticket-lilac)}
+.booking > article::before,.booking > article::after {
+  content:"";position:absolute;top:41px;left:-1px;
+  box-sizing:content-box;width:9px;height:18px;
+  border:1px solid var(--ticket-edge);border-left:0;
+  border-radius:0 12px 12px 0;background:var(--ticket-paper)
+}
+.booking > article::after{left:auto;right:-1px;transform:rotate(180deg)}
+.booking.booking > article > h4 {
+  display:flex;align-items:center;gap:7px;
+  min-height:39px;padding-bottom:6px;
+  font:700 17px/1.35 Georgia,STSong,serif;
+  border-bottom:1px dashed #9ab6af;
+}
+.booking.booking > article > h4::after,.booking.booking > article > h4::before{content:none}
+.booking.booking > article > h4 :is(svg,img){flex:none;width:36px;height:32px;object-fit:contain}
+.booking.booking > article > div {
+  display:grid;grid-template-columns:minmax(0,1fr) fit-content(52%);
+  align-items:start;gap:5px 9px;padding-top:12px;
+}
+.booking.booking > article > div+div{margin-top:9px;border-top:1px dashed #c4d2cd}
+.booking.booking > article > div > strong{color:var(--ticket-price);text-align:right;font-weight:750;text-wrap:balance}
+.booking.booking > article > div > small{grid-column:1/-1;font:400 13px/1.55 system-ui,sans-serif;color:var(--ticket-note)}
+.booking.booking > article button{cursor:pointer}
+.booking.booking > article button:hover{text-decoration:underline}
+.booking.booking > article button:focus-visible{outline:2px solid var(--ticket-price);outline-offset:2px}

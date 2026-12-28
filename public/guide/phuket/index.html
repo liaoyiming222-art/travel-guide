@@ -60,7 +60,8 @@ footer i.stay{background:#ffdf99;border:1px solid #c4892b;width:19px;height:13px
 <article><svg id="map" viewBox="0 0 900 570"></svg></article>
 <footer id="key"></footer><div id="more"><section id="flight"></section><section id="newtickets" hidden></section></div>
 <section id="prep"><h3>行前准备</h3><p>抵泰前三天内，准备护照、航班号和首晚住宿地址，免费填写 TDAC。</p><p id="weather"></p><p>带好泳衣、防晒用品、防水袋和少量泰铢现金。</p></section>
-</main><dialog><div id="info"></div><button onclick="this.parentNode.close()">关闭</button></dialog><script src="../../assets/transport-card.js"></script>
+</main><dialog><div id="info"></div><button onclick="this.parentNode.close()">关闭</button></dialog><link rel="stylesheet" href="../../assets/tickets/cards.css">
+<script src="../../assets/transport-card.js"></script>
 <script>
 // Fare sources 2026-12-27
 // https://www.trip.com/flights/airport-pvg-city-hkt/
@@ -251,7 +252,7 @@ $('#map').setAttribute('aria-label',['普吉岛总览','本岛游玩','出海跳
 $('#key').innerHTML=(page!=3?'<span><i class="stay"></i>住宿区域</span><span><i></i>驾车</span>':'<span><i style="border-top:3px dotted #a35b2c"></i>步行</span>')+(page!=1?'<span><i style="border-top:3px dashed #165d82"></i>乘船</span>':'')
 if(page){
 let groups=[[],[['西岸海滩','漂流',0,1,2,4,5],['老镇与寺庙','镇内',3,6],['观景与日落','景区内',7,8]],[['皇帝岛与珊瑚岛','漂流',9],['皮皮岛船票','ferry',12],['斯米兰群岛','景区内',11]],[['大皮皮岛','ferry',12,13],['小皮皮岛','漂流',14,15]]][page]
-$('#newtickets').innerHTML='<aside><h3>门票预约</h3></aside><div class="stubs">'+groups.map(([title,id,...arr])=>'<div class="stub"><b>'+glyph[id]+title+'</b>'+arr.map(i=>'<div class="line">'+btn(i===9?'双岛一日游':i===12?'通塞码头':D[i][0].replace('（候选）','').split('·').pop(),"openCard(\'d"+i+"\')")+'<strong>'+price(i)+'</strong></div>').join('')+'</div>').join('')+'</div>'
+$('#newtickets').innerHTML='<aside><h3>门票预约</h3></aside><div class="booking" style="--ticket-paper:#fffdf2">'+groups.map(([title,id,...arr])=>'<article><h4>'+glyph[id]+title+'</h4>'+arr.map(i=>'<div class="booking-row">'+btn(i===9?'双岛一日游':i===12?'通塞码头':D[i][0].replace('（候选）','').split('·').pop(),"openCard(\'d"+i+"\')")+'<strong>'+price(i)+'</strong></div>').join('')+'</article>').join('')+'</div>'
 titleArt($('#newtickets h3'),'ticket')
 }
 }

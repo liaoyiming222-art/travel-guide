@@ -79,13 +79,14 @@ main{width:min(94%,1370px);margin:26px auto 55px;display:grid;gap:22px}.panel{ba
 
 <p class="caption" id="seasonNote">冬季西海大峡谷、天都峰暂停通行，莲花峰轮休。索道运营以当日公告为准。</p></section>
 <section class="panel body" id="transport" hidden></section>
-<section class="panel body" id="tickets" hidden><div class="title"><svg><use href="#ticketIcon"/></svg><h2>门票预约</h2></div><div class="tickets">
-<article class="ticket"><h3><svg><use href="#ticketIcon"/></svg>景区及景交</h3><div class="item"><strong>黄山风景区 <b>¥150–190 参考</b></strong><p>按出行日期、入口和时段实名预约。普通观景点包含在景区门票内。</p></div><div class="item"><strong>南门景交 <b>¥19 单程参考</b></strong><p>前山慈光阁、后山云谷寺方向。</p></div></article>
-<article class="ticket"><h3><svg><use href="#cableIcon"/></svg>索道</h3><div class="item"><strong>云谷 / 太平索道 <b>¥65–80 参考</b></strong><p>单程，按照购票日期核价。</p></div><div class="item"><strong>玉屏索道 <b>平旺季 ¥90参考</b></strong><p>单程，冬游票价按官方公告。</p></div><div class="item"><strong>东海索道 <b>¥100–125参考</b></strong><p>单程，分季节核价。</p></div></article>
-<article class="ticket"><h3><svg viewBox="-30 -27 60 50"><use href="#peakIcon"/></svg>登峰与峡谷</h3><div class="item"><strong>天都峰 <b id="tiandu">冬季关闭</b></strong><p>恢复开放后需另行预约。</p></div><div class="item"><strong>莲花峰 <b>轮休</b></strong><p>主路绕行，不登顶。</p></div><div class="item"><strong>西海大峡谷 <b id="canyon">冬季关闭</b></strong><p>开放情况以景区公告为准。</p></div></article>
+<section class="panel body" id="tickets" hidden><div class="title"><svg><use href="#ticketIcon"/></svg><h2>门票预约</h2></div><div class="booking" style="--ticket-paper:#fffaf0">
+<article><h4><svg><use href="#ticketIcon"/></svg>景区及景交</h4><div><b>黄山风景区</b><strong>¥150–190 参考</strong><small>按出行日期、入口和时段实名预约。普通观景点包含在景区门票内。</small></div><div><b>南门景交</b><strong>¥19 单程参考</strong><small>前山慈光阁、后山云谷寺方向。</small></div></article>
+<article><h4><svg><use href="#cableIcon"/></svg>索道</h4><div><b>云谷 / 太平索道</b><strong>¥65–80 参考</strong><small>单程，按照购票日期核价。</small></div><div><b>玉屏索道</b><strong>平旺季 ¥90参考</strong><small>单程，冬游票价按官方公告。</small></div><div><b>东海索道</b><strong>¥100–125参考</strong><small>单程，分季节核价。</small></div></article>
+<article><h4><svg viewBox="-30 -27 60 50"><use href="#peakIcon"/></svg>登峰与峡谷</h4><div><b>天都峰</b><strong id="tiandu">冬季关闭</strong><small>恢复开放后需另行预约。</small></div><div><b>莲花峰</b><strong>轮休</strong><small>主路绕行，不登顶。</small></div><div><b>西海大峡谷</b><strong id="canyon">冬季关闭</strong><small>开放情况以景区公告为准。</small></div></article>
 </div><p class="smallnote" style="margin-top:13px">成人门票参考样本，黄山旅游官方平台按日期核价。</p></section>
 </main>
 <dialog class="detail" id="detail" aria-labelledby="detailName"><button class="close" aria-label="关闭景点详情">×</button><figure id="detailFigure" hidden><img id="detailPhoto" alt=""><figcaption><span id="photoCredit"></span> · <a href="photos/credits.html" target="_blank" rel="noopener">图片来源</a></figcaption></figure><div class="detail-body"><h3 id="detailName"></h3><p id="detailText"></p><div id="detailMeta" hidden></div></div></dialog>
+<link rel="stylesheet" href="../../assets/tickets/cards.css">
 <script src="../../assets/transport-card.js"></script>
 <script>
 const $=id=>document.getElementById(id);

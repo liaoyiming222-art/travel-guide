@@ -41,6 +41,7 @@ h3 .ink{position:relative}h3 .ink svg:last-child{position:absolute;top:94%;left:
 <div class="line">C 秀 · 普通席<strong>¥196 起</strong><small>按日期选场次 · 12 月 19:30 场样本</small></div>
 <div class="line">三亚国际免税城<strong>10:00–22:00</strong><small>购物配套 · 按离岛时间安排提货</small></div></section></div>
 </main><dialog><button onclick="this.parentNode.close()">关闭</button><div></div></dialog>
+<link rel="stylesheet" href="../../assets/tickets/cards.css">
 <script src="../../assets/transport-card.js"></script>
 <script>
 const data=[["西线", "大小洞天", "2–3小时", "08:30–17:30", "待核", "沿海步道看石船与小洞天。", "29"], ["西线", "南山文化旅游区", "3–4小时", "08:00–17:00", "入园待核，园内车往返 ¥30", "从不二法门入园，海上观音与南山寺分开定位。", "68.1 12.1"], ["西线", "天涯小镇", "1–2小时", "街区全天", "待核", "沿黄龙街走到海边，拍摄临海街巷。", "29.2 X1"], ["西线", "天涯海角", "1.5–2小时", "3–9月 08:00–18:30，其他月份至18:00", "携程免费预约", "沿海岸步行看天涯石刻。", "68 70"], ["西线", "西岛", "半天", "08:00–17:30，另看船班", "携程 ¥92／95 起", "渔村看珊瑚石墙和海上书房，牛王岭另留往返时间。", "9 37 70 70.1"], ["西线", "椰梦长廊", "1小时", "日落前后为建议时段", "待核", "沿椰林海岸散步看日落。", "0 X3"], ["市区", "大东海", "1–2小时", "泳区另核", "待核", "从公共入口到沙滩，沿滨海栈道散步。", "0.1 X14"], ["市区", "小东海", "45–60分", "入口待核", "待核", "从公共岸线看礁石海岸。", "X15 35"], ["市区", "半山半岛帆船港", "30–60分", "入港条件待核", "出海另计", "在港湾看帆船，出海按订单找登船点。", "15.1"], ["市区", "鹿回头", "1.5–2小时", "08:00–22:30", "携程免费预约", "上山俯瞰三亚湾与市区夜景。", "15.2 70.1"], ["市区", "三亚千古情", "2–3小时", "15:00–21:30，场次另核", "待核", "以剧场演出为主，按场次安排入园。", "22.1"], ["亚龙湾", "亚龙湾公共沙滩", "2–3小时", "泳区另核", "项目另计", "从公共沙滩入口到海边玩沙、看海。", "75 X1"], ["亚龙湾", "热带天堂森林公园", "2–3小时，含项目4–5小时", "08:00–18:00", "携程 ¥130／158 起", "乘车到山顶看海湾，索桥和玻璃栈桥按需选择。", "X12 30.3 70 70.1"], ["海棠湾", "蜈支洲岛", "半天至一天", "截检和返船待核", "携程 ¥133／140 起", "码头周边可步行，远端观景点另看环岛车。", "67 X8 X9 70 70.1"], ["海棠湾", "后海村", "1–2小时", "冲浪按场次", "课程另计", "从村口步行到皇后湾，冲浪集合点与登岛码头分开。", "30 55"], ["海棠湾", "亚特兰蒂斯", "按项目", "水世界10:00–18:00，17:00止入，随季节调整", "携程水世界 ¥188／232 起，水族馆 ¥148 起，C秀待核", "水世界、水族馆和C秀分开选。", "33 22.2 70 70.1"], ["海棠湾", "三亚国际免税城", "1–3小时", "10:00–22:00", "购物配套", "按离岛时间预留提货时间。", "13.3"]], tabs=['总览','西线 · 三亚湾','市区 · 大东海','亚龙湾','海棠湾'], $=q=>document.querySelector(q)
@@ -318,13 +319,25 @@ const sea=sketch('52 47','<circle cx="39" cy="10" r="7" fill="#ffc06b"/><path d=
 function ticketsArt(j){
  if(!j)return
  const box=document.getElementById(j===4?'tickets':'newtickets')
- if(box.querySelector('.stubs'))return
+ if(box.querySelector('.booking'))return
  titleArt(box.querySelector('h3'),'ticket')
  const rows=[...box.querySelectorAll('.line')]
  const groups=[[],[['海岸风光',sea,0,3,5],['人文景区',glyph.镇内,1,2],['海岛',glyph.漂流,4]],[['海湾与帆船',sea,0,1,2],['山景与演艺',glyph.景区内,3,4]],[['海滩',sea,0],['森林公园',glyph.周边,1]],[['海岛与海湾',sea,0,1],['水上乐园与水族馆',glyph.漂流,2,3],['演艺与购物',glyph.镇内,4,5]]][j]
- const grid=box.appendChild(document.createElement('div'));grid.className='stubs'
+ const grid=box.appendChild(document.createElement('div'));grid.className='booking';grid.style.setProperty('--ticket-paper','#fffdf2')
  for(const [name,icon,...ids] of groups){
- const card=grid.appendChild(document.createElement('div'));card.className='stub';card.innerHTML='<b>'+icon+name+'</b>';for(const i of ids)card.append(rows[i])}
+ const card=grid.appendChild(document.createElement('article'))
+ card.innerHTML='<h4>'+icon+name+'</h4>'
+ for(const i of ids){
+   const row=rows[i]
+   row.className='booking-row'
+   if(row.firstChild.nodeType===3){
+     const label=document.createElement('b')
+     label.textContent=row.firstChild.textContent
+     row.firstChild.replaceWith(label)
+   }
+   card.append(row)
+ }
+ }
 }
 
 addEventListener('hashchange',openArea)

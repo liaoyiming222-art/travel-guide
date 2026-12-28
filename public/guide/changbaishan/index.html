@@ -1296,7 +1296,7 @@ function tickets(){
  const n=page===2,p=n?nplan():trip(),fee=n?215:190+fees[s.entry]
  const spots=places4(n)
  qR('#tickets').innerHTML=page?`<div class="mini t4">${sectionTitle("ticket","门票预约")}<div><b>微信「长白山」小程序 · ${n?'北':'西'}景区</b><br>提前 7 天，18:00 放票 · 实名分时预约</div><div><b>${n?northGate:westGate[s.entry]} · ¥${p.fee} / 人</b><br>组合票 ¥${fee}${p.fee>fee?' ＋ '+spots[0].price:''}</div></div>
- <div class="tickets4">${[...new Set(spots.map(d=>d.group))].map(g=>`<section><h3>${glyph[g]}${g}</h3>${spots.filter(d=>d.group===g).map(d=>`<div class="spot4"><b>${d.name}</b><strong>${d.price}</strong><span>${d.book}</span></div>`).join('')}</section>`).join('')}</div>`:''
+ <div class="booking" style="--ticket-paper:#fffcf3">${[...new Set(spots.map(d=>d.group))].map(g=>`<article><h4>${glyph[g]}${g}</h4>${spots.filter(d=>d.group===g).map(d=>`<div class="booking-row"><b>${d.name}</b><strong>${d.price}</strong><small>${d.book}</small></div>`).join('')}</article>`).join('')}</div>`:''
  qR('#packing').innerHTML=page?'':'<div class="mini">'+sectionTitle("list","行前准备")+'<div>携带购票证件 · 确认景区和主峰开放情况</div><div>分层穿衣 · 防滑鞋 · 防晒用品 · 充电宝</div></div>'
 }
 root.append(Object.assign(document.createElement('style'),{textContent:'.mini{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 25px;background:white;border-radius:18px;border:1px solid #dce7ee;line-height:1.8;color:#415c71}.mini b,.mini h2{color:#113952}.mini h2{font-size:20px}section{margin:16px 0!important;padding:0!important}'}))
@@ -1481,7 +1481,7 @@ function terrain(section){
  fitMap()
  document.body.dataset.weather=weather
 }
-const ticketSkin=document.createElement('style');ticketSkin.textContent='#tickets .tickets4,#tickets .tickets4:has(section:nth-child(4)){grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}\n#tickets .tickets4 section:first-child{grid-row:auto!important}\n#tickets .tickets4 section{padding:13px 17px 17px!important;background:#eaf5f4;border:1px solid #a7c4bc;border-radius:13px}\n#tickets .tickets4 section:nth-child(2){background:#f4f6ed}\n#tickets .tickets4 section:nth-child(3){background:#fff0df}\n#tickets .tickets4 section:before,#tickets .tickets4 section:after{top:38px;height:18px}\n#tickets .tickets4 h3{font-family:Georgia,STSong,serif;font-size:17px;gap:7px;padding-bottom:5px;color:#203f50}\n#tickets .tickets4 h3 svg{height:33px}\n#tickets .tickets4 .spot4{font-size:15px;gap:5px;padding:12px 0 0;grid-template-columns:1fr auto}\n#tickets .spot4+.spot4{margin-top:9px;border-top:1px dashed #c4d2cd}\n#tickets .spot4 strong{color:#11665f}\n';root.append(ticketSkin)
+const ticketSkin=document.createElement('link');ticketSkin.rel='stylesheet';ticketSkin.href='../../assets/tickets/cards.css';root.append(ticketSkin)
 function fitMap(){
  const el=document.querySelector('.panorama .stage')
  if(!el)return

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>门票预约卡片 · 小箱出发视觉资产库</title>
+<link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../assets/tickets/cards.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#193e4d;background:#fcf9ef;background-image:linear-gradient(#b0955b0c 1px,transparent 1px),linear-gradient(90deg,#b0955b0c 1px,transparent 1px);background-size:26px 26px;font:15px/1.6 system-ui,sans-serif}
+main{width:min(1150px,94%);margin:auto;padding-bottom:70px}
+header,header a,.controls,nav,.bar{display:flex;align-items:center;gap:10px}
+header,.controls,.bar{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid #d9d9cb}
+a{color:#106459;text-underline-offset:4px;font-size:14px}
+header a:first-child{font-weight:750;text-decoration:none;color:inherit;font-size:17px}
+header span{color:#647570;font-weight:500;font-size:14px;border-left:1px solid #b3bfba;padding-left:10px}
+h1{font:700 clamp(29px,4vw,40px)/1.4 'Songti SC',serif;margin:26px 0 14px}
+.controls{flex-wrap:wrap}
+nav{gap:4px;background:#e8ecdf;border-radius:23px;padding:4px}
+button,select{font:600 14px system-ui;color:#234753;background:none;cursor:pointer;border:0;border-radius:20px;padding:8px 15px}
+button[aria-pressed=true]{background:#194c5c;color:white}
+select{background:#fffdf5;border:1px solid #93aaa5;padding:6px 9px}
+#key{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;background:#edf4ec;border:1px solid #cbdaca;border-radius:15px;padding:15px 20px;margin:18px 0 28px}
+#key>div{display:flex;gap:20px;align-items:center;font-weight:650;font-size:14px}
+.sample{width:min(8vw,105px)}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px;align-items:start}
+article{min-width:0;scroll-margin-top:20px}
+.bar{margin:0 3px 10px;min-height:36px}
+h2{font-size:20px;margin:0}
+small{font:500 13px system-ui;color:#536c6d;margin-left:9px}
+#count{font-size:14px;color:#506765}
+@media(max-width:890px){#list{grid-template-columns:100%}main{max-width:640px}#key>div{flex-direction:column;gap:5px}#key{padding:10px 7px;gap:4px}.sample{width:12vw;max-width:72px}}
+@media(max-width:540px){header span{font-size:12px}header a:first-child{font-size:15px;gap:6px}button{padding:8px 10px;font-size:13px}#count{display:none}#key{margin-bottom:20px}#key>div{font-size:13px}h2{font-size:18px}h1{margin-top:17px}}
+.switch{display:flex;gap:24px;border-bottom:1px solid #c8d3cb;margin-bottom:22px}
+.switch a{font-weight:650;padding:9px 2px;font-size:16px;text-decoration:none;color:#506765}
+.switch a[aria-current]{color:#163e50;border-bottom:3px solid #e9904c}
+#assets h2{display:flex;align-items:center;margin:26px 0 12px;font-size:18px}
+#assets h2 a{margin-left:auto}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tile{padding:16px 10px;border:1px solid #cfdbd2;border-radius:16px;display:grid;justify-items:center;align-items:center;text-align:center;gap:6px;background:#fffdf5;color:#173947;text-decoration:none}
+.tile:hover{border-color:#08735f}
+.tile img{width:85%;height:48px;object-fit:contain;margin:4px 0 8px}
+#lines img{width:100%;height:20px;object-fit:fill}
+.tile code{font-size:12px;color:#536c6d}
+.tile span{color:#106459;font-size:13px}
+.tile i{width:100%;height:34px;border-radius:8px;border:1px solid #193e4d21}
+#colors .tile{padding:10px}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile code{font-size:11px}#icons a:last-child,#lines a:last-child{grid-column:1/-1}#lines img{max-width:260px}}
+
+#tabs{display:flex;flex-wrap:wrap;gap:5px}
+#tabs button{background:#e8ecdf;padding:8px 14px}
+#tabs button[aria-pressed=true]{background:#194c5c}
+#demo{margin:18px 0 30px;--ticket-paper:#fcf9ef}
+h2{margin:25px 0 12px}
+.links{display:flex;gap:15px;flex-wrap:wrap}
+.tiles img{max-width:62px}
+#palette i{width:100%;height:28px;border-radius:6px}
+#palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}
+[hidden]{display:none!important}
+</style>
+<main>
+<header><a href="../../"><img src="../../assets/logo.svg" width="34" height="34" alt="">小箱出发<span>视觉资产库</span></a><a href="https://github.com/liaoyiming222-art/travel-guide/blob/main/docs/tickets.md">制作规范 ↗</a></header>
+
+<h1>门票预约卡片</h1>
+<div class="switch"><a href="#cards">卡片示例</a><a href="#assets">基础资产</a></div>
+<section id="cards">
+<div id="tabs" aria-label="目的地"></div>
+<div id="demo"></div>
+</section>
+<section id="assets" hidden>
+<h2>分类图标 <small>SVG</small></h2>
+<div class="tiles" id="icons"></div>
+<h2>票券配色</h2>
+<div id="palette"></div>
+</section>
+<h2>组件文件</h2>
+<div class="links">
+<a download href="../../assets/tickets/cards.css">票券样式与配色 CSS ↓</a>
+<a download href="../../assets/tickets/cards.js">卡片生成函数 JS ↓</a>
+<a href="../transport/">交通卡片 →</a>
+</div>
+</main>
+<script src="../../assets/tickets/cards.js"></script>
+<script>
+const samples={
+  "长白山": [
+    {
+      "icon": "mountain",
+      "title": "景区内",
+      "items": [
+        [
+          "主峰 · 天池",
+          "倒站车 ¥80",
+          "另购主峰车票"
+        ],
+        [
+          "聚龙温泉群",
+          "含组合票",
+          "随景区预约"
+        ],
+        [
+          "长白瀑布",
+          "含组合票",
+          "随景区预约"
+        ],
+        [
+          "小天池",
+          "含组合票",
+          "随景区预约"
+        ],
+        [
+          "绿渊潭",
+          "含组合票",
+          "随景区预约"
+        ],
+        [
+          "谷底森林",
+          "含组合票",
+          "随景区预约"
+        ]
+      ]
+    },
+    {
+      "icon": "rafting",
+      "title": "漂流",
+      "items": [
+        [
+          "大泉河漂流",
+          "¥118 起",
+          "按河段向商家订票"
+        ],
+        [
+          "魔界漂流",
+          "¥76 起",
+          "按河段向商家订票"
+        ],
+        [
+          "水色雾凇岛",
+          "¥98 起",
+          "按河段向商家订票"
+        ]
+      ]
+    },
+    {
+      "icon": "town",
+      "title": "镇内",
+      "items": [
+        [
+          "美人松雕塑公园",
+          "免费入场",
+          "直接入场"
+        ],
+        [
+          "恩都里",
+          "免费入场",
+          "直接入场"
+        ],
+        [
+          "云顶市集",
+          "免费入场",
+          "直接入场"
+        ]
+      ]
+    },
+    {
+      "icon": "forest",
+      "title": "周边",
+      "items": [
+        [
+          "仙峰雪岭",
+          "约 ¥120",
+          "单独购票 · 携程或窗口"
+        ]
+      ]
+    }
+  ],
+  "三亚": [
+    {
+      "icon": "beach",
+      "title": "海岸风光",
+      "items": [
+        [
+          "大小洞天",
+          "免费预约",
+          "景区微信小程序 · 实名预约"
+        ],
+        [
+          "天涯海角",
+          "免费预约",
+          "携程 · 实名预约"
+        ],
+        [
+          "椰梦长廊",
+          "公共海岸",
+          "海边步道"
+        ]
+      ]
+    },
+    {
+      "icon": "town",
+      "title": "人文景区",
+      "items": [
+        [
+          "南山文化旅游区",
+          "¥108–129",
+          "南山景区官网 · 观光车往返另付 ¥30"
+        ],
+        [
+          "天涯小镇",
+          "街区开放",
+          "黄龙街通海段"
+        ]
+      ]
+    },
+    {
+      "icon": "rafting",
+      "title": "海岛",
+      "items": [
+        [
+          "西岛",
+          "¥92 起",
+          "携程门船票 · 岛内车另付"
+        ]
+      ]
+    }
+  ],
+  "黄山": [
+    {
+      "icon": "ticket",
+      "title": "景区及景交",
+      "items": [
+        [
+          "黄山风景区",
+          "¥150–190 参考",
+          "按出行日期、入口和时段实名预约。普通观景点包含在景区门票内。"
+        ],
+        [
+          "南门景交",
+          "¥19 单程参考",
+          "前山慈光阁、后山云谷寺方向。"
+        ]
+      ]
+    },
+    {
+      "icon": "cable",
+      "title": "索道",
+      "items": [
+        [
+          "云谷 / 太平索道",
+          "¥65–80 参考",
+          "单程，按照购票日期核价。"
+        ],
+        [
+          "玉屏索道",
+          "平旺季 ¥90参考",
+          "单程，冬游票价按官方公告。"
+        ],
+        [
+          "东海索道",
+          "¥100–125参考",
+          "单程，分季节核价。"
+        ]
+      ]
+    },
+    {
+      "icon": "peak",
+      "title": "登峰与峡谷",
+      "items": [
+        [
+          "天都峰",
+          "冬季关闭",
+          "恢复开放后需另行预约。"
+        ],
+        [
+          "莲花峰",
+          "轮休",
+          "主路绕行，不登顶。"
+        ],
+        [
+          "西海大峡谷",
+          "冬季关闭",
+          "开放情况以景区公告为准。"
+        ]
+      ]
+    }
+  ],
+  "伊犁": [
+    {
+      "icon": "mountain",
+      "title": "湖泊与峡谷",
+      "items": [
+        [
+          "赛里木湖",
+          "门票 ¥35",
+          "赛里木湖旅游小程序 · 查冬季环湖区段"
+        ],
+        [
+          "果子沟观景台",
+          "免费",
+          "在观景台停车区下车"
+        ]
+      ]
+    },
+    {
+      "icon": "forest",
+      "title": "霍城花田",
+      "items": [
+        [
+          "解忧公主薰衣草园",
+          "查开馆日",
+          "霍城 · 花期看园区采收安排"
+        ]
+      ]
+    },
+    {
+      "icon": "town",
+      "title": "伊宁老城",
+      "items": [
+        [
+          "六星街",
+          "街区免费",
+          "场馆单独购票"
+        ],
+        [
+          "喀赞其民俗旅游区",
+          "街区免费",
+          "民居体验、马车另付"
+        ]
+      ]
+    }
+  ],
+  "普吉岛": [
+    {
+      "icon": "rafting",
+      "title": "西岸海滩",
+      "items": [
+        [
+          "芭东海滩",
+          "免费"
+        ],
+        [
+          "卡伦海滩",
+          "免费"
+        ],
+        [
+          "卡塔海滩",
+          "免费"
+        ],
+        [
+          "卡马拉海滩",
+          "免费"
+        ],
+        [
+          "邦涛海滩",
+          "公共沙滩免费"
+        ]
+      ]
+    },
+    {
+      "icon": "town",
+      "title": "老镇与寺庙",
+      "items": [
+        [
+          "普吉老镇",
+          "街区免费"
+        ],
+        [
+          "查龙寺",
+          "免费"
+        ]
+      ]
+    },
+    {
+      "icon": "mountain",
+      "title": "观景与日落",
+      "items": [
+        [
+          "三海滩观景台",
+          "免费"
+        ],
+        [
+          "神仙半岛",
+          "公共观景区免费"
+        ]
+      ]
+    }
+  ]
+}
+const q=id=>document.getElementById(id)
+function show(name){
+  renderTickets(q('demo'),samples[name])
+  for(const el of q('tabs').children)el.setAttribute('aria-pressed',el.textContent===name)
+}
+for(const name of Object.keys(samples)){
+ const button=document.createElement('button')
+ button.textContent=name
+ button.onclick=()=>show(name)
+ q('tabs').append(button)
+}
+show('长白山')
+for(const [id,name] of Object.entries({ticket:'门票',mountain:'山景',cable:'索道',peak:'山峰',forest:'森林',town:'城镇',ski:'滑雪',rafting:'漂流',beach:'海岸',boat:'游船'})){
+ const a=document.createElement('a')
+ a.className='tile'
+ a.href='../../assets/tickets/'+id+'.svg'
+ a.download=id+'.svg'
+ a.innerHTML='<img alt="" src="'+a.href+'"><b>'+name+'</b><code>'+id+'.svg</code><span>下载 SVG ↓</span>'
+ q('icons').append(a)
+}
+const style=getComputedStyle(q('demo'))
+for(const key of ['edge','ink','price','note','aqua','leaf','peach','lilac']){
+ const value=style.getPropertyValue('--ticket-'+key).trim()
+ const cell=document.createElement('div')
+ cell.className='tile'
+ cell.innerHTML='<i style="background:'+value+'"></i><code>'+value+'</code><code>--ticket-'+key+'</code>'
+ q('palette').append(cell)
+}
+function panel(){
+ const assets=location.hash==='#assets'
+ q('assets').hidden=!assets
+ q('cards').hidden=assets
+ for(const a of document.querySelectorAll('.switch a')){
+  if((a.hash==='#assets')===assets)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ }
+ scrollTo(0,0)
+}
+addEventListener('hashchange',panel)
+panel()
+</script>
+</html>
