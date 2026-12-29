@@ -1,6 +1,6 @@
 # 小箱出发 · 门票预约卡片
 
-[切换五个目的地示例](https://liaoyiming222-art.github.io/travel-guide/components/tickets/) · [下载分类图标与配色](https://liaoyiming222-art.github.io/travel-guide/components/tickets/#assets) · [组件文件](../public/assets/tickets/)
+[切换六个目的地示例](https://liaoyiming222-art.github.io/travel-guide/components/tickets/) · [下载分类图标与配色](https://liaoyiming222-art.github.io/travel-guide/components/tickets/#assets) · [组件文件](../public/assets/tickets/)
 
 ## 选择和填充
 
@@ -39,3 +39,5 @@
 3. 更新样式时对照下面的手机效果。展示页使用独立的内容样例，正式票价由目的地页面维护。
 
 ![黄山手机效果](tickets/mobile.png)
+
+[六站交互与尺寸基准](maps.md#六站上线设计决策) · [发布验收清单](../QA.md)
