@@ -7,7 +7,7 @@
 <h1>景点与住宿详情</h1><h2>景点</h2><nav aria-label="景点示例"></nav>
 <h2>住宿区域</h2><nav id="stays" aria-label="住宿示例"></nav>
 <div class="row"><span id="label"></span><button id="retry">重新打开</button></div>
-<iframe title="实际攻略中的景点详情" loading="eager"></iframe>
+<iframe title="实际攻略中的景点与住宿详情" loading="eager"></iframe>
 <h2>公共组件</h2>
 <p>查看住宿不会改变路线。点击「设为住宿区」后，地图才会更新。禾木村仅展示住宿和交通信息。照片按 16∶9 展示，保留原图署名。时长和费用随内容换行。缺少信息时隐藏对应项目，季节插画保留原构图。</p>
 <footer><a href="../../assets/spot-detail.js" download>组件 JS ↓</a><a href="../../assets/spot-detail.css" download>样式 CSS ↓</a><a href="../../assets/close-pen.svg" download>关闭按钮 SVG ↓</a><a href="https://github.com/liaoyiming222-art/travel-guide/blob/main/docs/spot-detail.md">接入说明 ↗</a></footer>
@@ -33,7 +33,12 @@ function pick(key){
  retry.disabled=true
  frame.onload=()=>{
   const w=frame.contentWindow
-  if(!w.location.pathname.endsWith('/guide/'+dest+'/'))return
+  if(!w.location.pathname.endsWith('/guide/'+dest+'/')){
+   retry.disabled=false
+   retry.onclick=()=>pick(key)
+   document.getElementById('label').textContent='已离开'+name+'示例'
+   return
+  }
   const reset=()=>{const dlg=w.document.querySelector('dialog[open]');if(dlg)dlg.close();open(w)}
   const sync=()=>{
    const heading=w.document.querySelector('dialog[open] .preview-heading > :first-child')

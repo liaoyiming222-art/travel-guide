@@ -23,12 +23,12 @@
 
 ## 5.3 复用检查与建议
 
-六站均调用 TripPrep.render、renderTransport、SpotDetail.open，均保留 pen-close。五站直接调用 GuideMap.spot，黄山通过 [导出脚本](../tools/export-map-assets.py)写入四季图。仅阿勒泰直接调用 renderTickets，另四站引入公共票务 CSS，长白山保留自有样式。四站调用 openStay，其中禾木不传 select。
+六站均调用 TripPrep.render、renderTransport、SpotDetail.open，均保留 pen-close。五站直接调用 GuideMap.spot，黄山通过 [导出脚本](../tools/export-map-assets.py)写入四季图。六站共用 tickets/cards.css。长白山通过 ticketSkin 动态加载到 Shadow DOM，其他五站在文档中引入。阿勒泰调用 renderTickets，其余五站自行组装票根内容。四站调用 openStay，其中禾木不传 select。
 
 1. 优先从正式数据生成准备与门票样本，减少双写。逐站迁移到 renderTickets 时保留项目按钮及季节条件，用点击后标题和票价对照。
 2. 三亚和普吉岛共用标题绘制、季节按钮和缩放外壳的候选实现，保留各自 draw、手机坐标、船线和住宿状态。伊犁和阿勒泰可抽取 show 中的导航及缩放复位逻辑，保留地形和通行规则。
 3. 住宿只共享弹窗参数与关闭约定。分坡、分湾、跨图和只读分别测试，避免一个全局选项覆盖各区。黄山热点与长白山线路单独维护。本轮未迁移生产渲染器。
 
-### 本地验收记录
+### 首轮本地验收记录（6ae0ad5，后续复测见 [QA](../QA.md)）
 
 Chromium 模拟，六组件页各查 320、393、1470 宽的根宽。地图页实点 6 个站、5 个局部入口、关闭示例、季节与封路，Enter 选中公路后读出“雪都机场 → 游客中心 · 关闭”。三亚四导览在三档尺寸均返回区域图，窄屏放大复位，桌面按生产规则隐藏放大。详情页 10 个示例均出现对应标题。切换准备、交通过滤及票根，阿勒泰显示冬季全域票。六页所查链接分别为地图 35、详情 6、准备 17、交通 15、票根 17、明信片 44，各页去重后站内路径无缺失，未验证所有站外链接。导出 --check 修正后通过，四季生产 SVG 无改动。

@@ -1,4 +1,5 @@
-# 旅行手册
-直接打开 public/index.html 即可本地使用，发布时以 public 为站点目录。Travel-Atlas.html 是单文件离线审核版。
-在 atlas-src 目录运行 node build.cjs 可重新生成首页、长白山内页及上级目录的审核版。base.html 是 Stage6 原始文件。home.css 控制首页，header.html 包含页眉，icons.svg 是玩法图形库。
-新增目的地时，在仓库根目录的 public/guide/目的地标识/index.html 放置独立页面，以 ../../index.html 返回总站。将封面与透明人物放到 public/assets，并在 destinations.json 加一项。activities 每项含图形编号与名称。published 为 true 才会展示。运行构建后检查 public 首页。单文件审核版当前只内嵌长白山，新增目的地后以 public 目录为准。
+# 旅行手册历史源稿
+
+这里保留单文件长白山和早期总站的生成素材。请在隔离副本中复现旧版。build.cjs 会写入 public/index.html、public/guide/changbaishan/index.html 和旧版离线文件，日常更新不运行此脚本。这里的 destinations.json 使用历史字段 activities、published。
+
+当前站点按 [根目录说明](../README.md) 预览和发布。新增攻略放在 public/guide/目的地/index.html。维护 [正式目的地数据](../public/assets/postcards/destinations.json)，按 [明信片规范](../docs/postcards.md) 生成入口，再执行 [验收清单](../QA.md)。普吉岛调研来源保留在 [SOURCES.md](phuket/SOURCES.md)。

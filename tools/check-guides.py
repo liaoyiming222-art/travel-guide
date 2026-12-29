@@ -50,7 +50,28 @@ def width():
     return p.evaluate("document.documentElement.scrollWidth")
 
 
-def inspect(label):
+def selected(label):
+    control = btn(label)
+    p.wait_for_function(
+        """e=>e.getAttribute('aria-pressed')==='true'||e.classList.contains('on')""",
+        arg=control.element_handle(),timeout=3000)
+
+
+def layer(area, sub):
+    selected(area)
+    if sub:
+        if d == "sanya":
+            selected(sub+"导览")
+            assert btn("区域地图").is_visible()
+        else:
+            assert btn("‹ 出海地图").is_visible()
+
+
+def inspect(area, sub):
+    label = sub or area
+    layer(area, sub)
+    assert titles[d]+"旅行手册" in p.locator("header").first.inner_text()
+
     p.wait_for_timeout(100)
     assert width() == w, width()
     assert titles[d] in p.title()
@@ -86,7 +107,7 @@ def inspect(label):
             )
 
         assert center(a)[axis] < center(b)[axis], (a, b)
-    point.dispatch_event("click")
+    point.click(timeout=2500)
     dlg = p.locator("dialog[open]")
     heading = dlg.locator(".preview-heading").inner_text(timeout=1500).strip()
     assert any(k in heading for k in re.split("[， ·]", name) if len(k) >= 2), (
@@ -97,8 +118,12 @@ def inspect(label):
     dlg.locator(".pen-close").click()
     assert not dlg.count()
     season = "雨季" if d in ("phuket", "sanya") else "夏"
-    click(season)
-    click("旱季" if season == "雨季" else "冬")
+    for value in (season, "旱季" if season == "雨季" else "冬"):
+        click(value)
+        selected(value)
+        layer(area, sub)
+        assert width() == w
+
     zoom = btn("放大|^＋")
     kind = "desktop"
     if zoom.count():
@@ -114,9 +139,11 @@ def inspect(label):
         assert map_width() > original, (original, map_width())
         assert width() == w
         click("全图")
+        p.wait_for_timeout(160)
+        assert abs(map_width()-original)<=1, (original,map_width())
         kind = "zoom"
     else:
-        assert w == 1470
+        assert w == 1470 and d in ("sanya","phuket")
     assert width() == w
     print(w, d, label, heading, kind, margin, flush=True)
 
@@ -139,12 +166,14 @@ with sync_playwright() as pw:
                         click(area)
                         if sub:
                             click(sub + "导览")
-                        inspect(sub or area)
+                        inspect(area, sub)
                         if sub:
                             if sub == "皮皮岛":
                                 click("途经天堂湾")
                                 click("直达浮桥")
                             click("区域地图" if d == "sanya" else "‹ 出海地图")
+                            assert not btn("区域地图" if d=="sanya" else "‹ 出海地图").count()
+                            selected(area)
                     except Exception as e:
                         msg = (w, d, sub or area, str(e)[:105])
                         print("FAIL", msg, flush=True)

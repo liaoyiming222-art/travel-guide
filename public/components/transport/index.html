@@ -56,7 +56,7 @@ small{font:500 13px system-ui;color:#536c6d;margin-left:9px}
 <section id="cards">
 <div class="controls"><nav aria-label="筛选卡片"></nav><span id="count" role="status"></span></div>
 <div id="key" aria-label="交通线型"></div>
-<div id="list"></div>
+<p>长白山两坡可点选交通方案。其他目的地展示路线信息。<a href="../../assets/transport-card.js" download>下载交通组件 JS ↓</a></p><div id="list"></div>
 </section>
 <section id="assets" hidden>
 <h2>图标 <small>SVG</small></h2>
@@ -104,8 +104,11 @@ for(const [id,name,seasons] of examples){
  select.selectedIndex=seasons===four?1:0
  if(seasons.length>1)bar.append(select)
  else bar.insertAdjacentHTML('beforeend','<small>全年</small>')
+ let chosen=0
  function draw(){
-   renderTransport(host,name,seasons.length===1?false:select.selectedIndex)
+   const slope=id==='west'||id==='north'
+   renderTransport(host,name,seasons.length===1?false:select.selectedIndex,
+     slope?chosen:null,slope?index=>{chosen=index}:null)
    const root=host.shadowRoot
    const type=root.querySelector('.segments')?types[3]:root.querySelectorAll('.route').length>1?types[2]:types[1]
    el.dataset.type=type
@@ -124,6 +127,7 @@ for(const [mode,label] of Object.entries({flight:'飞机',rail:'铁路',metro:'�
  item.innerHTML=label+'<div class="sample"></div>'
  const shadow=item.lastChild.attachShadow({mode:'open'})
  const wrap=document.createElement('div')
+ wrap.style.paddingInline='8px'
  wrap.className='a'
  wrap.append(source.querySelector('.line.'+mode).cloneNode(true))
  shadow.append(source.querySelector('style').cloneNode(true),wrap)
@@ -167,7 +171,11 @@ function switchPanel(){
    }
  }
  if(assets||location.hash==='#cards')scrollTo(0,0)
- else if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
+ else if(location.hash){
+   const target=document.getElementById(location.hash.slice(1))
+   if(target?.hidden&&target.parentElement===list)filter('全部')
+   target?.scrollIntoView()
+ }
 }
 window.addEventListener('hashchange',switchPanel)
 switchPanel()

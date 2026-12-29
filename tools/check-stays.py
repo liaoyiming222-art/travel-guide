@@ -1,6 +1,6 @@
 """Run from repository root with Python 3, Playwright and Chromium."""
 
-import os, re, sys
+import os
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from playwright.sync_api import sync_playwright
@@ -34,11 +34,12 @@ p.set_default_timeout(2000)
 
 
 def tap(label):
-    p.locator("button:visible").filter(has_text=label).first.evaluate("e=>e.click()")
+    p.locator("button:visible").filter(has_text=label).first.click()
 
 
 def point(label):
-    p.locator('g[aria-label*="' + label + '"]:visible').first.dispatch_event("click")
+    p.locator('g[aria-label*="' + label + '"]:visible').first.click()
+    assert p.locator("dialog[open]").count()
 
 
 def sig():
@@ -51,51 +52,54 @@ def picked():
     return p.locator("g[data-place=picked]:visible").first.text_content()
 
 
-for d, areas in [
-    ("changbaishan", [("西坡", "华美胜地"), ("北坡", "北山门酒店带")]),
-    ("sanya", [("亚龙湾", "博后村"), ("海棠湾", "后海住宿区")]),
-    ("phuket", [("本岛游玩", "卡伦")]),
-    ("altay", [("禾木", "新村住宿区")]),
-]:
-    p.goto("http://guide.test/guide/" + d + "/")
-    for area, name in areas:
-        tap(area)
-        before = sig()
-        point(name)
-        p.keyboard.press("Escape")
-        assert before == sig()
-        point(name)
-        if d == "altay":
-            assert not p.locator(".sd-select").count()
-            print(d, "read only")
-            continue
-        p.locator(".sd-select").click()
-        assert sig() != before and name in picked()
-        print(
-            d,
-            name,
-            sig() != before,
-            p.locator("g[data-place=picked]:visible").all_text_contents(),
-            flush=True,
-        )
-    if d in ["sanya", "changbaishan"]:
-        tap(areas[0][0])
-        assert areas[0][1] in picked()
-        print("return", p.locator("g[data-place=picked]:visible").all_text_contents())
-    if d == "phuket":
-        tap("出海跳岛")
-        point("卡伦")
-        tap("邦涛")
-        assert "邦涛" in picked()
-        print("change", p.locator("g[data-place=picked]:visible").all_text_contents())
-        tap("皮皮岛导览")
-        a = sig()
-        tap("途经天堂湾")
-        assert sig() != a
-        print("route change", sig() != a)
-        tap("直达浮桥")
-        assert sig() == a
-        print("restore", sig() == a)
+for width, height in [(393,852), (1470,956), (320,740)]:
+    p.set_viewport_size(dict(width=width, height=height))
+    print(width, height)
+    for d, areas in [
+        ("changbaishan", [("西坡", "华美胜地"), ("北坡", "北山门酒店带")]),
+        ("sanya", [("亚龙湾", "博后村"), ("海棠湾", "后海住宿区")]),
+        ("phuket", [("本岛游玩", "卡伦")]),
+        ("altay", [("禾木", "新村住宿区")]),
+    ]:
+        p.goto("http://guide.test/guide/" + d + "/")
+        for area, name in areas:
+            tap(area)
+            before = sig()
+            point(name)
+            p.keyboard.press("Escape")
+            assert not p.locator("dialog[open]").count() and before == sig()
+            point(name)
+            if d == "altay":
+                assert not p.locator(".sd-select").count()
+                print(d, "read only")
+                continue
+            p.locator(".sd-select").click()
+            assert sig() != before and name in picked()
+            print(
+                d,
+                name,
+                sig() != before,
+                p.locator("g[data-place=picked]:visible").all_text_contents(),
+                flush=True,
+            )
+        if d in ["sanya", "changbaishan"]:
+            tap(areas[0][0])
+            assert areas[0][1] in picked()
+            print("return", p.locator("g[data-place=picked]:visible").all_text_contents())
+        if d == "phuket":
+            tap("出海跳岛")
+            point("卡伦")
+            tap("邦涛")
+            assert "邦涛" in picked()
+            print("change", p.locator("g[data-place=picked]:visible").all_text_contents())
+            tap("皮皮岛导览")
+            a = sig()
+            tap("途经天堂湾")
+            assert sig() != a
+            print("route change", sig() != a)
+            tap("直达浮桥")
+            assert sig() == a
+            print("restore", sig() == a)
 
 b.close()
 pw.stop()

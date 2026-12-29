@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0 auto;background:#faf6ea;color:#183e49;font:16px/1.65 system-ui;max-width:980px;padding:24px 14px 50px}a{color:#146257;text-underline-offset:4px}nav,header{display:flex;flex-wrap:wrap;gap:14px;align-items:center}header{justify-content:space-between}h1{font-size:28px;margin:24px 0 0}h2{font-size:20px;margin:24px 0 10px}small,p{color:#456169}section{background:#fffdf5;border:1px solid #cad6c8;border-radius:20px;padding:14px}button{border:0;background:#e8eee7;color:#124a51;padding:9px 14px;border-radius:18px;font:inherit;cursor:pointer}button[aria-pressed=true]{color:white;background:#125d54}svg{display:block;max-width:100%;margin:auto}#scene{border-radius:14px;margin-top:12px;background:#e6efd8}#scene svg{width:min(100%,480px)}.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,194px),1fr))}.item{background:#fffef9;text-align:center;border:1px solid #e1ded0;border-radius:14px;padding:12px 4px}.item a{font-size:14px}g[data-point]{cursor:pointer}#readout{display:block;text-align:center;margin-top:6px}nav a{font-size:14px}
 #live nav{gap:6px;margin-top:10px}#live button[aria-pressed=true]{background:#175e54;color:white}#live a{overflow-wrap:anywhere}</style>
 <header><a href="../../">小箱出发</a><nav><a href="../../assets/map-visual.js" download>组件 JS ↓</a><a href="https://github.com/liaoyiming222-art/travel-guide/blob/main/docs/maps.md">使用说明</a><a href="../prep/">行前准备资产库 ↗</a><a href="../details/">景点详情弹窗 ↗</a></nav></header>
-<h1>互动地图资产</h1><p>点击地点查看详情，点击时长高亮路段。点击住宿先查看详情，设为住宿区后更新路线，分区和导览通过上方导航切换。</p>
+<h1>互动地图资产</h1><p>点击地点查看详情，点击时长高亮路段。下方场景演示季节与封路。选住和切区请在<a href="#live">六地实景交互</a>中操作。</p>
 <section><nav id="controls"><button aria-pressed="true">春</button><button>夏</button><button>秋</button><button>冬</button><button id="state" aria-pressed="false">模拟封路</button></nav>
 <div id="scene"></div><output id="readout">布局示例 · 时长仅用于排版</output></section>
 <dialog id="map-preview" class="preview-sheet"><section class="preview-heading"><h2></h2><button class="pen-close" aria-label="关闭详情" onclick="this.closest('dialog').close()"></button></section><div></div></dialog><h2>地点与时长</h2><a href="../details/#stay-phuket">住宿详情与选择示例 ↗</a><div id="cards" class="grid"></div>
@@ -14,10 +14,11 @@
 <nav id="places" aria-label="目的地"></nav>
 <nav id="sizes" aria-label="预览尺寸"><button>适应容器</button><button>393 × 852</button><button>1470 × 956</button><button>320 × 740</button></nav>
 <p id="guideTip"></p>
+<div role="status" id="feedback"></div>
 <nav id="localTours" aria-label="局部导览快捷入口"></nav>
 <p><a id="visit">打开完整攻略</a> · <a id="source">查看生产源码</a></p>
 <div style="overflow:auto;border:1px solid #91aaa6;border-radius:12px"><iframe title="攻略交互预览" style="display:block;border:0;background:white" width="100%" height="700"></iframe></div>
-<p role="status" id="feedback"></p>
+
 </section>
 <script>
 (()=>{
@@ -53,8 +54,15 @@
    const row=find('localTours')
    row.replaceChildren()
    frame.onload=()=>{
-    if(frame.contentWindow.location.pathname!==new URL(url,location.href).pathname)return
     row.replaceChildren()
+    find('feedback').textContent=''
+    if(frame.contentWindow.location.pathname!==new URL(url,location.href).pathname){
+     const back=document.createElement('button')
+     back.textContent='重新载入'+name
+     back.onclick=()=>b.click()
+     row.append(back)
+     return
+    }
     for(const [area,title] of tours){
      const link=document.createElement('button')
      link.textContent=title+'导览'
@@ -62,7 +70,12 @@
       const click=label=>[...frame.contentDocument.querySelectorAll('button')].find(el=>el.offsetWidth&&el.innerText.startsWith(label))?.click()
       click(area)
       click(link.textContent)
-      find('feedback').textContent=frame.contentDocument.body.innerText.includes(id==='sanya'?'区域地图':'出海地图')?'已打开'+link.textContent:'请从完整攻略进入导览'
+      const view=frame.contentDocument.querySelector('[aria-label="'+link.textContent+'"]')
+      if(view){
+       frame.parentElement.scrollLeft=0
+       frame.contentWindow.scrollTo(0,0)
+       find('feedback').textContent=''
+      }else find('feedback').textContent='导览未打开，请从完整攻略进入'
      }
      row.append(link)
     }
@@ -74,7 +87,7 @@
 })()
 </script>
 <h2>景点卡片</h2><div class="grid" id="spots"></div>
-<p>常规景点用左侧圆底图标，副标题显示游玩时长或导览提示。核心地标上方有足够空间时用顶部插画。路线时间单独放在路段上。</p>
+<p>常规景点用左侧圆底图标，副标题显示游玩时长或开放状态，局部导览从地图上方进入。核心地标上方有足够空间时用顶部插画。路线时间单独放在路段上。</p>
 <h2>交通线型与状态</h2><div id="lines" class="grid"></div>
 <h2>预览卡片 · 关闭按钮</h2>
 <section><nav><img width="36" height="36" src="../../assets/close-pen.svg" alt="手绘笔 A 款"><button type="button" onclick="document.getElementById('pen-demo').showModal()">打开示例</button><a href="../../assets/close-pen.svg" download>手绘笔 SVG ↓</a><a href="../../assets/preview-close.css" download>公共样式 CSS ↓</a></nav>
@@ -91,6 +104,11 @@ const types=['景点','城市及区域','航空','铁路','水运','住宿区域
 const ways={flight:'飞机',rail:'高铁',road:'驾车',walk:'步行',bus:'接驳车',boat:'轮船',cable:'索道',closed:'关闭状态'}
 const svg=(w,h,html)=>'<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg">'+html+'</svg>'
 let season=0,closed=false,selected=''
+$('map-preview').addEventListener('close',()=>{
+ const point=selected
+ selected='';draw()
+ $('scene').querySelector('[data-point="'+point+'"]')?.focus({preventScroll:true})
+})
 function draw(){
  $('scene').style.background=['#e3eed6','#c0e2d9','#f7dfac','#dce8f0'][season]
  const legs=[['road','M75 44Q220 14 220 134',194,58,'约25分'],['bus','M220 134Q45 121 82 231',120,144,'约15分'],['walk','M82 231Q254 266 220 134',190,226,'约8分']].map(([mode,d,x,y,label])=>GuideMap.leg({id:mode,d,mode,x,y,label,closed:closed&&mode==='road'}))
@@ -98,12 +116,16 @@ function draw(){
  $('scene').innerHTML=svg(310,280,legs.map(l=>l.line).join('')+pts.join('')+legs.map(l=>l.tag).join(''))
 }
 $('scene').onclick=e=>{let p=e.target.closest('[data-point]'),t=e.target.closest('[data-focus]');if(p){selected=p.dataset.point;const title=p.getAttribute('aria-label');draw();$('readout').textContent=title
- SpotDetail.open($('map-preview'),{title,travel:({air:closed?'前往游客中心的公路已关闭。':'乘车前往游客中心约 25 分钟。',service:'乘接驳车前往湖畔栈道约 15 分钟。',spot:'从游客中心乘接驳车约 15 分钟。'})[selected]})}else if(t)$('readout').textContent=({road:'雪都机场 → 游客中心',bus:'游客中心 → 湖畔栈道',walk:'湖畔栈道 → 游客中心'})[t.dataset.focus]+' · '+t.textContent}
+ SpotDetail.open($('map-preview'),{title,travel:({air:closed?'前往游客中心的公路已关闭。':'乘车前往游客中心约 25 分钟。',service:'乘接驳车前往湖畔栈道约 15 分钟。',spot:'从游客中心乘接驳车约 15 分钟。'})[selected]})}else if(t)$('readout').textContent=!t.closest('svg').dataset.focused?'已取消路段高亮':({road:'雪都机场 → 游客中心',bus:'游客中心 → 湖畔栈道',walk:'湖畔栈道 → 游客中心'})[t.dataset.focus]+' · '+t.textContent}
 $('scene').onkeydown=e=>{if(e.target.dataset.point&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}
 const buttons=[...$('controls').children]
 buttons.forEach((b,i)=>b.onclick=()=>{if(i===4)closed=!closed;else season=i;buttons.forEach((c,j)=>c.setAttribute('aria-pressed',j===4?closed:j===season));$('readout').textContent='布局示例 · 时长仅用于排版';draw()})
 function item(id,title,html){return '<div class="item">'+svg(188,66,html)+'<a download href="../../assets/maps/'+id+'.svg">'+title+' SVG ↓</a></div>'}
 $('cards').innerHTML=tags.map(([kind,name,icon],i)=>item('card-'+kind,types[i],GuideMap.card({kind,name,x:94,y:33,icon,id:kind==='time'?'sample':null,price:i===5?'¥380':''}))).join('')
 $('lines').innerHTML=Object.entries(ways).map(([k,t])=>item('line-'+k,t,GuideMap.route('M14 33H174',k,k))).join('')
+// Static catalogue samples are downloads, not independent route controls.
+document.querySelectorAll('#cards [data-focus]').forEach(g=>{
+ for(const key of ['role','tabindex','data-focus'])g.removeAttribute(key)
+})
 draw()
 </script></html>

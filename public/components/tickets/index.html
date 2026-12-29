@@ -67,7 +67,7 @@ h2{margin:25px 0 12px}
 <div class="switch"><a href="#cards">卡片示例</a><a href="#assets">基础资产</a></div>
 <section id="cards">
 <div id="tabs" aria-label="目的地"></div>
-<div id="demo"></div>
+<p>票券为排版样本。分区、季节和当前项目请查看<a id="origin"></a>。</p><div id="demo"></div>
 </section>
 <section id="assets" hidden>
 <h2>分类图标 <small>SVG</small></h2>
@@ -394,7 +394,10 @@ samples['阿勒泰']=[
  {icon:'ticket',title:'冬季通票',items:[['冬季全域票','¥100 / 3天','喀纳斯、禾木、白哈巴通用 · 10月16日至次年4月30日']]},
  {icon:'forest',title:'预约入口',items:[['原行网','微信小程序','选择入园日期和进山次数，按身份证实名购票。']]}
 ]
+const destinations={'长白山':'changbaishan','三亚':'sanya','黄山':'huangshan','伊犁':'yili','普吉岛':'phuket','阿勒泰':'altay'}
 function show(name){
+  q('origin').textContent=name+'攻略'
+  q('origin').href='../../guide/'+destinations[name]+'/'
   renderTickets(q('demo'),samples[name])
   for(const el of q('tabs').children)el.setAttribute('aria-pressed',el.textContent===name)
 }
