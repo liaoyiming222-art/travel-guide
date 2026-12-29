@@ -1333,6 +1333,68 @@ function transportCard(kind,title,x,y,w,sub=''){
  ${icon}<text x="${sub?23:18}" y="${sub?-5:6}" font-size="${sub?20:17}" fill="${ink}" font-weight="750">${title}</text>
  ${sub?'<text x="23" y="21" font-size="16" fill="'+ink+'">'+sub+'</text>':''}</g>`
 }
+const phoneMap=matchMedia('(max-width:700px)')
+const mapPreview=window!==parent && new URLSearchParams(location.search).has('phoneTest')
+phoneMap.addEventListener('change',()=>{if(!mapPreview)terrain(page)})
+function link(group,x,y,u,v){
+ if(Math.hypot(x-u,y-v)<28)return
+ for(const [stroke,width] of [['#fffdf5',9],['#34535a',3]])group.insertAdjacentHTML('beforeend',`<path d="M${x} ${y}L${u} ${v}" stroke="${stroke}" stroke-width="${width}"/>`)
+ group.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="8" fill="#234952" stroke="#fffdf5" stroke-width="3"/>`)
+}
+function mountain(svg,j){
+ const labels=[
+ [[1020,146],[225,677],[230,951],[203,1280],[303,1898],[974,461],[1344,748],[1377,1094],[1382,301],[365,1505],[782,1620],[976,1132],[842,808],[600,1080],[649,1334],[916,1861]],
+ [[232,235],[520,1266],[400,570],[228,826],[341,1810],[1322,1636],[1182,2022],[982,2300],[1110,622],[1331,971],[894,1062],[216,1470],[322,2130],[770,414],[763,1444],[1177,1372]],
+ [[588,230],[211,1743],[774,683],[338,1191],[1360,1230],[704,2506],[761,2079],[680,2297],[621,1840],[227,2009],[1332,1572],[1024,434],[970,141],[1376,220],[281,409],[680,951],[230,814],[1381,635],[764,1211],[889,1482],[1047,1813],[233,2280]]
+ ][j]
+ const H=[2110,2480,2650][j],sy=H/1150,z=2.15
+ const kids=[...svg.children],cards=kids.filter(e=>e.querySelector('[data-place]')),badges=kids.filter(e=>e.hasAttribute('data-focus'))
+ if(labels.length!==cards.length)return
+ svg.setAttribute('viewBox','0 0 1600 '+H)
+ svg.parentNode.style.setProperty('aspect-ratio','1600/'+H,'important')
+ const group=svg.ownerDocument.createElementNS(svg.namespaceURI,'g')
+ group.setAttribute('pointer-events','none')
+ for(const e of kids){
+ if(cards.includes(e)||badges.includes(e)||e.tagName==='defs')continue
+ if(e.tagName==='text'){
+ if(+e.getAttribute('y')>100)e.remove()
+ continue
+ }
+ if(e.tagName==='use'){
+ const m=e.transform.baseVal.getItem(0).matrix
+ e.setAttribute('transform','translate(0 '+(m.f*(sy-1))+') '+e.getAttribute('transform'))
+ }else if(!e.getAttribute('d')?.startsWith('M1535'))e.setAttribute('transform','scale(1 '+sy+')')
+ }
+ svg.insertBefore(group,badges[0]||cards[0])
+ const boxes=[]
+ function move(el,x,y,k){
+ const r=el.querySelector('rect').getBBox(),p=el.querySelector('[data-place]')?.transform.baseVal
+ const a=p?.numberOfItems?p.getItem(0).matrix.e:0,b=p?.numberOfItems?p.getItem(0).matrix.f:0
+ const u=a+r.x+r.width/2,v=b+r.y+r.height/2
+ el.setAttribute('transform','translate('+x+' '+y+') scale('+k+') translate('+(-u)+' '+(-v)+')')
+ boxes.push([x,y,r.width*k/2,r.height*k/2,u,v])
+ return [u,v]
+ }
+ cards.forEach((el,i)=>{
+ const [x,y]=labels[i], [u,v]=move(el,x,y,z)
+ link(group,u,v*sy,x,y)
+ })
+ for(const el of badges){
+ const r=el.querySelector('rect').getBBox(),u=r.x+r.width/2,v=r.y+r.height/2
+ const owner=boxes.slice(0,cards.length).find(a=>Math.abs(a[4]-u)<1&&Math.abs(a[5]+53-v)<1)
+ const x=owner?owner[0]:u,y=owner?owner[1]+119:v*sy
+ const k=2.18,w=r.width*k/2,h=r.height*k/2
+ let best=Infinity,bx=x,by=y
+ for(let dy=-450;dy<=450;dy+=10)for(let dx=-500;dx<=500;dx+=10){
+ const a=x+dx,b=y+dy,cost=dx*dx+dy*dy
+ if(cost>=best||a<w+12||a>1588-w||b<h+15||b>H-h-15)continue
+ if(boxes.some(([l,t,W,T])=>Math.abs(a-l)<w+W+10&&Math.abs(b-t)<h+T+4))continue
+ best=cost;bx=a;by=b
+ }
+ move(el,bx,by,k)
+ if(best>5500&&!owner)link(group,u,v*sy,bx,by)
+ }
+}
 function terrain(section){
  const n=section===2,o=!section,p=n?nplan():trip(),open=n?p.peak:p.top
  const navy='#193c54',teal='#086961',road='#63859e',blue='#25609d',white='#fffefa'
@@ -1486,6 +1548,7 @@ function terrain(section){
  const title=['长白山 · 两坡','长白山 · 西坡','长白山 · 北坡'][section]
  const compass=T(1535,48,'N',20,navy)+'<path d="M1535 59L1516 116 1535 103 1554 116Z" fill="white" stroke="#193c54" stroke-width="2"/><path d="M1535 59L1516 116 1535 103Z" fill="#193c54"/>'
  frame.innerHTML='<div class="mapbar">'+sectionTitle("map","互动地图")+menu+tabs(['春','夏','秋','冬'],'season4',weather)+'<div class="z5">'+btn('scale5:0','−',null)+btn('scale5:1','全图',null)+btn('scale5:2','＋',null)+'</div></div><div class="art"><div class="stage"><svg viewBox="0 0 1600 1150" aria-label="'+title+'" xmlns="http://www.w3.org/2000/svg">'+back5[weather].replaceAll('xlink:href','href').replace(/<path d="M1170 -30[^>]*>/g,m=>n?m:'')+T(42,60,title,34,navy,800,'start')+T(44,92,'春夏秋冬'[weather]+' 季 游 览 图',17,'#48748b',600,'start')+compass+lines+notes+cards+'</svg></div></div>'
+ if(phoneMap.matches&&!mapPreview)mountain(frame.querySelector('.stage>svg'),section)
  frame.insertAdjacentHTML('beforeend','<div class="map-key" style="display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 12px;font-size:13px">'+GuideMap.legend(frame.querySelector('.stage>svg'))+'</div>')
  fitMap()
  document.body.dataset.weather=weather

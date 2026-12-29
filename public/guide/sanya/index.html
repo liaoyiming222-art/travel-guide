@@ -194,15 +194,62 @@ function badges(j,h,i){
 let season=0,stay=5,region=4
 const phoneMap=matchMedia('(max-width:700px)')
 const comparing=window!==parent && new URLSearchParams(location.search).get('review')==='mobile'
-phoneMap.addEventListener('change',()=>{if(!comparing&&!sub)draw(region,-1,'',true)})
+const mapPreview=window!==parent && new URLSearchParams(location.search).has('phoneTest')
+function link(group,x,y,u,v){
+ if(Math.hypot(x-u,y-v)<28)return
+ for(const [stroke,width] of [['#fffdf5',9],['#34535a',3]])group.insertAdjacentHTML('beforeend',`<path d="M${x} ${y}L${u} ${v}" stroke="${stroke}" stroke-width="${width}"/>`)
+ group.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="8" fill="#234952" stroke="#fffdf5" stroke-width="3"/>`)
+}
+const guideLayouts=[
+ {h:1250,p:[[398,74],[350,356],[471,582],[805,439],[1000,639],[997,874],[601,931],[186,1082]],t:[[479,214],[220,729],[220,808],[625,732],[847,304]]},
+ {h:1010,p:[[785,106],[830,327],[196,526],[440,392],[856,846]],t:[[369,207],[519,639],[859,738]]},
+ {h:1200,p:[[157,937],[238,612],[573,874],[749,703],[638,355],[1015,164],[1010,554],[391,167]],t:[[277,397],[1016,703],[273,726],[573,996],[1007,430],[754,1121]]},
+ {h:1040,p:[[182,430],[378,251],[708,106],[1015,412],[901,802],[435,798]],t:[[600,513],[613,628],[605,941]]}
+]
+function composeLocal(svg,id){
+ if(!guideLayouts[id])return
+ const {h,p,t}=guideLayouts[id],scale=h/640
+ const kids=[...svg.children],pins=kids.filter(e=>e.hasAttribute('data-place'))
+ const badges=kids.filter(e=>e.tagName==='g'&&!pins.includes(e)&&e.querySelector(':scope>rect'))
+ if(pins.length!==p.length||badges.length!==t.length)return
+ svg.setAttribute('viewBox','0 0 1200 '+h)
+ const leaders=svg.ownerDocument.createElementNS(svg.namespaceURI,'g')
+ leaders.setAttribute('pointer-events','none')
+ pins[0].before(leaders)
+ for(const e of kids){
+  if(pins.includes(e)||badges.includes(e)||e.tagName==='defs')continue
+  if(e.tagName==='use'){
+   const m=e.transform.baseVal.getItem(0).matrix
+   e.setAttribute('transform','translate(0 '+(m.f*(scale-1))+') '+e.getAttribute('transform'))
+  }else{
+   e.setAttribute('transform','scale(1 '+scale+')')
+   for(const u of e.querySelectorAll('use'))u.setAttribute('transform',u.getAttribute('transform')+' scale(1 '+1/scale+')')
+  }
+ }
+ pins.forEach((e,k)=>{
+  const {e:x,f:y}=e.transform.baseVal.getItem(0).matrix
+  const [a,b]=p[k]
+  link(leaders,x,y*scale,a,b)
+  e.setAttribute('transform','translate('+a+' '+b+') scale(2.22)')
+ })
+ badges.forEach((e,k)=>{
+  const [x,y]=t[k]
+  e.setAttribute('transform','translate('+x+' '+y+') scale(2.28)')
+ })
+}
+
+phoneMap.addEventListener('change',()=>{if(!comparing)draw(region,-1,sub,true)})
 function composePhoneMap(svg,index){
  if(comparing||!phoneMap.matches)return
- const frames={0:[0,-176,1200,1000],3:[0,-144,980,895],4:[0,-180,1160,1020]}
+ if(mapPreview&&(index===1||index===2))return
+ const frames={1:[0,-265,1200,1180],2:[0,-158,1090,1010],0:[0,-176,1200,1000],3:[0,-144,980,895],4:[0,-180,1160,1020]}
  if(!frames[index])return
  const [x,y,width,height]=frames[index]
  const doc=document
 // Only label positions change. Coastal paths, islands and route endpoints stay in source coordinates.
 const layout={
+ 1:[[163,478],[218,191],[475,335],[471,583],[730,724],[1032,559],[193,-76],[478,-121],[695,78],[772,441],[1024,278],[1022,116],[779,-161],[1052,-129]],
+ 2:[[930,414],[785,644],[220,409],[466,640],[828,32],[412,13],[151,163],[659,284]],
  0:[[150,80],[277,-51],[481,50],[669,-65],[807,64],[167,286],[570,566],[788,417],[1058,-59],[286,411],[293,621],[1030,274],[1025,552],[476,254]],
  3:[[716,491],[707,39],[267,26],[491,253],[298,499],[158,204]],
  4:[[981,414],[418,608],[733,205],[720,-55],[237,20],[315,162],[373,422],[690,512],[143,296]]
@@ -255,8 +302,9 @@ const layout={
  cards.forEach((card,k)=>{
   const {e:cx,f:cy}=card.transform.baseVal.getItem(0).matrix
   const [tx,ty]=layout[index][k]
-  const scale=({0:1.99,3:2.08,4:1.91})[index]
+  const scale=({0:1.99,1:1.85,2:1.97,3:2.08,4:1.91})[index]
   const el=card.closest('[onclick]')
+  if(el!==card)el.querySelector("[data-focus]")?.setAttribute("transform","translate("+cx+" "+(cy+25)+")")
   {
    for(const [color,stroke] of [['#fffaf0',8],['#315960',3]])group.append(make('path',{d:'M'+cx+' '+cy+'L'+tx+' '+ty,stroke:color,'stroke-width':stroke}))
    group.append(make('circle',{cx,cy,r:7,fill:'#245861',stroke:'#fff9e9','stroke-width':3}))
@@ -297,7 +345,9 @@ let put=(id,x,y,z=1,o=1)=>{s+='<use href="#'+id+'" opacity="'+o+'" transform="tr
 for(let i=0;i<140;i++){let x=rand()*1200,y=rand()*640;s+=`<path stroke="white" opacity=".48" fill="none" stroke-width="2" d="M${x} ${y}q6 4 12 0t12 0m-9 6h16"/>`}
 if(sub){
  const d=submaps[sub],left=prev===sub?canvas.scrollLeft:Math.max(0,d.points[0][0]/1200*canvas.scrollWidth-canvas.clientWidth/2)
- canvas.innerHTML=renderGuide(d,s,rand);bindGuide(canvas,d);canvas.scrollLeft=left
+ canvas.innerHTML=renderGuide(d,s,rand);bindGuide(canvas,d)
+ if(phoneMap.matches&&!comparing&&!mapPreview)composeLocal(canvas.firstElementChild,['xidao','nanshan','forest','wuzhi'].indexOf(sub))
+ canvas.scrollLeft=left
  canvas.setAttribute('aria-label',d.title+'导览')
  return
 }
