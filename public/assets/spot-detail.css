@@ -1,0 +1,45 @@
+dialog.spot-sheet[open]{
+ --paper:#fffdf3;--ink:#193f4c;--green:#106556;--rule:1px dashed #b9cabe;
+ box-sizing:border-box;display:block;position:fixed;inset:0;margin:auto;overflow:auto;overscroll-behavior:contain;
+ width:min(440px,92vw);max-width:92vw;height:fit-content;max-height:86vh;max-height:86dvh;
+ border:1.5px solid #496575;border-radius:20px;padding:0;background:var(--paper);color:var(--ink);
+ font:400 15px/1.68 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;text-align:left;
+ box-shadow:0 14px 54px #16384438;overflow-wrap:anywhere
+}
+dialog.spot-sheet::backdrop{background:#142f3973;backdrop-filter:none}
+dialog.spot-sheet[open]>form{margin:0;padding:0;background:var(--paper);position:sticky;top:0;z-index:6}
+dialog.spot-sheet[open] .preview-heading{
+ display:flex;position:sticky;top:0;z-index:5;align-items:center;justify-content:space-between;
+ background:var(--paper);margin:0;padding:10px 17px 7px;border:0;box-shadow:none;border-radius:0;
+ font:700 20px/1.4 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)
+}
+dialog.spot-sheet[open] .preview-heading>:first-child{font:inherit;letter-spacing:.02em;color:inherit;padding:0;margin:0;min-width:0;flex:1}
+dialog.spot-sheet[open]>:last-child{background:none;margin:0;padding:0;border:0}
+dialog.spot-sheet[open] .sd-content{display:flex;flex-direction:column;gap:13px;padding:0 17px 19px;min-width:0}
+dialog.spot-sheet[open] .sd-content>*{min-width:0;margin:0}
+dialog.spot-sheet .sd-content figure.sd-figure{margin:0;display:block;padding:0}
+dialog.spot-sheet .sd-content img.sd-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;max-height:none;border-radius:13px;background:#e4ecdf;margin:0}
+dialog.spot-sheet .sd-content figcaption.sd-credit{display:block;font:400 12px/1.5 system-ui,sans-serif;color:#506c70;position:static;padding:6px 0 0;background:none;text-align:left}
+.sd-link{color:inherit}
+dialog.spot-sheet #detail svg.sd-art,dialog.spot-sheet .sd-content svg.sd-art{width:100%;height:auto;display:block;margin:0;border-radius:13px}
+dialog.spot-sheet .sd-content .sd-facts{display:flex;align-items:flex-start;flex-wrap:wrap;gap:9px 20px}
+.sd-content .sd-fact,.sd-content .sd-subhead,.sd-content .sd-row{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.sd-content .sd-fact,.sd-content .sd-subhead,.sd-content .sd-label{color:var(--green);font-size:15px;font-weight:700}
+dialog.spot-sheet[open] .sd-content img.sd-icon{width:23px;height:23px;flex:none;border-radius:0;display:block;object-fit:contain;margin:1px 0 0;max-height:none;background:none}
+dialog.spot-sheet[open] .sd-content p.sd-description,.sd-content .sd-copy{font:inherit;color:#284b55;margin:0;padding:0}
+.sd-content .sd-label{margin-right:.65em}
+.sd-content .sd-row,.sd-content .sd-routes{padding-top:11px;border-top:var(--rule)}
+.sd-content .sd-row:first-child,.sd-content .sd-routes:first-child{padding-top:0;border:none}
+dialog.spot-sheet #detail .sd-content p.journey{border:0;margin:7px 0 0;padding:0 0 0 31px;line-height:1.6;font-size:14px}
+dialog.spot-sheet #detail .sd-content p.journey b{color:var(--ink);font-size:14px}
+dialog.spot-sheet[open] .sd-content button.sd-action{align-self:flex-start;cursor:pointer;background:#11695e;color:white;padding:10px 17px;border:none;border-radius:24px;min-height:44px;float:none;margin:0;font:600 15px/1.4 system-ui}
+@media(max-width:360px){
+ dialog.spot-sheet[open] .preview-heading{padding:7px 13px 6px;font-size:18px}
+ dialog.spot-sheet[open] .sd-content{padding:0 13px 16px;gap:11px}
+}
+dialog.spot-sheet #info .sd-content figure.sd-figure{margin:0}
+dialog.spot-sheet #info figure.sd-figure img.sd-photo{object-fit:cover;object-position:50% 40%}
+dialog.spot-sheet #info figure.sd-figure .sd-credit{font-size:12px;color:#506c70}
+dialog.spot-sheet #detail .sd-content p.sd-description{margin:0;line-height:1.68}
+dialog.spot-sheet #detail .sd-content button.sd-action{margin:0}
+.sd-content .sd-copy,.sd-content .sd-value{text-wrap:pretty}

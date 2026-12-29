@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><title>阿勒泰旅行手册 · 互动地图</title><meta name="description" content="从上海到阿勒泰，直飞还是空铁联程？打开四季地图，看看喀纳斯、禾木和可可托海怎么走。">
+<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css"><script src="../../assets/spot-detail.js"></script><title>阿勒泰旅行手册 · 互动地图</title><meta name="description" content="从上海到阿勒泰，直飞还是空铁联程？打开四季地图，看看喀纳斯、禾木和可可托海怎么走。">
 <link rel="icon" type="image/png" sizes="48x48" href="../../assets/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
 <meta property="og:title" content="阿勒泰旅行手册 · 互动地图">
@@ -239,8 +239,13 @@ function inspectPoint(i){
  let a='',body=''
  const row=([u,v,id,m],idx)=>{let time=both(id);return '<p class="journey"><b>'+points[u][2]+' ↔ '+points[v][2]+'</b><br>'+(season===3&&m==='bus'?'景区交通方向':modes[m][0])+(time&&!(season===3&&extra[id])?' · '+(time.startsWith('约')?'':'约')+time:'')+(m==='ski'?' · 向雪场确认接驳上车点。':m==='pass'?' · '+(season===3?'出发前查阿禾公路当日通行时段和车型要求。':'从阿勒泰市经野卡峡方向前往禾木。'):m==='transfer'?(season===3?' · 出发前查进山路况。':' · 在贾登峪门票站乘车进山。'):m==='hike'?' · 出发前确认步道开放情况。':m==='bus'&&season===3?' · 冬季按景区当日安排进出。':'')+'</p>'}
  if(i<0){a='交通路线';body=row(routes[-i-1])}
- else{a=points[i][2];body=postcard(a)+(tip(a)?'<p>'+tip(a)+'</p>':'')+routes.filter(([u,v,,m])=>(u===i||v===i)&&(m!=='ski'||season===3)&&!(m==='hike'&&season===3)).map(row).join('')
- let target=points[i][4];if(target)body+='<button onclick="dlg.close();show('+target+')">'+pages[target][0]+'地图</button>'}
+ else{
+  a=points[i][2]
+  const target=points[i][4],art=document.createElement('template'),links=document.createElement('template')
+  art.innerHTML=postcard(a)
+  links.innerHTML=routes.filter(([u,v,,m])=>(u===i||v===i)&&(m!=='ski'||season===3)&&!(m==='hike'&&season===3)).map(row).join('')
+  return SpotDetail.open(dlg,{title:a,illustration:art.content.firstElementChild,description:tip(a),journeys:Array.from(links.content.children),action:target?{label:pages[target][0]+'地图',run:()=>show(target)}:null})
+ }
  $('dialog h3 span').textContent=a;$('#detail').innerHTML=body;dlg.showModal();dlg.scrollTop=0
 }
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()}

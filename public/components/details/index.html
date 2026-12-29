@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>景点详情弹窗 · 小箱出发</title>
+<style>
+*{box-sizing:border-box}body{background:#faf8ed;margin:0 auto;color:#193f4c;font:15px/1.6 system-ui,sans-serif;max-width:960px;padding:15px 14px 30px}a{color:#116659;text-underline-offset:4px}header,nav,.row,header a{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}header{border-bottom:1px solid #b7c9bf;padding-bottom:12px}header a:first-child{font-size:17px;font-weight:700;text-decoration:none;color:inherit}h1{font-size:26px;margin:15px 0 8px}nav{gap:6px;margin-bottom:12px}button{font:inherit;font-weight:650;color:inherit;border:1px solid #bdcabe;border-radius:24px;background:#fffef5;padding:6px 17px;cursor:pointer}button[aria-pressed=true]{background:#11695e;color:white;border-color:#11695e}#retry{border:none;color:#106556;background:#e9f0e4;font-size:14px}iframe{display:block;width:100%;height:clamp(490px,73dvh,740px);border:1.5px solid #496575;border-radius:20px;background:#fffdf3;margin:9px 0 22px}h2{font-size:20px;margin:12px 0 6px}p{margin:0 0 12px;color:#4e6b70}footer{display:flex;flex-wrap:wrap;gap:15px}#label{font-weight:600} @media(max-width:540px){body{padding:9px 8px 26px}header{padding:0 4px 8px}h1{font-size:21px;margin:11px 3px 9px}nav{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:6px}button{padding:5px 3px;font-size:14px}#retry{padding:5px 10px}iframe{height:max(460px,calc(100dvh - 220px));margin-top:6px}#label{font-size:14px}}
+</style></head>
+<body><header><a href="../../"><img src="../../assets/logo.svg" width="32" height="32" alt="">小箱出发</a><a href="../maps/">地图资产库 ↗</a></header>
+<h1>景点详情弹窗</h1><nav aria-label="选择目的地"></nav>
+<div class="row"><span id="label"></span><button id="retry">重新打开</button></div>
+<iframe title="实际攻略中的景点详情" loading="eager"></iframe>
+<h2>公共组件</h2>
+<p>照片按 16∶9 展示，保留原图署名。时长和费用随内容换行。缺少信息时隐藏对应项目，季节插画保留原构图。</p>
+<footer><a href="../../assets/spot-detail.js" download>组件 JS ↓</a><a href="../../assets/spot-detail.css" download>样式 CSS ↓</a><a href="../../assets/close-pen.svg" download>关闭按钮 SVG ↓</a><a href="https://github.com/liaoyiming222-art/travel-guide/blob/main/docs/spot-detail.md">接入说明 ↗</a></footer>
+<script>
+const examples={
+ yili:['伊犁','唐布拉百里画廊',w=>{w.show(4);w.choose('唐布拉')}],
+ changbaishan:['长白山','小沙河漂流',w=>{w.region(1);w.point(3)}],
+ sanya:['三亚','热带天堂森林公园',w=>{w.draw(3);w.info(12)}],
+ huangshan:['黄山','光明顶',w=>{w.switchView('hiking',false);w.document.querySelector('#hotspots [aria-label="光明顶"]').click()}],
+ phuket:['普吉岛','卡塔海滩',w=>w.openCard('D2')],
+ altay:['阿勒泰','白哈巴',w=>w.inspectPoint(0)]
+}
+const nav=document.querySelector('nav'), frame=document.querySelector('iframe'), retry=document.getElementById('retry')
+function pick(key){
+ const [name,title,open]=examples[key]
+ document.getElementById('label').textContent=title
+ history.replaceState(null,'','#'+key)
+ for(const b of nav.children)b.setAttribute('aria-pressed',b.dataset.key===key)
+ retry.disabled=true
+ frame.onload=()=>{
+  const w=frame.contentWindow
+  if(!w.location.pathname.endsWith('/guide/'+key+'/'))return
+  const reset=()=>{const dlg=w.document.querySelector('dialog[open]');if(dlg)dlg.close();open(w)}
+  retry.onclick=reset;retry.disabled=false;reset()
+ }
+ frame.contentWindow.location.replace(new URL('../../guide/'+key+'/',location.href))
+}
+for(const [key,[name]] of Object.entries(examples)){
+ const b=document.createElement('button');b.textContent=name;b.dataset.key=key;b.onclick=()=>pick(key);nav.append(b)
+}
+pick(Object.hasOwn(examples,location.hash.slice(1))?location.hash.slice(1):'yili')
+</script></body></html>

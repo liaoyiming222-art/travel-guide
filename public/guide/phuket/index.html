@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><link rel="icon" href="../../assets/logo.svg"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><title>普吉岛旅行手册</title>
+<!doctype html><html lang="zh-CN"><link rel="icon" href="../../assets/logo.svg"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css"><script src="../../assets/spot-detail.js"></script><title>普吉岛旅行手册</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#163e50;font:16px "Noto Sans CJK SC",sans-serif}main{max-width:1320px;margin:auto;padding:18px}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin:0 0 16px}b{display:flex;align-items:center;gap:12px;font: bold 25px 'Noto Serif CJK SC',serif}b svg{width:43px}button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:9px 16px;border-radius:24px}button.on{background:#125d82;color:white}article{overflow:auto;border-radius:26px;border:1px solid #cfdbcd}article>svg{width:100%;min-width:940px;display:block}footer{font-size:14px;gap:23px;margin:14px 10px}footer i{display:inline-block;width:32px;border-top:4px solid #137769;vertical-align:middle;margin-right:7px}g[onclick]{cursor:pointer}g[onclick]:hover rect{stroke-width:4}dialog{border:none;border-radius:22px;padding:26px;color:inherit;max-width:min(430px,92vw)}dialog::backdrop{background:#10344566}dialog button{float:right;background:#edf5ef}h2{margin:5px 0}p{line-height:1.7}@media(max-width:700px){main{padding:9px}nav{gap:1px}button{padding:7px;font-size:14px}footer{gap:10px}}@page{margin:0}
 body{background-color:#fffaf0;background-image:linear-gradient(#d8c89c21 1px,transparent 1px),linear-gradient(90deg,#d8c89c21 1px,transparent 1px);background-size:24px 24px}
@@ -267,10 +267,10 @@ titleArt($('#newtickets h3'),'ticket')
 }
 function price(i){return i==9||i==10?'双岛联游约 ¥479':i==12?'客轮 ¥120 · 快艇 ¥160':D[i][3]}
 const photos=[["b/bd/Patong_Beach_in_Phuket.jpg", "Ewong17", "CC BY-SA 4.0"], ["0/0e/Karon_Beach,_Phuket.jpg", "yeowatzup", "CC BY 2.0"], ["3/36/Kata_Beach,_Phuket.jpg", "Ken Eckert", "CC BY-SA 4.0"], ["8/87/Soi_Rommanee,_Phuket_Town.jpg", "Christophe95", "CC BY-SA 4.0"], ["d/dc/Kamala_beach.jpg", "govertvissers", "CC BY-SA 3.0"], ["2/22/Bang_Tao_Beach_(53668069638).jpg", "Raita Futo", "CC BY 2.0"], ["0/0b/Wat_Chalong_(Phuket).jpg", "Christophe95", "CC BY-SA 4.0"], ["c/c1/Karon_view_point_Phuket.jpg", "Utkarshsingh.1992", "CC BY-SA 3.0"], ["0/0b/Promthep_Cape.jpg", "Christophe95", "CC BY-SA 4.0"], ["f/f2/Racha_Yai_Island.jpg", "ELPHUKET", "CC BY-SA 4.0"], ["c/c4/Koh_hae,_Thailand.jpg", "Endrjuch", "CC BY-SA 3.0"], ["4/4d/Ko_similan_panorama_from_sailboat_rock.jpg", "Sgroey", "CC BY 4.0"], ["e/e4/Ton_Sai_beach_in_Ko_Phi_Phi_Don_(1).jpg", "Krzysztof Golik", "CC BY-SA 4.0"], ["0/08/Long_Tail_boat_Phi_Phi_Don_05.jpg", "Anton Zelenov", "CC BY-SA 4.0"], ["5/5c/Maya_Bay_Thailand.jpg", "Entropy1963", "Public domain"], ["6/6f/Pileh_Lagoon.jpg", "Christophe95", "CC BY-SA 4.0"]]
-function picture(i,alt){
-const [file,author,license]=photos[i],title=file.split('/').pop()
-const img='https://upload.wikimedia.org/wikipedia/commons/',width=i===2?500:960
-return '<figure hidden><img referrerpolicy="no-referrer" alt="'+alt+'" onload="this.parentElement.hidden=false" onerror="this.onerror=null;this.src=this.dataset.full" data-full="'+img+file+'" src="'+img+'thumb/'+file+'/'+width+'px-'+title+'"><figcaption>Photo: '+author+' · Wikimedia Commons · '+license+'</figcaption></figure>'
+function picture(i){
+ const [file,author,license]=photos[i],title=file.split('/').pop()
+ const img='https://upload.wikimedia.org/wikipedia/commons/',width=i===2?500:960
+ return {focusY:i===2?18:undefined,photo:img+'thumb/'+file+'/'+width+'px-'+title,backup:img+file,credit:'摄影 · '+author+' · Wikimedia Commons · '+license}
 }
 function openCard(k){
 if(k==='stay'){
@@ -280,12 +280,20 @@ if(k=='phi'){go(3);return}
 let t='',s='',u='',img='boat',photo=''
 if(R[k]){let [,x,y,f]=R[k];t=x+' → '+y;s=f+' · '+duration(k);img=k=='J05'?'pin':f.includes('车')?'hill':'boat';u=fare(k)}
 else if(k=='airport'){t='普吉国际机场';s='到'+names[h]+' · '+duration(air[h])+'<br>'+fare(air[h])+'<br>沿海巴士 Smart Bus 约 ¥20 / 人，途经芭东、卡伦和卡塔前往拉威';img='plane'}
-else{let i=+k.slice(1),d=D[i];photo=picture(i,d[0]);t=d[0].replace('（候选）','');s=d[1]+' · '+d[2]+'<br>'+price(i);img=i==6?'temple':i==3?'town':i==7||i==8?'hill':'palm'
-if(i<6)u=feel[i]+' · 旱季每晚 ¥'+cost[i]+'<br>机场到这里'+duration(air[i])+' · 约 ¥'+fares[air[i]]+' / 车<br>'+btn('住在'+names[i],'pick('+i+');this.closest(\'dialog\').close()',true)
-if(i===11)u='2026 年 10 月 15 日至 2027 年 5 月 15 日<br>一日游样本约 ¥360–400，预订时核对公园票。'
-if(i==12)u='一日游样本约 ¥298，另有单程船票。'
-if(i==14)u='8–9 月常规休养。开放时从洛萨玛湾步行进入。'
-if(i==9||i==10)u='皇帝岛与珊瑚岛两岛合计，水上项目另付。'}
+else{
+ const i=+k.slice(1),d=D[i]
+ const card={...picture(i),title:d[0].replace('（候选）',''),duration:d[2],price:price(i),description:d[1]}
+ if(i<6){
+  card.note=feel[i]+' · 旱季每晚 ¥'+cost[i]
+  card.travel='机场到这里'+duration(air[i])+' · 约 ¥'+fares[air[i]]+' / 车'
+  card.action={label:'住在'+names[i],run:()=>pick(i)}
+ }
+ if(i===11)card.note='2026 年 10 月 15 日至 2027 年 5 月 15 日，一日游样本约 ¥360–400，预订时核对公园票。'
+ if(i===12)card.note='一日游样本约 ¥298，另有单程船票。'
+ if(i===14)card.note='8–9 月常规休养。开放时从洛萨玛湾步行进入。'
+ if(i===9||i===10)card.note='皇帝岛与珊瑚岛两岛合计，水上项目另付。'
+ return SpotDetail.open($('dialog'),card)
+}
 $('#preview-title').textContent=t;$('#info').innerHTML=(photo||'<svg viewBox="0 0 90 90">'+icon(img,45,45,80)+'</svg>')+'<p>'+s+'</p><p>'+u+'</p>';$('dialog').showModal();$('dialog').scrollTop=0
 }
 $('#map').onclick=e=>{let a=e.target.closest('[data]');if(a)openCard(a.getAttribute('data'))}

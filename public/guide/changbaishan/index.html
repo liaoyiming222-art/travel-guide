@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><title>长白山四季旅行手册 · 西坡与北坡旅行手册</title>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css"><script src="../../assets/spot-detail.js"></script><title>长白山四季旅行手册 · 西坡与北坡旅行手册</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#112f43;--dim:#516977;--blue:#0d5fac;--high:#07569d;--teal:#116b64;--ice:#eaf3ff;--line:#d7e3e9;--bg:#edf3f5;--hot:#a2451e;--route:#ec601e}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
@@ -829,6 +829,7 @@ function agenda(){
 
 const dialog=$('dialog')
 function show(h,content){
+ dialog.classList.remove('spot-sheet')
  $('dtitle').textContent=h;$('dbody').innerHTML=content
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
@@ -873,7 +874,7 @@ function point(i){
  '池西和白溪集散中心是检票上车点，乘班线到西山门后换景区环保车。'
  ]
  if(i<8)return preview4(false,i,photos[i],details[i])
- show(titles[i],'<img class="scene" src="'+photos[i]+'" alt="'+titles[i]+'"><p>'+details[i]+'</p>')
+ SpotDetail.open(dialog,{title:titles[i],photo:photos[i],description:details[i]})
 }
 function render(){paint()}
 function arrivalInfo(){
@@ -1290,7 +1291,7 @@ function places4(n){
 function preview4(n,i,pic,desc){
  const d=places4(n)[i]
  const label=d.long||((d.group==='漂流'?'水上约 ':'游玩约 ')+d.time)
- show(d.name,'<img class="scene" src="'+pic+'" alt="'+d.name+'"><div class="facts4"><strong>'+label+'</strong><b>'+d.price+'</b></div><p>'+desc+'</p>')
+ SpotDetail.open(dialog,{title:d.name,photo:pic,duration:label,price:d.price,description:desc,note:d.book})
 }
 function tickets(){
  const n=page===2,p=n?nplan():trip(),fee=n?215:190+fees[s.entry]
