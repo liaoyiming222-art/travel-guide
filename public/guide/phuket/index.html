@@ -59,9 +59,9 @@ footer i.stay{background:#ffdf99;border:1px solid #c4892b;width:19px;height:13px
 <div id="tools" class="bar"><h3>互动地图</h3><div id="locals"></div><div id="seasons"></div></div>
 <article><svg id="map" viewBox="0 0 900 570"></svg></article>
 <footer id="key"></footer><div id="more"><section id="flight"></section><section id="newtickets" hidden></section></div>
-<section id="prep"><h3>行前准备</h3><p>抵泰前三天内，准备护照、航班号和首晚住宿地址，免费填写 TDAC。</p><p id="weather"></p><p>带好泳衣、防晒用品、防水袋和少量泰铢现金。</p></section>
+<section id="prep"></section>
 </main><dialog class="preview-sheet" aria-labelledby="preview-title"><section class="preview-heading" tabindex="-1" autofocus><h2 id="preview-title"></h2><button class="pen-close" aria-label="关闭详情" onclick="this.closest('dialog').close()"></button></section><div id="info"></div></dialog><link rel="stylesheet" href="../../assets/tickets/cards.css">
-<script src="../../assets/map-visual.js?v=spots1"></script><script src="../../assets/transport-card.js"></script>
+<script src="../../assets/prep/prep.js"></script><script src="../../assets/map-visual.js?v=spots1"></script><script src="../../assets/transport-card.js"></script>
 <script>
 // Fare sources 2026-12-27
 // https://www.trip.com/flights/airport-pvg-city-hkt/
@@ -136,7 +136,7 @@ labels+='<g class="time" data-focus="'+id+'" data-place="time" data="'+id+'" tab
 function mark(p,x,y,t,s,a,kind=0,w=146,img=''){let [u,v]=p;lines+=path('M'+p+'L'+[x,y],kind===1||kind===2?'#ad732d':'#507b78',1.7);pins+='<circle cx="'+u+'" cy="'+v+'" r="6" fill="#23675d" stroke="white" stroke-width="3"/>'+card(x,y,t,s,a,kind,w)+(img?icon(img,x,y-46,42):'')}
 
 titleArt($('#tools h3'),'map')
-titleArt($('#prep h3'),'list')
+
 
 function home(i,p,x,y,s){
 let minor=page===0&&i>=4&&h!==i
@@ -171,7 +171,11 @@ $('nav').innerHTML=['总览','本岛游玩','出海跳岛'].map((t,i)=>btn(t,'go
 
 $('#seasons').innerHTML=['旱季 · 11–4月','雨季 · 5–10月'].map((t,i)=>btn(t,'rain='+i+';draw()',rain==i)).join('')
 $('#locals').innerHTML=page===3?btn('‹ 出海地图','go(2)')+btn('直达浮桥','via=false;draw()',!via)+btn('途经天堂湾','via=true;draw()',via):page===2?btn('皮皮岛导览','go(3)'):''
-$('#weather').textContent=rain?'雨季出海先确认船班，海滩遇红旗请留在岸上。':'出海前确认接送地点、登船码头和末班船时间。'
+TripPrep.render($('#prep'),[
+ ['pass','入境','抵泰前三天内，准备护照、航班号和首晚住宿地址，免费填写 TDAC。'],
+ ['boat','出海',rain?'雨季出海先确认船班，海滩遇红旗请留在岸上。':'确认接送地点、登船码头和末班船时间。'],
+ ['pack','随身','带好泳衣、防晒用品、防水袋和少量泰铢现金。']
+])
 $('#flight').hidden=$('#prep').hidden=page!==0
 if(!page)renderTransport($('#flight'),'普吉岛',Number(rain))
 $('#newtickets').hidden=!page

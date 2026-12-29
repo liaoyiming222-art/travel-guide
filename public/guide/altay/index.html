@@ -37,7 +37,7 @@ article>svg{width:100%;display:block}article.zoom>svg{width:185%}article svg svg
 #detail svg{width:100%;display:block;border-radius:13px;margin-top:12px}
 #detail .journey{border-top:1px dashed #ced7ce;padding-top:7px;font-size:13px}
 #detail button{margin-top:8px}button:focus-visible{outline:3px solid #ea914d}
-</style><link rel="stylesheet" href="../../assets/tickets/cards.css"><script src="../../assets/map-visual.js?v=spots1"></script><script src="../../assets/tickets/cards.js"></script>
+</style><link rel="stylesheet" href="../../assets/tickets/cards.css"><script src="../../assets/prep/prep.js"></script><script src="../../assets/map-visual.js?v=spots1"></script><script src="../../assets/tickets/cards.js"></script>
 <header><a href="../../" aria-label="小箱出发总站"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTgiIGhlaWdodD0iOTgiIHJ4PSIyMCIgZmlsbD0iI2ZjZWZkNSIvPjxnIHRyYW5zZm9ybT0icm90YXRlKC0xMyA1MCA0OSkiPjxwYXRoIGQ9Ik0zNiAzMFYxNlEzNiAxMSA0MSAxMUg2MVE2NiAxMSA2NiAxNlYzMCIgc3Ryb2tlPSIjMDc1ZWE1IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMiA2OUwyMSA4ME02NCA2OEw3MiA4NSIgc3Ryb2tlPSIjZWQ3ODJkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGZpbGw9IiNmODc5MjEiIGQ9Ik0yMyA3N1EzMiA4MSAyOCA4N0MyNCA5MiAxMCA4OCA5IDgxUTkgNzMgMTUgNzNaTTY4IDg0TDgwIDc5UTkwIDc4IDg3IDg2UTgxIDk0IDY5IDk0UTYzIDkyIDY4IDg0WiIvPjxwYXRoIGZpbGw9IiMwMjYwYTciIGQ9Ik0xMyA0MFExMyAyNiAyNiAyNUw3MiAyNFE4NiAyNCA4NyAzOUw4NiA2M1E4NiA3NiA3MyA3NkwyNyA3N1ExMyA3NyAxMyA2NVoiLz48ZyBmaWxsPSIjZmZmOWU5Ij48ZWxsaXBzZSBjeD0iNTYiIGN5PSI0NSIgcng9IjUuNiIgcnk9IjYuOCIvPjxlbGxpcHNlIGN4PSI3MSIgY3k9IjQ1IiByeD0iNS42IiByeT0iNi44Ii8+PC9nPjxnIGZpbGw9IiMxNDNkNjAiPjxjaXJjbGUgY3g9IjU5IiBjeT0iNDUiIHI9IjIuNiIvPjxjaXJjbGUgY3g9Ijc0IiBjeT0iNDUiIHI9IjIuNiIvPjwvZz48L2c+PC9zdmc+Cg==" alt="">阿勒泰旅行手册</a></header><nav aria-label="阿勒泰地图分区"></nav>
 <div class="bar"><h2></h2><div id="times" aria-label="季节"></div><button id="zoom">放大</button></div>
 <main><article></article><footer><span><i></i>公路</span><span><i></i>季节性公路</span></footer>
@@ -267,11 +267,11 @@ function tickets(){
 function panel(){
  $('#traffic').hidden=!!page
  $('#tickets').hidden=!page
- const tips=page?[[page===2?'镇内':'景区内',seasonal[page-1][season]]]:[
- ['map','西线从布尔津去喀纳斯、禾木，东线经富蕴去可可托海。'],
- ['周边',['融雪期带防滑鞋和防风外套，五一前后留意票种切换。','进山前加满油，带好防晒用品和薄外套。','看晨雾带保暖外套，提前订好村内住宿。','喀纳斯冬季自驾需四驱车和雪地胎，出发前查平安喀纳斯路况。'][season]],
- ['ticket','随身带身份证，去白哈巴提前办边境通行证。']]
- $('#prep').innerHTML=title(page?seasons[season]+'玩法':'行前准备','prep')+tips.map(([key,t])=>'<p>'+glyph[key]+'<span>'+t+'</span></p>').join('')
+ const tips=page?[[page===2?'route':'mountain','',seasonal[page-1][season]]]:[
+ ['route','路线','西线从布尔津去喀纳斯、禾木，东线经富蕴去可可托海。'],
+ ['weather',seasons[season],['融雪期带防滑鞋和防风外套，五一前后留意票种切换。','进山前加满油，带好防晒用品和薄外套。','看晨雾带保暖外套，提前订好村内住宿。','喀纳斯冬季自驾需四驱车和雪地胎，出发前查平安喀纳斯路况。'][season]],
+ ['pass','证件','随身带身份证，去白哈巴提前办边境通行证。']]
+ TripPrep.render($('#prep'),tips,page?seasons[season]+'玩法':'行前准备')
  if(page)tickets()
  else renderTransport($('#traffic'),'阿勒泰',season)
 }

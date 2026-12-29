@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>行前准备 · 小箱出发视觉资产库</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:990px;padding:20px 16px 48px;color:#193f4c;background-color:#faf8ec;background-image:linear-gradient(#5a6a4e0a 1px,transparent 1px),linear-gradient(90deg,#5a6a4e0a 1px,transparent 1px);background-size:24px 24px;font:15px/1.65 system-ui,sans-serif}header,nav,.bar,a{display:flex;align-items:center;gap:9px;flex-wrap:wrap}a{color:#15645a;text-underline-offset:4px}header,.bar{justify-content:space-between}header{border-bottom:1px solid #b6c7b8;padding-bottom:14px}header>a{color:inherit;font-weight:700;text-decoration:none;font-size:18px}h1{margin:23px 0 12px;font-size:29px}h2{margin:28px 0 8px;font-size:21px}button,select{font:inherit;font-weight:600;color:inherit;background:#fffef5;border:1px solid #bdcbc1;border-radius:24px;padding:6px 14px;cursor:pointer}button[aria-pressed=true]{background:#106956;color:white;border-color:#106956}#places{margin-bottom:14px;gap:6px}.bar{margin-bottom:14px}#icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}#icons a{background:#fffdf3;border:1px solid #ced7c7;flex-direction:column;border-radius:15px;padding:14px 5px;text-decoration:none;gap:6px}#icons a:hover{border-color:#136457}#icons img{width:46px;height:46px}p{margin:4px 0 13px;color:#506867}.links a{background:#e9efe2;border-radius:9px;padding:7px 12px;text-decoration:none}#season:empty{display:none}@media(max-width:550px){body{padding:14px 11px}h1{font-size:25px;margin:18px 0 12px}#places{display:grid;grid-template-columns:repeat(3,1fr)}button{padding:6px 9px;font-size:14px}#icons{grid-template-columns:repeat(3,1fr);gap:7px}#season{gap:4px}#season button{padding:4px 11px}#link{font-size:13px}}
+</style></head>
+<body><header><a href="../../"><img width="33" height="33" src="../../assets/logo.svg" alt="">小箱出发</a><a href="../maps/">地图资产库 ↗</a></header>
+<h1>行前准备</h1>
+<nav id="places" aria-label="目的地"></nav>
+<div class="bar"><nav id="season" aria-label="季节"></nav><a id="link"></a></div>
+<section id="prep" aria-live="polite"></section>
+<h2>手绘图标</h2><p>点击图标下载独立 SVG。</p><div id="icons"></div>
+<h2>公共组件</h2><nav class="links"><a href="../../assets/prep/prep.js" download>组件 JS ↓</a><a href="../../assets/prep/prep.css" download>样式 CSS ↓</a><a href="https://github.com/liaoyiming222-art/travel-guide/blob/main/docs/prep.md">使用说明 ↗</a></nav>
+<script src="../../assets/prep/prep.js"></script>
+<script>
+const samples={"yili": [[["mountain", "春季", "4 月前后看伊犁河谷杏花，吐尔根花期短，先看当周花讯。"], ["route", "路况", "从伊宁去昭苏可经特克斯，雪融前山口仍有积雪。"], ["pass", "证件", "随身带身份证，自驾带驾驶证。订票时分清景区门票、区间车和自驾车票。"]], [["mountain", "夏季", "6 月看霍城薰衣草，7 月看昭苏油菜花，草原徒步带上防晒和雨具。"], ["route", "路况", "走伊昭公路、独库公路前查开放路段、限行时段和车型。"], ["pass", "证件", "随身带身份证，自驾带驾驶证。订票时分清景区门票、区间车和自驾车票。"]], [["mountain", "秋季", "那拉提看金色草坡，库尔德宁看云杉和彩林，早晚加一层保暖外套。"], ["route", "路况", "山口遇雪可能提前封路，伊宁去昭苏可改走特克斯。"], ["pass", "证件", "随身带身份证，自驾带驾驶证。订票时分清景区门票、区间车和自驾车票。"]], [["mountain", "冬季", "赛里木湖看蓝冰，库尔德宁看雪松。自驾确认雪地胎和景区冬季入口。"], ["route", "路况", "伊昭公路山区段、独库公路冬季封闭，伊宁去昭苏经特克斯。"], ["pass", "证件", "随身带身份证，自驾带驾驶证。订票时分清景区门票、区间车和自驾车票。"]]], "altay": [[["route", "路线", "西线从布尔津去喀纳斯、禾木，东线经富蕴去可可托海。"], ["weather", "春季", "融雪期带防滑鞋和防风外套，五一前后留意票种切换。"], ["pass", "证件", "随身带身份证，去白哈巴提前办边境通行证。"]], [["route", "路线", "西线从布尔津去喀纳斯、禾木，东线经富蕴去可可托海。"], ["weather", "夏季", "进山前加满油，带好防晒用品和薄外套。"], ["pass", "证件", "随身带身份证，去白哈巴提前办边境通行证。"]], [["route", "路线", "西线从布尔津去喀纳斯、禾木，东线经富蕴去可可托海。"], ["weather", "秋季", "看晨雾带保暖外套，提前订好村内住宿。"], ["pass", "证件", "随身带身份证，去白哈巴提前办边境通行证。"]], [["route", "路线", "西线从布尔津去喀纳斯、禾木，东线经富蕴去可可托海。"], ["weather", "冬季", "喀纳斯冬季自驾需四驱车和雪地胎，出发前查平安喀纳斯路况。"], ["pass", "证件", "随身带身份证，去白哈巴提前办边境通行证。"]]], "phuket": [[["pass", "入境", "抵泰前三天内，准备护照、航班号和首晚住宿地址，免费填写 TDAC。"], ["boat", "出海", "确认接送地点、登船码头和末班船时间。"], ["pack", "随身", "带好泳衣、防晒用品、防水袋和少量泰铢现金。"]], [["pass", "入境", "抵泰前三天内，准备护照、航班号和首晚住宿地址，免费填写 TDAC。"], ["boat", "出海", "雨季出海先确认船班，海滩遇红旗请留在岸上。"], ["pack", "随身", "带好泳衣、防晒用品、防水袋和少量泰铢现金。"]]], "sanya": [[["boat", "上岛", "确认出发码头、停止检票时间和返程末班船，另留候船时间。"], ["beach", "海边", "在现场开放的泳区内活动。雨季出发前查海况和景区公告。"], ["ticket", "购票", "带好实名购票证件。水世界购票前另查设施身高限制。"]]], "changbaishan": [[["ticket", "进山", "携带购票证件，确认景区和主峰开放情况。"], ["pack", "装备", "分层穿衣，带好防滑鞋、防晒用品和充电宝。"]]], "huangshan": [[["ticket", "预约", "提前确认进山入口、景区预约时段及索道运营情况。"], ["clock", "返程", "山上步行时间不含观景、排队及休息，预留返程与末班景交时间。"], ["weather", "天气", "春季山间多雾，随身带雨具和薄外套，雨后留意湿滑石阶。"]], [["ticket", "预约", "提前确认进山入口、景区预约时段及索道运营情况。"], ["clock", "返程", "山上步行时间不含观景、排队及休息，预留返程与末班景交时间。"], ["weather", "天气", "夏季留意雷雨预报，备好饮水和防晒用品，遇雷雨按景区指引避险。"]], [["ticket", "预约", "提前确认进山入口、景区预约时段及索道运营情况。"], ["clock", "返程", "山上步行时间不含观景、排队及休息，预留返程与末班景交时间。"], ["weather", "天气", "秋季早晚温差大，看日出备好保暖层，提前安排下山时间。"]], [["ticket", "预约", "提前确认进山入口、景区预约时段及索道运营情况。"], ["clock", "返程", "山上步行时间不含观景、排队及休息，预留返程与末班景交时间。"], ["weather", "天气", "冬季注意防滑和保暖，关闭的步道请勿进入。"]]]}
+const names={changbaishan:'长白山',sanya:'三亚',huangshan:'黄山',phuket:'普吉岛',yili:'伊犁',altay:'阿勒泰'}
+const id=k=>document.getElementById(k)
+function tabs(host,labels,current,fn){
+ host.replaceChildren(...Object.entries(labels).map(([k,v])=>{
+  const btn=document.createElement('button')
+  btn.textContent=v;btn.setAttribute('aria-pressed',String(current===k))
+  btn.onclick=()=>{fn(k);host.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+  return btn
+ }))
+}
+function draw(d,j=0){
+ tabs(id('places'),names,d,k=>draw(k))
+ const options=samples[d].length===4?['春','夏','秋','冬']:samples[d].length===2?['旱季','雨季']:[]
+ tabs(id('season'),options,String(j),k=>draw(d,+k))
+ id('link').href='../../guide/'+d+'/';id('link').textContent=names[d]+'攻略 ↗'
+ TripPrep.render(id('prep'),samples[d][j])
+}
+id('icons').innerHTML=Object.entries({...TripPrep.labels,underline:'标题下划线'}).map(([k,t])=>'<a download href="../../assets/prep/'+k+'.svg"><img alt="" src="../../assets/prep/'+k+'.svg">'+t+' ↓</a>').join('')
+draw('yili',3)
+</script></body></html>

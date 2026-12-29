@@ -31,7 +31,7 @@ dialog{color:inherit;width:min(390px,92vw);max-height:86dvh;padding:16px}dialog:
 <section id="prep" class="card"></section><section id="traffic" class="card"></section><section id="tickets" class="card"></section></main>
 <dialog><form method="dialog"><h3 class="preview-heading" tabindex="-1" autofocus><span></span><button class="pen-close" aria-label="关闭详情"></button></h3></form><div id="detail"></div></dialog>
 <link rel="stylesheet" href="../../assets/tickets/cards.css">
-<script src="../../assets/map-visual.js?v=spots1"></script><script src="../../assets/transport-card.js"></script>
+<script src="../../assets/prep/prep.js"></script><script src="../../assets/map-visual.js?v=spots1"></script><script src="../../assets/transport-card.js"></script>
 <script>
 const sketch=(v,body)=>'<svg aria-hidden="true" viewBox="0 0 '+v+'" fill="none" stroke="#244759" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+body+'</svg>'
 const swash=sketch('140 12','<path d="M3 8Q52 1 136 5M36 10Q61 7 108 8" stroke="#e59452" stroke-width="3"/>')
@@ -194,7 +194,11 @@ const title=(name,icon)=>'<h3>'+glyph[icon]+'<span>'+name+swash+'</span></h3>'
 function panel(){
 const prep=$('#prep'),tickets=$('#tickets'),traffic=$('#traffic')
 prep.hidden=traffic.hidden=!!page;tickets.hidden=!page
-prep.innerHTML=title('行前准备','prep')+tips[season].map(t=>'<p>'+t+'</p>').join('')+'<p>随身带身份证，自驾带驾驶证。订票时分清景区门票、区间车和自驾车票。</p>'
+TripPrep.render(prep,[
+ ['mountain',seasons[season],tips[season][0]],
+ ['route','路况',tips[season][1]],
+ ['pass','证件','随身带身份证，自驾带驾驶证。订票时分清景区门票、区间车和自驾车票。']
+])
 if(!page)renderTransport(traffic,'伊犁',season)
 tickets.innerHTML=title('门票预约','ticket')+'<div class="booking">'+groups[page].map(([n,i,...ts])=>'<article><h4>'+glyph[i]+n+'</h4>'+ts.map(t=>'<div class="booking-row"><button onclick="choose(\''+t+'\')">'+spots[t][0]+'</button><strong>'+fare(t)+'</strong><small>'+ticketNote(t)+'</small></div>').join('')+'</article>').join('')+'</div>'
 }
