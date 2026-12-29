@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>桌面布局对比 · 小箱出发</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#193e47;background:#f9f7ec;font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--ink:#116859;--line:#d0d7c9}
+body{margin:0}button,select{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;border-radius:20px;padding:7px 15px;font-weight:600;white-space:nowrap}
+button:hover{background:#dbe6db}button[aria-pressed=true]{background:var(--ink);color:white}
+:focus-visible{outline:3px solid #df8937;outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 2.2vw 8px}
+h1{font-size:20px;margin:0;display:flex;align-items:center;gap:10px;letter-spacing:.03em}
+h1 img{height:38px;width:38px}
+nav,.modes,.tools,.settings,.row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+nav,.modes{padding:4px;border-radius:24px;background:#edeede}
+.tools{justify-content:space-between;padding:4px 2.2vw 12px;gap:10px}
+.settings{gap:10px}select,#scale{background:#fffef7;border:1px solid #bdcabc;font-size:14px;padding:7px 12px}
+#scale[aria-pressed=true]{background:#274e60;color:white}
+#note{font-size:14px;color:#586a68}
+main{border-top:1px solid var(--line);background:#e5ebe4;padding:0 12px 12px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+main.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+section{min-width:0}
+.row{justify-content:space-between;font-size:13px;min-height:40px;gap:4px;padding:6px 2px;font-variant-numeric:tabular-nums}
+strong{color:var(--ink)}.old strong{color:#8c5122}
+.viewport{overflow:auto;border-radius:12px;box-shadow:0 0 0 1px #b8c9bf;background:#fffdf5;margin:auto;overscroll-behavior:contain}
+.sheet{position:relative;overflow:hidden}
+iframe{position:absolute;top:0;left:0;transform-origin:0 0;border:0;display:block;background:#fffdf5}
+.bar{display:flex;position:absolute;z-index:1;inset:0 0 auto;height:4px;pointer-events:none;background:#d99043}
+.bar:after{content:'';margin:0 var(--gutter);flex:1;background:var(--ink)}
+[hidden]{display:none!important}
+footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:9px 2.2vw;gap:6px;font-size:13px;color:#536760}
+a{color:#116859;text-underline-offset:4px}
+@media(max-width:1050px){#note{order:3;flex-basis:100%}nav button{padding:6px 10px}header{justify-content:center}}
+@media(max-width:740px){main.pair{grid-template-columns:1fr}header,.tools{padding:8px 10px;justify-content:center}h1{font-size:17px}h1 img{width:28px;height:28px}nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr);border-radius:15px;gap:2px}nav button{font-size:14px;padding:5px}#note{text-align:center;font-size:12px}.settings{gap:5px}select,#scale{font-size:12px;padding:6px 9px}.modes button{padding:5px 14px}main{padding:0 6px 8px;gap:0}.row{font-size:12px;min-height:32px}footer{font-size:12px}}
+</style></head>
+<body>
+<header>
+<h1><img src="../../assets/logo.svg" alt="">桌面布局对比</h1>
+<nav aria-label="目的地"></nav>
+</header>
+<div class="tools">
+<div class="modes" role="group" aria-label="对比方式"><button data-mode="old">原版</button><button data-mode="new">新版</button><button data-mode="pair">并排对比</button></div>
+<span id="note" aria-live="polite"></span>
+<div class="settings"><select aria-label="模拟浏览器宽度" id="width"><option value="1470">MacBook Air 13″ · 1470 px</option><option value="1024">窄窗口 · 1024 px</option><option value="1280">笔记本 · 1280 px</option><option value="1440">桌面 · 1440 px</option><option value="1920">宽屏 · 1920 px</option></select><button id="scale" aria-pressed="false">原尺寸 1:1</button></div>
+</div>
+<main></main>
+<footer><span id="hint">橙线表示两侧留白，绿线表示正文宽度。可在攻略内滚动、切换分区和查看详情。</span><a id="live" target="_blank" rel="noopener">打开正式攻略 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s)
+const names={yili:'伊犁',altay:'阿勒泰',changbaishan:'长白山',huangshan:'黄山',sanya:'三亚',phuket:'普吉岛'}
+const rules={
+ yili:'body{max-width:1320px;padding-inline:18px}',
+ altay:'body{max-width:1320px;padding-inline:18px}',
+ changbaishan:'body header .wrap,body main.wrap,body #planning{width:calc(100% - 36px);max-width:1284px}',
+ huangshan:'body header .head,body main{width:calc(100% - 36px);max-width:1284px}'
+}
+const params=new URLSearchParams(location.search)
+let dest=Object.hasOwn(names,params.get('dest'))?params.get('dest'):'yili'
+let mode=['old','new','pair'].includes(params.get('mode'))?params.get('mode'):'pair'
+let full=false
+const main=$('main'),width=$('#width')
+if([...width.options].some(o=>o.value===params.get('w')))width.value=params.get('w')
+function pane(){
+ const box=document.createElement('section')
+ box.innerHTML='<div class="row"><strong></strong><span></span></div><div class="viewport"><div class="sheet"><div class="bar"></div><iframe></iframe></div></div>'
+ main.append(box)
+ const frame=box.querySelector('iframe')
+ const item={box,frame,view:box.querySelector('.viewport'),sheet:box.querySelector('.sheet'),caption:box.querySelector('span'),label:box.querySelector('strong')}
+ frame.onload=()=>{
+  const doc=frame.contentDocument
+  if(!frame.hasAttribute("src"))return
+  if(!doc||!doc.location.pathname.endsWith('/guide/'+dest+'/')){item.caption.textContent='请重新选择目的地';return}
+  item.style=doc.createElement('style');doc.head.append(item.style)
+  doc.addEventListener('click',e=>{
+   if(e.target.closest('a[href]')?.href===new URL('../../',location.href).href||e.target.closest('a[href]')?.href===new URL('../../index.html',location.href).href){
+    e.preventDefault();window.open('../../','_blank','noopener')
+   }
+  },true)
+  render()
+ }
+ return item
+}
+const a=pane(),b=pane()
+function navigate(item){
+ item.style=null;item.caption.textContent='正在加载…'
+ item.frame.src=$('#live').href+'?preview=desktop-width'
+}
+function change(key){
+ dest=key
+ $('#live').href=new URL('../../guide/'+dest+'/',location.href).href
+ navigate(a);b.style=null;b.frame.removeAttribute('src')
+ if(mode==='pair')navigate(b)
+ render()
+}
+function paint(item,isNew){
+ const {box,frame,view,sheet,caption,label,style}=item
+ const w=Number(width.value),ratio=full?1:Math.min(1,box.clientWidth/w)
+ const available=Math.max(360,innerHeight-view.getBoundingClientRect().top-12+scrollY)
+ const h=Math.min(Math.round(w*956/1470),Math.floor(available/ratio))
+ label.textContent=names[dest]+' · '+(isNew?'新版':'原版')
+ box.classList.toggle('old',!isNew)
+ frame.title=label.textContent
+ frame.width=w;frame.height=h;frame.style.transform='scale('+ratio+')'
+ sheet.style.width=w*ratio+'px';sheet.style.height=h*ratio+'px'
+ view.style.width=Math.min(box.clientWidth,w*ratio)+'px'
+ view.style.height=h*ratio+'px'
+ if(!style||!style.isConnected)return
+ const css='html{scrollbar-width:none}html::-webkit-scrollbar{display:none}'+(isNew?rules[dest]||'':'')
+ if(style.textContent!==css)style.textContent=css
+ const elem=frame.contentDocument.querySelector(({changbaishan:'main.wrap',huangshan:'main',yili:'main',altay:'main'})[dest]||'article')
+ if(!elem)return
+ const r=elem.getBoundingClientRect()
+ item.margin=Math.round(r.left)
+ sheet.style.setProperty('--gutter',r.left*ratio+'px')
+ caption.textContent='每侧 '+item.margin+' px　正文 '+Math.round(r.width)+' px　·　'+Math.round(ratio*100)+'%'
+}
+function render(){
+ const pair=mode==='pair'
+ b.box.hidden=!pair;main.classList.toggle('pair',pair)
+ for(const el of document.querySelectorAll('nav button'))el.setAttribute('aria-pressed',el.dataset.dest===dest)
+ for(const el of document.querySelectorAll('[data-mode]'))el.setAttribute('aria-pressed',el.dataset.mode===mode)
+ $('#scale').setAttribute('aria-pressed',full)
+ $('#note').textContent=!rules[dest]?'基准页 · 两版保持一致':pair?'两侧可独立操作，切换目的地时重置':'切换版本保留当前分区和住宿选择'
+ paint(a,mode==='new');if(pair)paint(b,true)
+ history.replaceState(null,'','?dest='+dest+'&mode='+mode+'&w='+width.value)
+}
+for(const [key,name] of Object.entries(names)){
+ const el=document.createElement('button');el.textContent=name;el.dataset.dest=key;el.onclick=()=>change(key);$('nav').append(el)
+}
+for(const el of document.querySelectorAll('[data-mode]'))el.onclick=()=>{
+ mode=el.dataset.mode
+ if(mode==='pair'&&!b.frame.hasAttribute('src'))navigate(b)
+ render()
+}
+width.onchange=render
+$('#scale').onclick=()=>{full=!full;render();for(const {view} of [a,b])view.scrollLeft=(view.scrollWidth-view.clientWidth)/2}
+window.addEventListener('resize',render)
+change(dest)
+</script>
+</body></html>
