@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小箱出发 · 互动地图资产</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><title>小箱出发 · 互动地图资产</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;background:#faf6ea;color:#183e49;font:16px/1.65 system-ui;max-width:980px;padding:24px 14px 50px}a{color:#146257;text-underline-offset:4px}nav,header{display:flex;flex-wrap:wrap;gap:14px;align-items:center}header{justify-content:space-between}h1{font-size:28px;margin:24px 0 0}h2{font-size:20px;margin:24px 0 10px}small,p{color:#456169}section{background:#fffdf5;border:1px solid #cad6c8;border-radius:20px;padding:14px}button{border:0;background:#e8eee7;color:#124a51;padding:9px 14px;border-radius:18px;font:inherit;cursor:pointer}button[aria-pressed=true]{color:white;background:#125d54}svg{display:block;max-width:100%;margin:auto}#scene{border-radius:14px;margin-top:12px;background:#e6efd8}#scene svg{width:min(100%,480px)}.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,194px),1fr))}.item{background:#fffef9;text-align:center;border:1px solid #e1ded0;border-radius:14px;padding:12px 4px}.item a{font-size:14px}g[data-point]{cursor:pointer}#readout{display:block;text-align:center;margin-top:6px}nav a{font-size:14px}
 </style>
@@ -8,6 +8,10 @@
 <div id="scene"></div><output id="readout">布局示例 · 时长仅用于排版</output></section>
 <h2>地点与时长</h2><div id="cards" class="grid"></div>
 <h2>交通线型与状态</h2><div id="lines" class="grid"></div>
+<h2>预览卡片 · 关闭按钮</h2>
+<section><nav><img width="36" height="36" src="../../assets/close-pen.svg" alt="手绘笔 A 款"><button type="button" onclick="document.getElementById('pen-demo').showModal()">打开示例</button><a href="../../assets/close-pen.svg" download>手绘笔 SVG ↓</a><a href="../../assets/preview-close.css" download>公共样式 CSS ↓</a></nav>
+<p>放在标题右侧，图标 36 × 36，点击区域 44 × 44。透明背景，正文滚动时保留标题栏。</p>
+<dialog id="pen-demo" class="preview-sheet" aria-labelledby="pen-title" style="border:1.5px solid #496575;border-radius:19px;color:inherit;width:min(390px,92vw)"><section class="preview-heading" tabindex="-1" autofocus style="border:0;box-shadow:none;margin:0"><h2 id="pen-title">唐布拉百里画廊</h2><button class="pen-close" aria-label="关闭详情" onclick="this.closest('dialog').close()"></button></section><div>沿喀什河谷看草甸、云杉和牧场。</div></dialog></section>
 <h2>枢纽图标</h2><nav><a download href="../../assets/maps/plane.svg">飞机 SVG ↓</a><a download href="../../assets/maps/train.svg">列车 SVG ↓</a><a download href="../../assets/maps/ferry.svg">轮船 SVG ↓</a></nav>
 <script src="../../assets/map-visual.js?v=2"></script>
 <script>

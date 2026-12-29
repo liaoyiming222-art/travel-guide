@@ -1,0 +1,26 @@
+/* Shared preview header and approved pen icon */
+dialog .preview-heading,dialog form h3.preview-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  position:sticky;top:0;z-index:5;line-height:1.4;
+}
+dialog .preview-heading>:first-child{margin:0;min-width:0;overflow-wrap:anywhere}
+dialog .preview-heading h2,dialog .preview-heading h3{font-size:20px}
+dialog form:has(.preview-heading){position:sticky;top:-16px;background:inherit;z-index:5;margin:0;padding:8px 0 0;margin-top:-8px}
+dialog form h3.preview-heading{margin:0 0 8px}
+dialog.detail .preview-heading{background:#fffaf0;padding:10px 16px 8px}
+dialog.detail .preview-heading + figure[hidden] + .detail-body{padding-top:0}
+dialog.preview-sheet{padding:0;background:#fffdf4}
+dialog.preview-sheet .preview-heading{margin:0;border:0;border-radius:0;box-shadow:none;background:inherit;padding:12px 20px 8px}
+dialog.preview-sheet>div{padding:0 20px 20px}
+dialog .preview-heading button.pen-close{
+  appearance:none;display:grid;place-items:center;float:none;position:static;
+  flex:0 0 44px;width:44px;height:44px;min-width:44px;box-sizing:border-box;
+  padding:0;margin:0 -6px 0 auto;border:none;border-radius:6px;
+  background:transparent;box-shadow:none;cursor:pointer;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;color:#214957;font:24px/1 sans-serif;
+}
+button.pen-close:empty::before{content:"";width:36px;height:36px;background:center/contain no-repeat url("close-pen.svg");pointer-events:none}
+button.pen-close:active::before{transform:scale(.91)}
+dialog button.pen-close:focus-visible{outline:2px dashed #216e60;outline-offset:-1px}
+@media(forced-colors:active){button.pen-close:empty::before{content:"×";background:none;font:28px/36px sans-serif}}
+dialog .preview-heading:focus{outline:none}

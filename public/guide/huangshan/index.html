@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>黄山旅行手册</title><link rel="icon" href="../../assets/logo.svg">
+<link rel="stylesheet" href="../../assets/preview-close.css"><title>黄山旅行手册</title><link rel="icon" href="../../assets/logo.svg">
 <style>
 :root{--paper:#faf7ee;--ink:#193d49;--teal:#17635c;--border:#53717a;--muted:#526867;--warm:#a75529;--serif:"Songti SC","Noto Serif CJK SC",serif}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background-color:var(--paper);background-image:linear-gradient(#ad966013 1px,transparent 1px),linear-gradient(90deg,#ad966013 1px,transparent 1px);background-size:24px 24px}
@@ -38,9 +38,9 @@ main{width:min(94%,1370px);margin:26px auto 55px;display:grid;gap:22px}.panel{ba
 .legend i{border-color:#476978}.legend .access{border-color:#b16538;border-style:dashed}
 .detail{display:none;padding:0;border:1.5px solid #53717a;border-radius:20px;background:#fffaf0;width:min(92vw,520px);max-height:85dvh;overflow:auto;box-shadow:0 12px 45px #173d4944;gap:0;color:var(--ink)}
 .detail[open]{display:block}.detail::backdrop{background:#1b3f4b70;backdrop-filter:blur(2px)}
-.detail .close{position:absolute;right:10px;top:9px;background:#fffaf0e8;box-shadow:0 1px 6px #15383e35;width:36px;height:36px;display:grid;place-items:center;z-index:2;border-radius:50%;line-height:1;padding:0}
+
 .detail figure{margin:0;position:relative}.detail figure img{width:100%;height:auto;max-height:310px;object-fit:contain;display:block;background:#e5e9df}.detail figcaption{padding:6px 15px;font-size:11px;color:var(--muted)}
-.detail-body{padding:18px 20px 20px}.detail-body h3{font-size:23px}.detail-body p{font-size:15px}.detail:not(:has(figure:not([hidden]))) .detail-body{padding-top:43px}
+.detail-body{padding:18px 20px 20px}.detail-body h3{font-size:23px}.detail-body p{font-size:15px}
 #detailMeta{margin-top:10px;color:#17635c;font-weight:700;font-size:14px}
 .ticket h3{display:flex;align-items:center;gap:10px}.ticket h3 svg{flex:none;width:33px;height:30px}
 
@@ -85,7 +85,7 @@ main{width:min(94%,1370px);margin:26px auto 55px;display:grid;gap:22px}.panel{ba
 <article><h4><svg viewBox="-30 -27 60 50"><use href="#peakIcon"/></svg>登峰与峡谷</h4><div><b>天都峰</b><strong id="tiandu">冬季关闭</strong><small>恢复开放后需另行预约。</small></div><div><b>莲花峰</b><strong>轮休</strong><small>主路绕行，不登顶。</small></div><div><b>西海大峡谷</b><strong id="canyon">冬季关闭</strong><small>开放情况以景区公告为准。</small></div></article>
 </div><p class="smallnote" style="margin-top:13px">成人门票参考样本，黄山旅游官方平台按日期核价。</p></section>
 </main>
-<dialog class="detail" id="detail" aria-labelledby="detailName"><button class="close" aria-label="关闭景点详情">×</button><figure id="detailFigure" hidden><img id="detailPhoto" alt=""><figcaption><span id="photoCredit"></span> · <a href="photos/credits.html" target="_blank" rel="noopener">图片来源</a></figcaption></figure><div class="detail-body"><h3 id="detailName"></h3><p id="detailText"></p><div id="detailMeta" hidden></div></div></dialog>
+<dialog class="detail" id="detail" aria-labelledby="detailName"><div class="preview-heading" tabindex="-1" autofocus><h3 id="detailName"></h3><button class="close pen-close" aria-label="关闭景点详情"></button></div><figure id="detailFigure" hidden><img id="detailPhoto" alt=""><figcaption><span id="photoCredit"></span> · <a href="photos/credits.html" target="_blank" rel="noopener">图片来源</a></figcaption></figure><div class="detail-body"><p id="detailText"></p><div id="detailMeta" hidden></div></div></dialog>
 <link rel="stylesheet" href="../../assets/tickets/cards.css">
 <script src="../../assets/map-visual.js?v=1"></script><script src="../../assets/transport-card.js"></script>
 <script>

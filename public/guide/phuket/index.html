@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><link rel="icon" href="../../assets/logo.svg"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>普吉岛旅行手册</title>
+<!doctype html><html lang="zh-CN"><link rel="icon" href="../../assets/logo.svg"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><title>普吉岛旅行手册</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#163e50;font:16px "Noto Sans CJK SC",sans-serif}main{max-width:1320px;margin:auto;padding:18px}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin:0 0 16px}b{display:flex;align-items:center;gap:12px;font: bold 25px 'Noto Serif CJK SC',serif}b svg{width:43px}button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:9px 16px;border-radius:24px}button.on{background:#125d82;color:white}article{overflow:auto;border-radius:26px;border:1px solid #cfdbcd}article>svg{width:100%;min-width:940px;display:block}footer{font-size:14px;gap:23px;margin:14px 10px}footer i{display:inline-block;width:32px;border-top:4px solid #137769;vertical-align:middle;margin-right:7px}g[onclick]{cursor:pointer}g[onclick]:hover rect{stroke-width:4}dialog{border:none;border-radius:22px;padding:26px;color:inherit;max-width:min(430px,92vw)}dialog::backdrop{background:#10344566}dialog button{float:right;background:#edf5ef}h2{margin:5px 0}p{line-height:1.7}@media(max-width:700px){main{padding:9px}nav{gap:1px}button{padding:7px;font-size:14px}footer{gap:10px}}@page{margin:0}
 body{background-color:#fffaf0;background-image:linear-gradient(#d8c89c21 1px,transparent 1px),linear-gradient(90deg,#d8c89c21 1px,transparent 1px);background-size:24px 24px}
@@ -60,7 +60,7 @@ footer i.stay{background:#ffdf99;border:1px solid #c4892b;width:19px;height:13px
 <article><svg id="map" viewBox="0 0 900 570"></svg></article>
 <footer id="key"></footer><div id="more"><section id="flight"></section><section id="newtickets" hidden></section></div>
 <section id="prep"><h3>行前准备</h3><p>抵泰前三天内，准备护照、航班号和首晚住宿地址，免费填写 TDAC。</p><p id="weather"></p><p>带好泳衣、防晒用品、防水袋和少量泰铢现金。</p></section>
-</main><dialog><div id="info"></div><button onclick="this.parentNode.close()">关闭</button></dialog><link rel="stylesheet" href="../../assets/tickets/cards.css">
+</main><dialog class="preview-sheet" aria-labelledby="preview-title"><section class="preview-heading" tabindex="-1" autofocus><h2 id="preview-title"></h2><button class="pen-close" aria-label="关闭详情" onclick="this.closest('dialog').close()"></button></section><div id="info"></div></dialog><link rel="stylesheet" href="../../assets/tickets/cards.css">
 <script src="../../assets/map-visual.js?v=3"></script><script src="../../assets/transport-card.js"></script>
 <script>
 // Fare sources 2026-12-27
@@ -267,8 +267,8 @@ return '<figure hidden><img referrerpolicy="no-referrer" alt="'+alt+'" onload="t
 }
 function openCard(k){
 if(k==='stay'){
-$('#info').innerHTML='<h2>从哪里出发</h2><div class="choices">'+names.map((t,i)=>btn(t+'<small>'+feel[i]+'</small>','pick('+i+');this.closest(\'dialog\').close()',i===h)).join('')+'</div>'
-$('dialog').showModal();return}
+$('#preview-title').textContent='从哪里出发';$('#info').innerHTML='<div class="choices">'+names.map((t,i)=>btn(t+'<small>'+feel[i]+'</small>','pick('+i+');this.closest(\'dialog\').close()',i===h)).join('')+'</div>'
+$('dialog').showModal();$('dialog').scrollTop=0;return}
 if(k=='phi'){go(3);return}
 let t='',s='',u='',img='boat',photo=''
 if(R[k]){let [,x,y,f]=R[k];t=x+' → '+y;s=f+' · '+duration(k);img=k=='J05'?'pin':f.includes('车')?'hill':'boat';u=fare(k)}
@@ -279,7 +279,7 @@ if(i===11)u='2026 年 10 月 15 日至 2027 年 5 月 15 日<br>一日游样本�
 if(i==12)u='一日游样本约 ¥298，另有单程船票。'
 if(i==14)u='8–9 月常规休养。开放时从洛萨玛湾步行进入。'
 if(i==9||i==10)u='皇帝岛与珊瑚岛两岛合计，水上项目另付。'}
-$('#info').innerHTML=(photo||'<svg viewBox="0 0 90 90">'+icon(img,45,45,80)+'</svg>')+'<h2>'+t+'</h2><p>'+s+'</p><p>'+u+'</p>';$('dialog').showModal()
+$('#preview-title').textContent=t;$('#info').innerHTML=(photo||'<svg viewBox="0 0 90 90">'+icon(img,45,45,80)+'</svg>')+'<p>'+s+'</p><p>'+u+'</p>';$('dialog').showModal();$('dialog').scrollTop=0
 }
 $('#map').onclick=e=>{let a=e.target.closest('[data]');if(a)openCard(a.getAttribute('data'))}
 $('#map').onkeydown=e=>{if(e.target.matches('[data]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}
