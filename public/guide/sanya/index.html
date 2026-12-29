@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><link rel="icon" href="../../assets/logo.svg"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css"><script src="../../assets/spot-detail.js"></script><title>三亚旅行手册</title>
+<!doctype html><html lang="zh-CN"><link rel="icon" href="../../assets/logo.svg"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css?v=map2"><script src="../../assets/spot-detail.js?v=map2"></script><title>三亚旅行手册</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#163e50;font:16px "Noto Sans CJK SC",sans-serif}main{max-width:1320px;margin:auto;padding:18px}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin:0 0 16px}b{display:flex;align-items:center;gap:12px;font: bold 25px 'Noto Serif CJK SC',serif}b svg{width:43px}button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:9px 16px;border-radius:24px}button.on{background:#125d82;color:white}article{overflow:auto;border-radius:26px;border:1px solid #cfdbcd}article>svg{width:100%;min-width:940px;display:block}article.fit>svg{min-width:0}footer{font-size:14px;gap:23px;margin:14px 10px}footer i{display:inline-block;width:32px;border-top:4px solid #137769;vertical-align:middle;margin-right:7px}g[onclick]{cursor:pointer}g[onclick]:hover rect{stroke-width:4}dialog{border:none;border-radius:22px;padding:26px;color:inherit;max-width:min(430px,92vw)}dialog::backdrop{background:#10344566}dialog button{float:right;background:#edf5ef}h2{margin:5px 0}p{line-height:1.7}@media(max-width:700px){main{padding:9px}nav{gap:1px}button{padding:7px;font-size:14px}footer{gap:10px}}@page{margin:0}
 body{background-color:#fffaf0;background-image:linear-gradient(#d8c89c21 1px,transparent 1px),linear-gradient(90deg,#d8c89c21 1px,transparent 1px);background-size:24px 24px}
@@ -224,7 +224,7 @@ let put=(id,x,y,z=1,o=1)=>{s+='<use href="#'+id+'" opacity="'+o+'" transform="tr
 for(let i=0;i<140;i++){let x=rand()*1200,y=rand()*640;s+=`<path stroke="white" opacity=".48" fill="none" stroke-width="2" d="M${x} ${y}q6 4 12 0t12 0m-9 6h16"/>`}
 if(sub){
  const d=submaps[sub],left=prev===sub?canvas.scrollLeft:Math.max(0,d.points[0][0]/1200*canvas.scrollWidth-canvas.clientWidth/2)
- canvas.innerHTML=renderGuide(d,s,rand);canvas.scrollLeft=left
+ canvas.innerHTML=renderGuide(d,s,rand);bindGuide(canvas,d);canvas.scrollLeft=left
  canvas.setAttribute('aria-label',d.title+'导览')
  return
 }
@@ -252,11 +252,11 @@ if(j==3&&a==4&&b==2)d='M409 415 Q230 365 240 132';
 if(j==4&&a==5&&b==1)d='M366 215 C510 275 510 362 470 461';
 let walking=routeSamples[j]?.[home]?.[b]?.[2]==='walk'&&a==home;let hot=j>0&&(a==home||b==home)&&k=='-';
 s+=GuideMap.route(d,k==='s'?'boat':k==='r'?'rail':walking?'walk':'road',j&&a!=home&&k!=='s'?'side'+a+'-'+b:b,5);a=b}}
-pts.forEach(([x,y,n,k],i)=>{let a=data[n],title=a?a[1]:n,icon=a?art[n]:icons[k],w=Math.max(k=="b"?160:115,title.length*18+(icon?76:34)),h=a||k=="b"?66:44,act=a?'info('+n+')':k[0]=='a'?'draw('+k[1]+')':k=='b'?'draw('+j+','+i+')':'',blue=k[0]=='a',orange=k=='b',color=blue||i==home?'white':orange?'#a04b19':'#153e53',badge=badges(j,home,i),bw=Math.min(146,Math.max(70,[...badge].reduce((v,c)=>v+(c.charCodeAt(0)>127?12:7),16))),aria=title+(badge?'，'+badge:'')
+pts.forEach(([x,y,n,k],i)=>{let a=data[n],title=a?a[1]:n,icon=a?art[n]:icons[k],w=Math.max(k=="b"?160:115,title.length*18+(icon?76:34)),h=a||k=="b"?66:44,act=a?'info('+n+')':k=='b'?'draw('+j+','+i+')':'mapInfo('+i+')',blue=k[0]=='a',orange=k=='b',color=blue||i==home?'white':orange?'#a04b19':'#153e53',badge=badges(j,home,i),bw=Math.min(146,Math.max(70,[...badge].reduce((v,c)=>v+(c.charCodeAt(0)>127?12:7),16))),aria=title+(badge?'，'+badge:'')
 const transport=!a&&({r:'rail',f:'air',p:'pier'})[k]
 if(transport){
  const width=Math.max(121,title.length*17+58)
- s+='<g aria-label="'+aria+'">'+transportCard(transport,title,x,y,width)
+ s+='<g onclick="'+act+'" aria-label="'+aria+'">'+transportCard(transport,title,x,y,width)
  if(badge)s+=`<g data-focus="${i}" role="button" tabindex="0" transform="translate(${x} ${y+25})"><rect x="${-bw/2}" width="${bw}" height="21" rx="6" fill="#30495f"/><text x="0" y="14" text-anchor="middle" font-size="12" fill="white">${badge}</text></g>`
  s+='</g>';return
 }
@@ -271,6 +271,32 @@ $('article').innerHTML=s+'</svg>';$('#key').innerHTML=GuideMap.legend($('article
 
 const pics=["photos/spot-00.jpg", "photos/spot-01.jpg", "photos/spot-02.jpg", "photos/spot-03.jpg"]
 const gallery=["photos/spot-04.jpg", "photos/spot-05.jpg", "photos/spot-06.jpg", "photos/spot-07.jpg", "photos/spot-08.jpg", "photos/spot-09.jpg", "photos/spot-10.jpg", "photos/spot-11.jpg", "photos/spot-12.jpg", "photos/spot-13.jpg", "photos/spot-14.jpg", "photos/spot-15.jpg", "photos/spot-16.jpg"]
+function mapInfo(i){
+ const [,,title,kind]=maps[region][1].split(';')[i].split(' ')
+ if(title==='西岛'||title==='蜈支洲岛')return info(title==='西岛'?4:13)
+ const travel={
+  '南山北站':'前往南山文化旅游区，可在此下车换乘。','天涯海角站':'可换乘前往天涯小镇、天涯海角。',
+  '凤凰机场站':'连接凤凰机场，可沿铁路前往三亚站或亚龙湾站。','三亚站':'前往市区和大东海可在此换乘。','亚龙湾站':'前往亚龙湾或海棠湾可在此换乘。',
+  '凤凰机场':'可在凤凰机场站转乘铁路，也可乘车前往各海湾。','肖旗港':'乘客船前往西岛码头，登岛前确认返程末班船。','后海码头':'乘船前往蜈支洲岛，出发前确认当日船班。'
+ }[title]
+ const zone=kind.slice(1)
+ const description=travel?'':'区内景点有'+ranges[zone].map(n=>data[n][1]).join('、')+'。'
+ SpotDetail.open($('dialog'),{title,description,travel})
+}
+const localNotes={
+ xidao:['乘客船前往西岛码头，航程约 10–15 分钟。','下船后步行至游客中心。','可换乘环岛车或前往牛王岭。','从游客中心沿渔村方向步行可见珊瑚石墙。','沿村内步道经珊瑚石墙前往海上书房。','沿渔村步道走到海边的书房。','从游客中心乘岛内交通前往。','从游客中心乘车单程约 5 分钟，往返车票 ¥35。'],
+ nanshan:['从入口步行到不二法门。','从这里可前往南山寺、三十三观音堂和海上观音。','可乘观光车到达，至海上观音步行约 1 公里。','位于不二法门与南山寺之间的步行线上。','从不二法门经普济桥步行前往，桥长约 280 米。'],
+ forest:['可乘游览车前往兰花谷和过江龙索桥。','谷内有超过 1 公里的环形步道。','索桥长约 168 米，出发前核对票种。','连接过江龙索桥和山顶公园的游览车站。','从这里步行前往沧海楼和玻璃栈桥。','位于山顶公园的步行环线上。','栈桥长约 400 米，出发前核对票种。','登山道连接兰花谷和主峰。'],
+ wuzhi:['从这里步行经情人桥前往情人岛，或乘环岛观光车。','在岛上码头与私人订制沙滩之间的步行线上。','沿步道可前往情人桥或情人岛。','从岛上码头步行约 15 分钟。','位于环岛观光车沿线，停靠点随票种变化。','位于岛上码头与观日岩之间的观光车沿线。']
+}
+function bindGuide(canvas,d){
+ canvas.querySelectorAll('g[data-place]').forEach((node,i)=>{
+  const title=d.points[i][2]
+  node.setAttribute('aria-label',title);node.setAttribute('role','button');node.setAttribute('tabindex','0')
+  node.onclick=()=>SpotDetail.open($('dialog'),{title,description:localNotes[sub][i]})
+  node.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();node.onclick()}}
+ })
+}
 function info(n){
  const a=data[n],price=n<13?fees[n]:['门船票 ¥133 起','体验另计','水族馆 ¥148 起 · 水世界 ¥188 起','购物配套'][n-13]
  SpotDetail.open($('dialog'),{title:a[1],photo:n<13?gallery[n]:pics[n-13],credit:'实景 · '+(n===7?'搜狐旅游':'三亚市旅游发展局'),duration:a[2],price,description:a[5],[n===0||n===1||n===3||n===10?'booking':'note']:notes[n]})

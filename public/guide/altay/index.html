@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css"><script src="../../assets/spot-detail.js"></script><title>阿勒泰旅行手册 · 互动地图</title><meta name="description" content="从上海到阿勒泰，直飞还是空铁联程？打开四季地图，看看喀纳斯、禾木和可可托海怎么走。">
+<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css?v=map2"><script src="../../assets/spot-detail.js?v=map2"></script><title>阿勒泰旅行手册 · 互动地图</title><meta name="description" content="从上海到阿勒泰，直飞还是空铁联程？打开四季地图，看看喀纳斯、禾木和可可托海怎么走。">
 <link rel="icon" type="image/png" sizes="48x48" href="../../assets/favicon-48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
 <meta property="og:title" content="阿勒泰旅行手册 · 互动地图">
@@ -241,10 +241,10 @@ function inspectPoint(i){
  if(i<0){a='交通路线';body=row(routes[-i-1])}
  else{
   a=points[i][2]
-  const target=points[i][4],art=document.createElement('template'),links=document.createElement('template')
+  const art=document.createElement('template'),links=document.createElement('template')
   art.innerHTML=postcard(a)
   links.innerHTML=routes.filter(([u,v,,m])=>(u===i||v===i)&&(m!=='ski'||season===3)&&!(m==='hike'&&season===3)).map(row).join('')
-  return SpotDetail.open(dlg,{title:a,illustration:art.content.firstElementChild,description:tip(a),journeys:Array.from(links.content.children),action:target?{label:pages[target][0]+'地图',run:()=>show(target)}:null})
+  return SpotDetail.open(dlg,{title:a,illustration:art.content.firstElementChild,description:tip(a),journeys:Array.from(links.content.children)})
  }
  $('dialog h3 span').textContent=a;$('#detail').innerHTML=body;dlg.showModal();dlg.scrollTop=0
 }

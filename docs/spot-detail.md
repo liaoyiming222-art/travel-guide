@@ -32,7 +32,7 @@ function openPlace(item) {
 
 保留 assets/close-pen.svg 以及 assets/prep/ 中的 clock、ticket、list、route 四个 SVG。字段为纯文本，缺项自动隐藏。不要用免费代替未知价格。路线时间单独放在交通栏。照片使用 16∶9 容器，focusY 为垂直取景位置百分比。保留作者、来源和许可信息。backup 是备用照片地址，两次加载失败后收起图片及署名。sourceLink 可用于保留原有图片授权说明页。
 
-阿勒泰使用 illustration 传入原比例的季节插画节点，journeys 传入多条交通节点。两者只接受由项目构建的可信 DOM。action 接收 label 和 run，先关闭弹窗再执行原有的分区跳转或住宿选择。
+阿勒泰使用 illustration 传入原比例的季节插画节点，journeys 传入多条交通节点。两者只接受由项目构建的可信 DOM。详情不放分区、导览或入住按钮。地图交互遵循[统一规范](maps.md#地图交互)。
 
 ## 验收
 

@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><link rel="icon" href="../../assets/logo.svg"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css"><script src="../../assets/spot-detail.js"></script><title>普吉岛旅行手册</title>
+<!doctype html><html lang="zh-CN"><link rel="icon" href="../../assets/logo.svg"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css?v=map2"><script src="../../assets/spot-detail.js?v=map2"></script><title>普吉岛旅行手册</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#163e50;font:16px "Noto Sans CJK SC",sans-serif}main{max-width:1320px;margin:auto;padding:18px}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin:0 0 16px}b{display:flex;align-items:center;gap:12px;font: bold 25px 'Noto Serif CJK SC',serif}b svg{width:43px}button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:9px 16px;border-radius:24px}button.on{background:#125d82;color:white}article{overflow:auto;border-radius:26px;border:1px solid #cfdbcd}article>svg{width:100%;min-width:940px;display:block}footer{font-size:14px;gap:23px;margin:14px 10px}footer i{display:inline-block;width:32px;border-top:4px solid #137769;vertical-align:middle;margin-right:7px}g[onclick]{cursor:pointer}g[onclick]:hover rect{stroke-width:4}dialog{border:none;border-radius:22px;padding:26px;color:inherit;max-width:min(430px,92vw)}dialog::backdrop{background:#10344566}dialog button{float:right;background:#edf5ef}h2{margin:5px 0}p{line-height:1.7}@media(max-width:700px){main{padding:9px}nav{gap:1px}button{padding:7px;font-size:14px}footer{gap:10px}}@page{margin:0}
 body{background-color:#fffaf0;background-image:linear-gradient(#d8c89c21 1px,transparent 1px),linear-gradient(90deg,#d8c89c21 1px,transparent 1px);background-size:24px 24px}
@@ -170,7 +170,7 @@ let a=air[h],e=east[h],c=south[h],g='G0'+(h+1),z=town[h]
 $('nav').innerHTML=['总览','本岛游玩','出海跳岛'].map((t,i)=>btn(t,'go('+i+')',i==Math.min(2,page))).join('')
 
 $('#seasons').innerHTML=['旱季 · 11–4月','雨季 · 5–10月'].map((t,i)=>btn(t,'rain='+i+';draw()',rain==i)).join('')
-$('#locals').innerHTML=page===3?btn('‹ 出海地图','go(2)')+btn('直达浮桥','via=false;draw()',!via)+btn('途经天堂湾','via=true;draw()',via):page===2?btn('皮皮岛导览','go(3)'):''
+$('#locals').innerHTML=page===3?btn('‹ 出海地图','go(2)')+btn('直达浮桥','via=false;draw()',!via)+btn('途经天堂湾','via=true;draw()',via):page===2?btn('皮皮岛导览','go(3)'):btn('切换住宿区 · '+names[h]+' ⌄',"openCard('stay')")
 TripPrep.render($('#prep'),[
  ['pass','入境','抵泰前三天内，准备护照、航班号和首晚住宿地址，免费填写 TDAC。'],
  ['boat','出海',rain?'雨季出海先确认船班，海滩遇红旗请留在岸上。':'确认接送地点、登船码头和末班船时间。'],
@@ -197,7 +197,7 @@ mark([552,315],667,310,'拉萨达码头','',''+e,3)
 mark([463,371],517,365,'查龙码头','',c,3,124)
 mark([435,315],454,260,'查龙寺','','d6',0,98)
 mark([373,517],255,531,'神仙半岛','','d8')
-mark([773,383],781,422,'皮皮岛','进入导览 ›','phi')
+mark([773,383],781,422,'皮皮岛','大皮皮岛 · 小皮皮岛','phi',0,178)
 mark([533,436],655,483,'珊瑚岛','','d10',0,116)
 mark([442,484],474,537,'皇帝岛','','d9',0,122)
 lines+=GuideMap.route('M552 315Q665 340 773 383','boat','D01')+GuideMap.route('M463 371L533 436','boat','H01')+GuideMap.route('M463 371L442 484','boat','H02')
@@ -232,7 +232,7 @@ route('H04',[u,[96,144]],220,108,rain?3:1,'4号岛 ','H05','8号岛 ')
 
 route('D01',[v,[638,365],[741,388]],638,365,1,'客轮 ','E01','快艇 ')
 
-mark([741,388],750,435,'皮皮岛','进入导览 ›','phi',0,166)
+mark([741,388],750,435,'皮皮岛','大皮皮岛 · 小皮皮岛','phi',0,178)
 route('H01',[w,[516,399],[502,459]],516,399,1)
 route('H02',[w,[314,411],[359,493]],314,411,1)
 route('H03',[[502,459],[359,493]],430,476,1)
@@ -274,9 +274,12 @@ function picture(i){
 }
 function openCard(k){
 if(k==='stay'){
-$('#preview-title').textContent='从哪里出发';$('#info').innerHTML='<div class="choices">'+names.map((t,i)=>btn(t+'<small>'+feel[i]+'</small>','pick('+i+');this.closest(\'dialog\').close()',i===h)).join('')+'</div>'
+$('#preview-title').textContent='选择住宿区';$('#info').innerHTML='<div class="choices">'+names.map((t,i)=>btn(t+'<small>'+feel[i]+'</small>','pick('+i+');this.closest(\'dialog\').close()',i===h)).join('')+'</div>'
 $('dialog').showModal();$('dialog').scrollTop=0;return}
-if(k=='phi'){go(3);return}
+if(k==='phi')return SpotDetail.open($('dialog'),{
+ ...picture(14),title:'皮皮岛',description:'大皮皮岛的通塞是换船和补给点，想在海边休息可以去长滩。小皮皮岛的玛雅湾适合观景，天堂湾可乘船游览。',
+ travel:'从拉萨达码头乘船到通塞，再换长尾船前往小皮皮岛。',note:'核对船票是否包含公园费。玛雅湾开放时从洛萨玛湾浮桥上岸，沙滩禁止游泳。'
+})
 let t='',s='',u='',img='boat',photo=''
 if(R[k]){let [,x,y,f]=R[k];t=x+' → '+y;s=f+' · '+duration(k);img=k=='J05'?'pin':f.includes('车')?'hill':'boat';u=fare(k)}
 else if(k=='airport'){t='普吉国际机场';s='到'+names[h]+' · '+duration(air[h])+'<br>'+fare(air[h])+'<br>沿海巴士 Smart Bus 约 ¥20 / 人，途经芭东、卡伦和卡塔前往拉威';img='plane'}
@@ -286,7 +289,6 @@ else{
  if(i<6){
   card.note=feel[i]+' · 旱季每晚 ¥'+cost[i]
   card.travel='机场到这里'+duration(air[i])+' · 约 ¥'+fares[air[i]]+' / 车'
-  card.action={label:'住在'+names[i],run:()=>pick(i)}
  }
  if(i===11)card.note='2026 年 10 月 15 日至 2027 年 5 月 15 日，一日游样本约 ¥360–400，预订时核对公园票。'
  if(i===12)card.note='一日游样本约 ¥298，另有单程船票。'

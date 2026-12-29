@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css"><script src="../../assets/spot-detail.js"></script><title>伊犁旅行手册 · 互动地图</title><style>
+<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css?v=map2"><script src="../../assets/spot-detail.js?v=map2"></script><title>伊犁旅行手册 · 互动地图</title><style>
 *{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:14px 12px;color:#193e4a;background-color:#fffbef;background-image:linear-gradient(#ceb78521 1px,transparent 1px),linear-gradient(90deg,#ceb78521 1px,transparent 1px);background-size:24px 24px;font:15px system-ui,"PingFang SC",sans-serif}header,h2,nav,.bar,footer,aside div{display:flex;align-items:center}header{gap:10px;font:700 22px "Songti SC","Noto Serif CJK SC",serif;letter-spacing:2px}header img{width:39px}header small{margin-left:auto;font:12px system-ui;color:#995437;background:#fae7c9;padding:5px 9px;border-radius:8px;letter-spacing:1px}button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0;font-weight:650}nav{background:#eeede0;border-radius:28px;padding:4px;justify-content:space-around;margin:13px 0 16px}nav button{height:37px;flex:auto;border-radius:25px;font-size:clamp(13px,3.8vw,16px)}nav .on,aside button{background:#145c70;color:white;box-shadow:0 3px 6px #174c5920}.bar{justify-content:space-between;margin-bottom:12px}h2{margin:0;gap:7px;font:bold 19px "Noto Serif CJK SC",serif}h2 span{border-bottom:2px solid #e5914c;border-radius:8%}h2 svg{width:30px}.bar button{border:1px solid #9bb5ac;border-radius:24px;padding:7px 14px;font-size:14px;background:#fffffa}article{overflow:auto;border-radius:21px;border:3px solid white;box-shadow:0 3px 12px #5654331a}article svg{display:block;width:100%}article.zoom svg{width:175%}g[role]{cursor:pointer}g[role]:hover rect,g[role]:focus rect{stroke:#cb681e;stroke-width:2.5}footer{font-size:13px;gap:18px;margin:12px 4px}i{display:inline-block;width:23px;border-top:3px solid #227669;margin-right:6px;vertical-align:middle}footer span+span i{border-top:3px dashed #bb5622}aside{padding:16px;border:1px solid #d6d5bf;background:#fffef9;border-radius:20px}aside div{justify-content:space-between;gap:8px}aside button{font-size:13px;border-radius:22px;padding:9px 13px}strong{font-size:18px}p{line-height:1.7;margin:9px 0 0;font-size:14px;color:#405e61}#line{color:#12685e;font-weight:650}summary{cursor:pointer;font-weight:650}details{border-top:1px dashed #c0c9bc;margin-top:16px;padding-top:14px}main{display:grid;gap:4px}#tip{font-size:12px;color:#65726d;margin:11px 2px}@media(min-width:760px){
 body{max-width:1240px;padding:18px 3vw}header{font-size:24px}nav{margin:12px 0}main{display:block}aside{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:14px 22px}aside div{grid-row:1/3;grid-column:2;gap:20px}details{grid-column:1/-1;margin-top:9px;padding-top:9px}p{margin:2px 0}footer{margin:10px 4px}article.zoom{max-height:75vh}article.zoom svg{width:145%}}
 footer{flex-wrap:wrap;gap:6px 13px}footer small{font-size:12px;color:#415953;margin-left:auto}.stubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px;margin-top:22px}
@@ -203,17 +203,14 @@ if(!page)renderTransport(traffic,'伊犁',season)
 tickets.innerHTML=title('门票预约','ticket')+'<div class="booking">'+groups[page].map(([n,i,...ts])=>'<article><h4>'+glyph[i]+n+'</h4>'+ts.map(t=>'<div class="booking-row"><button onclick="choose(\''+t+'\')">'+spots[t][0]+'</button><strong>'+fare(t)+'</strong><small>'+ticketNote(t)+'</small></div>').join('')+'</article>').join('')+'</div>'
 }
 function choose(t){
-if(page===0){
- const area={'赛里木湖':1,'昭苏':2,'特克斯':2,'巩留':3,'那拉提':3,'唐布拉':4}[t]
- if(area){show(area);return}
-}
 sel=t
  for(const node of art.querySelectorAll('[data-place][role=button]:not([data-focus])')){
   node.dataset.active=String(node.getAttribute('aria-label')===(titles[page][t]||t))
  }
  const el=$('dialog'),d=spots[t]
+ if(page===0&&t==='那拉提')return SpotDetail.open(el,{title:'那拉提镇',travel:'从新源出发，'+routes['新源']+'从乔尔玛出发，'+routes['乔尔玛']})
 $('dialog h3 span').textContent=d?d[0]:t
-let body='<p>'+routes[t]+'</p>'
+let body='<p>'+(routes[t]||'')+'</p>'
 if(d){
  const [name,id,duration,price,guide]=d
  const note=({'喀拉峻':'特克斯到草原东侧停车场约 58 分钟，去布拉克门票站约 41 分钟。','那拉提':page===4?routes['乔尔玛']:routes['新源'],'唐布拉':'伊宁经尼勒克、蜜蜂小镇到营地，车程约 3 小时 57 分。','喀赞其':'伊宁市区驾车到伊犁老城约 16 分钟。'})[t]

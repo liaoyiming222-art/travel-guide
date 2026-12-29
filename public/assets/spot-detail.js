@@ -12,7 +12,7 @@ const SpotDetail=(()=>{
   i.alt='';i.src=new URL(name+'.svg',base);i.width=i.height=23
   return i
  }
- function open(dialog,{title,photo,backup,focusY,credit,sourceLink,illustration,duration,price,description,booking,note,travel,journeys=[],action}){
+ function open(dialog,{title,photo,backup,focusY,credit,sourceLink,illustration,duration,price,description,booking,note,travel,journeys=[]}){
   const head=dialog.querySelector('.preview-heading').firstElementChild
   const body=dialog.lastElementChild
   head.textContent=title
@@ -60,11 +60,6 @@ const SpotDetail=(()=>{
   if(journeys.length){
    const routes=el('div','sd-routes'),heading=el('div','sd-subhead')
    heading.append(icon('route'),'交通');routes.append(heading,...journeys);panel.append(routes)
-  }
-  if(action){
-   const button=el('button','sd-action',action.label)
-   button.type='button';button.onclick=()=>{dialog.close();action.run()}
-   panel.append(button)
   }
   body.replaceChildren(panel)
   if(!dialog.open){

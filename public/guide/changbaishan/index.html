@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css"><script src="../../assets/spot-detail.js"></script><title>长白山四季旅行手册 · 西坡与北坡旅行手册</title>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css?v=map2"><script src="../../assets/spot-detail.js?v=map2"></script><title>长白山四季旅行手册 · 西坡与北坡旅行手册</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#112f43;--dim:#516977;--blue:#0d5fac;--high:#07569d;--teal:#116b64;--ice:#eaf3ff;--line:#d7e3e9;--bg:#edf3f5;--hot:#a2451e;--route:#ec601e}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
@@ -1360,7 +1360,7 @@ function terrain(section){
  if(d)stamp(x,y+53,d,teal,id)
  }
  function edge(a,b,c=road,dash=false,via=''){edges.push([a,b,c,dash,via])}
- function lodge(i,x,y){card('h'+i,x,y,names[i],o?'住宿区':'¥'+rooms[i].replace(/[ 起+]/g,''),'lodge:'+i,-1,'',!o&&base===i?'picked':'stay')}
+ function lodge(i,x,y){card('h'+i,x,y,names[i],o?(last[sideOf(i)]===i?'已选 · '+sideName(sideOf(i)):'住宿区'):'¥'+rooms[i].replace(/[ 起+]/g,''),'lodge:'+i,-1,'',(o?last[sideOf(i)]:base)===i?'picked':'stay')}
  const home='h'+base
  const spots=places4(n)
  function spot(i,x,y){
@@ -1377,8 +1377,8 @@ function terrain(section){
  card('s'+i,x,y,spots[i].name,!i&&!open?'停运':spots[i].time,i===12?'ridge4':'detail:'+i,z,d,'',!active)
  }
  function hubs(x,y,u,v){
- card('rail',x,y,n?'长白山站':'长白山西站','高铁','',-1,['3','16–18','30–35','5.9','9','35–37'][base]+' km · '+[10,30,50,15,18,50][base]+' 分')
- card('air',u,v,'长白山机场','航班','',-1,[22,18,28,80,80,100][base]+' km · '+[30,20,35,95,95,120][base]+' 分')
+ card('rail',x,y,n?'长白山站':'长白山西站','高铁',n?'hubInfo:0':'hubInfo:1',-1,['3','16–18','30–35','5.9','9','35–37'][base]+' km · '+[10,30,50,15,18,50][base]+' 分')
+ card('air',u,v,'长白山机场','航班','hubInfo:2',-1,[22,18,28,80,80,100][base]+' km · '+[30,20,35,95,95,120][base]+' 分')
  edge('rail',home);edge('air',home)
  }
  if(n){
@@ -1420,17 +1420,17 @@ function terrain(section){
  }
  notes+=label(483,116,'松江河镇区')+label(1344,621,'长白山西景区')
  }else{
- card('east',1010,90,'长白山站','高铁','region:2')
- card('west',151,375,'长白山西站','高铁','region:1')
+ card('east',1010,90,'长白山站','高铁','hubInfo:0')
+ card('west',151,375,'长白山西站','高铁','hubInfo:1')
  lodge(0,275,500);lodge(1,194,665);lodge(2,309,1004);lodge(3,997,247);lodge(4,1195,401);lodge(5,1305,568)
  card('snow',1386,156,'仙峰雪岭','二道白河镇出发','ridge4',19,'62 km · 70 分')
- card('air',455,770,'长白山机场','航班')
- card('wn',637,808,'西山门','进入西坡','region:1')
- card('hn',1085,570,'北山门','进入北坡','region:2')
- card('pool',971,393,northGate,'北坡检票','region:2')
- card('wx',491,539,'池西集散中心','西坡检票','region:1')
- card('bx',614,675,'白溪集散中心','西坡检票','region:1')
- card('peak',857,950,'天池','两坡观景', '',0)
+ card('air',455,770,'长白山机场','航班','hubInfo:2')
+ card('wn',637,808,'西山门','进入西坡','hubInfo:3')
+ card('hn',1085,570,'北山门','进入北坡','hubInfo:4')
+ card('pool',971,393,northGate,'北坡检票','hubInfo:5')
+ card('wx',491,539,'池西集散中心','西坡检票','hubInfo:6')
+ card('bx',614,675,'白溪集散中心','西坡检票','hubInfo:7')
+ card('peak',857,950,'天池','两坡观景','summit',0)
  edge('west','east','rail',false,'C383 85 633 71 ')
  stamp(580,174,'高铁 64 km · 约 19 分 · 二等座 ¥51',navy)
  edge('h0','h3',teal,false,'Q502 271 ');stamp(636,356,'跨坡公路 · 约 2 小时')
@@ -1534,9 +1534,23 @@ function intercept(k,i,n){
  fitMap();a.scrollLeft=m*a.scrollWidth-a.clientWidth/2;a.scrollTop=v*a.scrollHeight-a.clientHeight/2;return true}
  case 'region':region(i);return true
  case 'go':s.go=i;travelN();return true
- case 'lodge':last[+(i>2)]=i;if(!page){region(i>2?2:1);jumpTo($('workspace'));return true}break
+ case 'lodge':last[sideOf(i)]=i;break
+ case 'summit':SpotDetail.open(dialog,{title:'天池',photo:asset.pics[0],description:'西坡和北坡均可到主峰观景。两坡的进山入口和换乘方式不同。',travel:'北坡从主峰换乘中心乘倒站车，西坡经粉雪谷前往观景台。',note:'主峰开放受天气影响，出发前确认当日通行情况。'});return true
+ case 'hubInfo':{
+  const [title,travel]=[
+   ['长白山站','北坡方向经二道白河镇前往池北集散中心。跨坡可乘高铁到长白山西站。'],
+   ['长白山西站','西坡方向经松江河镇前往池西或白溪集散中心。跨坡可乘高铁到长白山站。'],
+   ['长白山机场','前往西坡可经万达度假区或松江河镇，前往北坡可经二道白河镇。'],
+   ['西山门','从池西或白溪集散中心乘班线抵达，换乘景区环保车。'],
+   ['北山门','在池北集散中心检票后乘班线到达，换乘景区环保车。'],
+   [northGate,'按预约时段检票，乘班线前往北山门。'],
+   ['池西集散中心','西坡检票上车点，乘班线到西山门换乘环保车。'],
+   ['白溪集散中心','西坡检票上车点，乘班线到西山门换乘环保车。']
+  ][i]
+  SpotDetail.open(dialog,{title,travel:page?'到'+names[base]+'约 '+(i===2?[30,20,35,95,95,120]:[10,30,50,15,18,50])[base]+' 分钟。'+travel:travel});return true
+ }
  case 'closed4':{let m=page===2?north:s;m.mode=m.mode===2?0:2;break}
- case 'gatepick':s.entry=i;break
+ case 'gatepick':s.entry=i;paint();SpotDetail.open(dialog,{title:westGate[i],travel:short[base]+'出发，到这里'+ds(wdist(base))+'。'+(i===2?'检票后换乘景区环保车。':'按预约时段检票，乘班线到西山门换景区环保车。')});return true
  case 'gate4':show(westGate[s.entry],'<p>'+(s.entry===2?'在西山门检票后乘环保车。':'按预约时段检票，乘班线到西山门换环保车。')+'</p>');return true
  case 'layer4':layer=i;break
  case 'detail':page===2?npoint(i):point(i);$('dbody').querySelectorAll('button:not([data-do="poi:8"])').forEach(b=>b.remove());return true

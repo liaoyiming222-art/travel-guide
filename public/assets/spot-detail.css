@@ -32,7 +32,6 @@ dialog.spot-sheet[open] .sd-content p.sd-description,.sd-content .sd-copy{font:i
 .sd-content .sd-row:first-child,.sd-content .sd-routes:first-child{padding-top:0;border:none}
 dialog.spot-sheet #detail .sd-content p.journey{border:0;margin:7px 0 0;padding:0 0 0 31px;line-height:1.6;font-size:14px}
 dialog.spot-sheet #detail .sd-content p.journey b{color:var(--ink);font-size:14px}
-dialog.spot-sheet[open] .sd-content button.sd-action{align-self:flex-start;cursor:pointer;background:#11695e;color:white;padding:10px 17px;border:none;border-radius:24px;min-height:44px;float:none;margin:0;font:600 15px/1.4 system-ui}
 @media(max-width:360px){
  dialog.spot-sheet[open] .preview-heading{padding:7px 13px 6px;font-size:18px}
  dialog.spot-sheet[open] .sd-content{padding:0 13px 16px;gap:11px}
@@ -41,5 +40,4 @@ dialog.spot-sheet #info .sd-content figure.sd-figure{margin:0}
 dialog.spot-sheet #info figure.sd-figure img.sd-photo{object-fit:cover;object-position:50% 40%}
 dialog.spot-sheet #info figure.sd-figure .sd-credit{font-size:12px;color:#506c70}
 dialog.spot-sheet #detail .sd-content p.sd-description{margin:0;line-height:1.68}
-dialog.spot-sheet #detail .sd-content button.sd-action{margin:0}
 .sd-content .sd-copy,.sd-content .sd-value{text-wrap:pretty}
