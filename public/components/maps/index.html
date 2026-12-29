@@ -1,12 +1,78 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css?v=stay1"><script src="../../assets/spot-detail.js?v=stay1"></script><title>小箱出发 · 互动地图资产</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;background:#faf6ea;color:#183e49;font:16px/1.65 system-ui;max-width:980px;padding:24px 14px 50px}a{color:#146257;text-underline-offset:4px}nav,header{display:flex;flex-wrap:wrap;gap:14px;align-items:center}header{justify-content:space-between}h1{font-size:28px;margin:24px 0 0}h2{font-size:20px;margin:24px 0 10px}small,p{color:#456169}section{background:#fffdf5;border:1px solid #cad6c8;border-radius:20px;padding:14px}button{border:0;background:#e8eee7;color:#124a51;padding:9px 14px;border-radius:18px;font:inherit;cursor:pointer}button[aria-pressed=true]{color:white;background:#125d54}svg{display:block;max-width:100%;margin:auto}#scene{border-radius:14px;margin-top:12px;background:#e6efd8}#scene svg{width:min(100%,480px)}.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,194px),1fr))}.item{background:#fffef9;text-align:center;border:1px solid #e1ded0;border-radius:14px;padding:12px 4px}.item a{font-size:14px}g[data-point]{cursor:pointer}#readout{display:block;text-align:center;margin-top:6px}nav a{font-size:14px}
-</style>
+#live nav{gap:6px;margin-top:10px}#live button[aria-pressed=true]{background:#175e54;color:white}#live a{overflow-wrap:anywhere}</style>
 <header><a href="../../">小箱出发</a><nav><a href="../../assets/map-visual.js" download>组件 JS ↓</a><a href="https://github.com/liaoyiming222-art/travel-guide/blob/main/docs/maps.md">使用说明</a><a href="../prep/">行前准备资产库 ↗</a><a href="../details/">景点详情弹窗 ↗</a></nav></header>
 <h1>互动地图资产</h1><p>点击地点查看详情，点击时长高亮路段。点击住宿先查看详情，设为住宿区后更新路线，分区和导览通过上方导航切换。</p>
 <section><nav id="controls"><button aria-pressed="true">春</button><button>夏</button><button>秋</button><button>冬</button><button id="state" aria-pressed="false">模拟封路</button></nav>
 <div id="scene"></div><output id="readout">布局示例 · 时长仅用于排版</output></section>
 <dialog id="map-preview" class="preview-sheet"><section class="preview-heading"><h2></h2><button class="pen-close" aria-label="关闭详情" onclick="this.closest('dialog').close()"></button></section><div></div></dialog><h2>地点与时长</h2><a href="../details/#stay-phuket">住宿详情与选择示例 ↗</a><div id="cards" class="grid"></div>
+<section id="live">
+<h2>六地实景交互</h2>
+<nav aria-label="组件目录"><a href="../details/">详情与住宿</a><a href="../tickets/">门票</a><a href="../prep/">行前准备</a><a href="../transport/">交通</a><a href="../postcards/">明信片</a></nav>
+<p>在下方正式攻略内切区、切季或放大。点景点查看详情，关闭后再比较住宿路线。大画幅可在框内横移。</p>
+<nav id="places" aria-label="目的地"></nav>
+<nav id="sizes" aria-label="预览尺寸"><button>适应容器</button><button>393 × 852</button><button>1470 × 956</button><button>320 × 740</button></nav>
+<p id="guideTip"></p>
+<nav id="localTours" aria-label="局部导览快捷入口"></nav>
+<p><a id="visit">打开完整攻略</a> · <a id="source">查看生产源码</a></p>
+<div style="overflow:auto;border:1px solid #91aaa6;border-radius:12px"><iframe title="攻略交互预览" style="display:block;border:0;background:white" width="100%" height="700"></iframe></div>
+<p role="status" id="feedback"></p>
+</section>
+<script>
+(()=>{
+ const find=id=>document.getElementById(id), frame=document.querySelector('#live iframe')
+ const data={
+  yili:['伊犁','切换四个分区，比较冬夏道路状态。'],
+  changbaishan:['长白山','分别在西坡和北坡确认住处，再切回检查两坡选择。'],
+  sanya:['三亚','在亚龙湾试选博后村。下方快捷入口会先切到所属海湾，再打开导览。',['西线','西岛'],['西线','南山'],['亚龙湾','森林公园'],['海棠湾','蜈支洲岛']],
+  huangshan:['黄山','在总览点击黄山风景区看详情，顶部进入登山图，放大后点光明顶。'],
+  phuket:['普吉岛','在本岛选住处，去出海地图换住。进入皮皮岛后比较直达浮桥和途经天堂湾。',['出海跳岛','皮皮岛']],
+  altay:['阿勒泰','进入禾木，比较新村和老村。住宿仅提供信息，不改变路线。']
+ }
+ function select(row,current){
+  for(const b of row.children)b.setAttribute('aria-pressed',b===current)
+ }
+ for(const b of find('sizes').children)b.onclick=()=>{
+  select(b.parentNode,b)
+  const [w,h]=b.innerText.split(' × ')
+  frame.width=h?w:'100%';frame.height=h||700
+ }
+ find('sizes').firstElementChild.click()
+ for(const [id,[name,hint,...tours]] of Object.entries(data)){
+  const b=document.createElement('button')
+  b.textContent=name
+  find('places').append(b)
+  b.onclick=()=>{
+   select(b.parentNode,b)
+   const url='../../guide/'+id+'/'
+   find('visit').href=url
+   find('source').href='https://github.com/liaoyiming222-art/travel-guide/blob/main/public/guide/'+id+'/index.html'
+   find('guideTip').textContent=hint
+   find('feedback').textContent=''
+   const row=find('localTours')
+   row.replaceChildren()
+   frame.onload=()=>{
+    if(frame.contentWindow.location.pathname!==new URL(url,location.href).pathname)return
+    row.replaceChildren()
+    for(const [area,title] of tours){
+     const link=document.createElement('button')
+     link.textContent=title+'导览'
+     link.onclick=()=>{
+      const click=label=>[...frame.contentDocument.querySelectorAll('button')].find(el=>el.offsetWidth&&el.innerText.startsWith(label))?.click()
+      click(area)
+      click(link.textContent)
+      find('feedback').textContent=frame.contentDocument.body.innerText.includes(id==='sanya'?'区域地图':'出海地图')?'已打开'+link.textContent:'请从完整攻略进入导览'
+     }
+     row.append(link)
+    }
+   }
+   frame.src=url
+  }
+ }
+ find('places').children[2].click()
+})()
+</script>
 <h2>景点卡片</h2><div class="grid" id="spots"></div>
 <p>常规景点用左侧圆底图标，副标题显示游玩时长或导览提示。核心地标上方有足够空间时用顶部插画。路线时间单独放在路段上。</p>
 <h2>交通线型与状态</h2><div id="lines" class="grid"></div>
