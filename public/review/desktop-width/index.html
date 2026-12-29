@@ -72,6 +72,7 @@ function pane(){
   const doc=frame.contentDocument
   if(!frame.hasAttribute("src"))return
   if(!doc||!doc.location.pathname.endsWith('/guide/'+dest+'/')){item.caption.textContent='请重新选择目的地';return}
+  doc.getElementById('guide-width')?.remove()
   item.style=doc.createElement('style');doc.head.append(item.style)
   doc.addEventListener('click',e=>{
    if(e.target.closest('a[href]')?.href===new URL('../../',location.href).href||e.target.closest('a[href]')?.href===new URL('../../index.html',location.href).href){

@@ -32,6 +32,7 @@
   min-width:0;
 }
 .booking.booking > article {
+  overflow:visible; /* Ticket notches extend over the border. */
   position:relative;
   border:1px solid var(--ticket-edge);
   border-radius:13px;
