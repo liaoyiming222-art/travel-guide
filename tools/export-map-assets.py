@@ -20,7 +20,17 @@ with sync_playwright() as pw:
       out.setAttribute('font-family','system-ui,sans-serif')
       return [el.querySelector('a').href.split('/').pop(),out.outerHTML]
     })""")
-    assert len(items)==16
+    assert len(items)==19
+    import re
+    card=page.evaluate("""()=>GuideMap.spot({name:'黄山风景区',subtitle:'登山图 ›',x:587,y:311,w:220,h:72,font:24,small:19,scene:1})""")
+    for season in ('spring','summer','autumn','winter'):
+        f=root/'guide/huangshan/overview'/(season+'.svg')
+        svg,count=re.subn(r'<!-- spot:start -->.*?<!-- spot:end -->','<!-- spot:start --><g data-place="spot">'+card+'</g><!-- spot:end -->',f.read_text(),flags=re.S)
+        assert count==1,f
+        if '--check' in sys.argv:
+            assert svg==f.read_text(),f
+        else:
+            f.write_text(svg)
     for name,svg in items:
         import re,base64
         def embed(m):
@@ -33,3 +43,4 @@ with sync_playwright() as pw:
         else:
             f.write_text(svg)
     browser.close()
+

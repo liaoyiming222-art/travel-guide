@@ -61,7 +61,7 @@ footer i.stay{background:#ffdf99;border:1px solid #c4892b;width:19px;height:13px
 <footer id="key"></footer><div id="more"><section id="flight"></section><section id="newtickets" hidden></section></div>
 <section id="prep"><h3>行前准备</h3><p>抵泰前三天内，准备护照、航班号和首晚住宿地址，免费填写 TDAC。</p><p id="weather"></p><p>带好泳衣、防晒用品、防水袋和少量泰铢现金。</p></section>
 </main><dialog class="preview-sheet" aria-labelledby="preview-title"><section class="preview-heading" tabindex="-1" autofocus><h2 id="preview-title"></h2><button class="pen-close" aria-label="关闭详情" onclick="this.closest('dialog').close()"></button></section><div id="info"></div></dialog><link rel="stylesheet" href="../../assets/tickets/cards.css">
-<script src="../../assets/map-visual.js?v=3"></script><script src="../../assets/transport-card.js"></script>
+<script src="../../assets/map-visual.js?v=spots1"></script><script src="../../assets/transport-card.js"></script>
 <script>
 // Fare sources 2026-12-27
 // https://www.trip.com/flights/airport-pvg-city-hkt/
@@ -110,6 +110,9 @@ function card(x,y,t,s='',a='',kind=0,w=146){
 const hub=kind===3,main=a==='phi'||a==='d11'
 const [f,b,c]=main?['#115e58','#fffdf6','white']:[['#fffef5','#588478','#153e4c'],['#fff0c9','#cfa256','#77491c'],['#ffd276','#aa641a','#643812'],['#e4f6ff','#2e6689','#144c6b']][kind]
 let ht=s?54:hub?38:34
+if(!hub&&kind!==1&&kind!==2&&!/浮桥|码头|游客中心/.test(t)){
+ return '<g data-place="spot" data="'+a+'" tabindex="0" role="button" aria-label="'+t+'">'+GuideMap.spot({x,y,name:t,subtitle:s,w,h:ht,font:17,small:14,size:s?32:22,coast:true})+'</g>'
+}
 if(hub)w=Math.max(w,t.length*17+53)
 let badge=hub?glyph[a==='airport'?'plane':'ferry'].replace('<svg ','<svg x="'+(x-w/2+8)+'" y="'+(y-14)+'" width="29" height="28" '):''
 return '<g data-place="'+(hub?(a==='airport'?'air':'pier'):kind===2?'picked':kind===1?'stay':/浮桥|码头|游客中心/.test(t)?'service':'spot')+'" data="'+a+'" tabindex="0" role="button" aria-label="'+t+'"><rect x="'+(x-w/2)+'" y="'+(y-ht/2)+'" width="'+w+'" height="'+ht+'" rx="10" fill="'+f+'" stroke="'+b+'" stroke-width="2"/>'+badge+txt(x+(hub?15:0),y+(s?-4:6),t,17,c)+(s?txt(x+(hub?15:0),y+17,s,14,c,500):'')+'</g>'

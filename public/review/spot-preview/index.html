@@ -73,7 +73,7 @@ function paint(){
 }
 function show(i){
  sea=!!i;history.replaceState(null,'',sea?'#sanya':'#yili');press(dest,i);obs?.disconnect();undo=[]
- frame.src=sea?'../../guide/sanya/#dadonghai':'../../guide/yili/'
+ frame.src=sea?'sanya.html#dadonghai':'yili.html'
 }
 frame.onload=()=>{
  obs?.disconnect();undo=[]

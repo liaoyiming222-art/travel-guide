@@ -27,7 +27,7 @@
 
 ```html
 <svg id="tour" viewBox="0 0 340 170" style="width:100%"></svg>
-<script src="../../assets/map-visual.js?v=2"></script>
+<script src="../../assets/map-visual.js?v=spots1"></script>
 <script>
 const leg = GuideMap.leg({
   id:'airport-transfer', mode:'road', d:'M70 40 L270 130',
@@ -41,6 +41,21 @@ document.querySelector('#tour').innerHTML = leg.line + from + to + leg.tag
 
 示例时长用于排版。多段地图依次绘制全部线路、地点和时长。时长自带点击及键盘高亮。地点传入 id 后，用 data-point 绑定点击及键盘详情。图标路径 icon 和路线 d 使用项目内的可信数据。独立 SVG 适合静态排版，修改公共实现后运行 python tools/export-map-assets.py 重新导出，依赖 Playwright 和 Chromium。
 
+## 景点卡片
+
+用 GuideMap.spot 生成景点组内的图形，外层 g 保留 data-place="spot"、点位标识、选中状态和点击及键盘事件。坐标以卡片中心为准。地图资产页可下载三种独立 SVG。
+
+```js
+GuideMap.spot({name:'鹿回头',coast:true})
+GuideMap.spot({name:'大东海',subtitle:'1–2 小时',coast:true})
+GuideMap.spot({name:'赛里木湖',top:true,size:59})
+```
+
+左侧图标使用暖米白圆底。subtitle 可以是游玩时长、导览入口或开放提示，路段时长另画。top 仅用于上方留有空间的单行地标，预留插画宽度的 50/76 作为额外高度。拥挤处用圆底款。w 是最小宽度，实际宽度随文字增长。artwork 仅传项目内可信 SVG。保留当地专用图标时需按卡片坐标定位。
+
+黄山总览将组件直接写入四季 SVG。更新后执行导出脚本，同步三个组件示例和四季总览，登山原图保持原样。
+
 ## 发布前核验
 
 在 320、390、1280 像素宽度逐个切换分区与季节。先看全图能否分清景点、住宿、交通和换乘，再放大检查长地名与时间框。逐个点击时长，只突出对应路段。验证景点弹窗、季节图片、图例与实际路线、总站往返。运行 python tools/export-map-assets.py --check 校验导出文件。
+

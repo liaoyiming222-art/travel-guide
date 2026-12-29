@@ -7,14 +7,18 @@
 <section><nav id="controls"><button aria-pressed="true">春</button><button>夏</button><button>秋</button><button>冬</button><button id="state" aria-pressed="false">模拟封路</button></nav>
 <div id="scene"></div><output id="readout">布局示例 · 时长仅用于排版</output></section>
 <h2>地点与时长</h2><div id="cards" class="grid"></div>
+<h2>景点卡片</h2><div class="grid" id="spots"></div>
+<p>常规景点用左侧圆底图标，副标题显示游玩时长或导览提示。核心地标上方有足够空间时用顶部插画。路线时间单独放在路段上。</p>
 <h2>交通线型与状态</h2><div id="lines" class="grid"></div>
 <h2>预览卡片 · 关闭按钮</h2>
 <section><nav><img width="36" height="36" src="../../assets/close-pen.svg" alt="手绘笔 A 款"><button type="button" onclick="document.getElementById('pen-demo').showModal()">打开示例</button><a href="../../assets/close-pen.svg" download>手绘笔 SVG ↓</a><a href="../../assets/preview-close.css" download>公共样式 CSS ↓</a></nav>
 <p>放在标题右侧，图标 36 × 36，点击区域 44 × 44。透明背景，正文滚动时保留标题栏。</p>
 <dialog id="pen-demo" class="preview-sheet" aria-labelledby="pen-title" style="border:1.5px solid #496575;border-radius:19px;color:inherit;width:min(390px,92vw)"><section class="preview-heading" tabindex="-1" autofocus style="border:0;box-shadow:none;margin:0"><h2 id="pen-title">唐布拉百里画廊</h2><button class="pen-close" aria-label="关闭详情" onclick="this.closest('dialog').close()"></button></section><div>沿喀什河谷看草甸、云杉和牧场。</div></dialog></section>
 <h2>枢纽图标</h2><nav><a download href="../../assets/maps/plane.svg">飞机 SVG ↓</a><a download href="../../assets/maps/train.svg">列车 SVG ↓</a><a download href="../../assets/maps/ferry.svg">轮船 SVG ↓</a></nav>
-<script src="../../assets/map-visual.js?v=2"></script>
+<script src="../../assets/map-visual.js?v=spots1"></script>
 <script>
+document.getElementById('spots').innerHTML=[['inline','A · 单行',{name:'鹿回头',coast:true}],['double','A · 双行',{name:'大东海',subtitle:'1–2 小时',coast:true}],['top','B · 顶部插画',{name:'赛里木湖',top:true,size:59}]].map(([id,title,props])=>'<div class="item"><svg viewBox="0 0 188 100" xmlns="http://www.w3.org/2000/svg"><g data-place="spot">'+GuideMap.spot({...props,x:94,y:props.top?67:56})+'</g></svg><a download href="../../assets/maps/spot-'+id+'.svg">'+title+' SVG ↓</a></div>').join('')
+
 const $=id=>document.getElementById(id)
 const tags=[['spot','湖畔栈道','../../assets/postcards/river-bend.svg'],['city','阿勒泰市'],['air','雪都机场'],['rail','阿勒泰站'],['pier','游船码头'],['stay','老村住宿区'],['service','游客中心'],['time','约25分']]
 const types=['景点','城市及区域','航空','铁路','水运','住宿区域','中转设施','路线时长']

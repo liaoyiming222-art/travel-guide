@@ -31,7 +31,7 @@ dialog{color:inherit;width:min(390px,92vw);max-height:86dvh;padding:16px}dialog:
 <section id="prep" class="card"></section><section id="traffic" class="card"></section><section id="tickets" class="card"></section></main>
 <dialog><form method="dialog"><h3 class="preview-heading" tabindex="-1" autofocus><span></span><button class="pen-close" aria-label="关闭详情"></button></h3></form><div id="detail"></div></dialog>
 <link rel="stylesheet" href="../../assets/tickets/cards.css">
-<script src="../../assets/map-visual.js?v=3"></script><script src="../../assets/transport-card.js"></script>
+<script src="../../assets/map-visual.js?v=spots1"></script><script src="../../assets/transport-card.js"></script>
 <script>
 const sketch=(v,body)=>'<svg aria-hidden="true" viewBox="0 0 '+v+'" fill="none" stroke="#244759" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+body+'</svg>'
 const swash=sketch('140 12','<path d="M3 8Q52 1 136 5M36 10Q61 7 108 8" stroke="#e59452" stroke-width="3"/>')
@@ -149,7 +149,7 @@ const wide=desktop.matches,X=wide?2.2:1,W=400*X
 let [initial,pts,roads,tags]=maps[page],seed=58,r=()=> (seed=seed*16807%2147483647)/2147483647
 let s='<svg viewBox="0 0 '+W+' 480" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round"><defs><linearGradient id="land" x2="0" y2="1"><stop stop-color="#aed9ca"/><stop offset=".42" stop-color="#e4efbb"/><stop offset=".72" stop-color="#f6eabc"/><stop offset="1" stop-color="#acd6b9"/></linearGradient><g id="mt"><path fill="#72a9a0" d="M-42 1L-21-17L-16-16L-4-36L1-38L15-17L20-18L40 0Z"/><path fill="#48838d" d="M1-38L15-17L20-18L40 0L8-1L-5-10L4-22Z"/><path fill="#fffff4" d="M-16-16L-4-36L1-38L15-17L5-22L1-17L-5-24L-9-20Z"/></g></defs><path fill="url(#land)" d="M0 0H'+W+'V480H0Z"/>'
 s=landscape(s,r,X,W)
-if(page<2)s+='<g transform="translate('+((page?102:76)*X+(page?' 76':' 50'))+') rotate(-14)"><path d="M-43-6Q-32-30 4-21T44-2Q51 15 15 18T-43-6" fill="'+(season===3?'#a6ddee':'#56c3d4')+'" stroke="#fdf4cb" stroke-width="4"/><path stroke="white" stroke-width="2" d="M-26-7h11M12 4h16M-5 8h5"/></g>'
+
 s+='<g fill="#235662" transform="translate(24 28)"><text font-size="12" font-weight="700">N</text><path d="M0 5L7 25L0 20L-7 25Z"/></g>'
 s+='<g transform="scale('+X+' 1)">'
 const legs=[['bo bo bo lake D07 D07 D07 gl gl C05 C05 tek tz','zhao du du'],['bo bo A02 A03 A04 A05 A06'],['tek tz xt B01 qt qt','zhao zhao'],['gl C02 C03 C04 qx C01 C01'],['nl D02 D03 D04 jo jo','D05 du']][page]
@@ -180,9 +180,9 @@ let val=season&&[0,3].includes(current())?(current()===3?'冬季封闭':'春季�
 s+='<g data-place="time" data-focus="'+k+'" role="button" tabindex="0" transform="translate('+bx+' '+y+')"><rect x="'+(-width/2)+'" y="-12" rx="7" width="'+width+'" height="24" fill="'+(season?roadColor():'#106456')+'" stroke="#fffdf5" stroke-width="1.6"/><text fill="white" y="4.4" font-size="12.4" font-weight="600">'+val+'</text></g>'
 }
 
-for(let [x,y,t,ic] of pts){x*=X;let label=titles[page][t]||t,hub=t.endsWith('机场')||t==='伊宁站',w=label.length*15+(hub?35:22),active=sel==t;const kind=label.endsWith('停车场')?'service':['伊宁','博乐','特克斯','昭苏','巩留','新源','独山子','尼勒克','那拉提镇','乔尔玛'].includes(t)?'city':'spot';
+for(let [x,y,t,ic] of pts){x*=X;let label=titles[page][t]||t,hub=t.endsWith('机场')||t==='伊宁站',w=label.length*15+(hub?35:22),active=sel==t;const kind=label.endsWith('停车场')?'service':['伊宁','博乐','特克斯','昭苏','巩留','新源','独山子','尼勒克','那拉提镇','乔尔玛'] .includes(t)||label==='那拉提镇'?'city':'spot';
 if(hub){s+='<g data-place="'+(t==='伊宁站'?'rail':'air')+'" data-active="'+active+'" role="button" tabindex="0" aria-label="'+t+'" transform="translate('+x+' '+y+')" onclick="choose(\''+t+'\')" onkeydown="if(event.key===\'Enter\')this.onclick()"><rect x="'+(-w/2)+'" y="-15" width="'+w+'" height="30" rx="9" fill="#edf9ff" stroke="#397999" stroke-width="1.6"/>'+glyph[t==='伊宁站'?'train':'plane'].replace('<svg ','<svg x="'+(-w/2+3)+'" y="-11" width="23" height="22" ')+'<text x="11" y="5" fill="#1d5773" font-weight="700" font-size="14">'+t+'</text></g>';continue}
-s+='<g data-place="'+kind+'" data-active="'+active+'" role="button" tabindex="0" aria-label="'+label+'" transform="translate('+x+' '+y+')" onclick="choose(\''+t+'\')" onkeydown="if(event.key===\'Enter\')this.onclick()">'+(ic&&kind==='spot'?'<g transform="translate(0 -16)" stroke="#284f56" stroke-width="1.45">'+icons[ic]+'</g>':'')+'<rect x="'+(-w/2)+'" y="-17" width="'+w+'" height="34" rx="11" fill="'+(active?'#115a66':'#fffef5')+'" stroke="'+(active?'#fff':'#689991')+'" stroke-width="1.6"/><text y="5.5" font-size="15" font-weight="700" fill="'+(active?'white':'#193f4c')+'">'+label+'</text></g>'}
+s+='<g data-place="'+kind+'" data-active="'+active+'" role="button" tabindex="0" aria-label="'+label+'" transform="translate('+x+' '+y+')" onclick="choose(\''+t+'\')" onkeydown="if(event.key===\'Enter\')this.onclick()">'+(kind==='spot'?GuideMap.spot({name:label,w,h:34,font:15,top:/^(赛里木湖|唐布拉|琼库什台|夏塔|库尔德宁|吐尔根杏花大峡谷)$/.test(label),size:label==='赛里木湖'?59:undefined}):'<rect x="'+(-w/2)+'" y="-17" width="'+w+'" height="34" rx="11" fill="'+(active?'#115a66':'#fffef5')+'" stroke="'+(active?'#fff':'#689991')+'" stroke-width="1.6"/><text y="5.5" font-size="15" font-weight="700" fill="'+(active?'white':'#193f4c')+'">'+label+'</text>')+'</g>'}
 art.innerHTML=s+'</svg>'
 }
 
