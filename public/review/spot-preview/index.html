@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>伊犁与三亚 · 景点卡片预演</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173f46;background:#fffbf0;font:15px system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}header{background:#fffef6;border-bottom:1px solid #b5c5b8;padding:10px 8px}nav{margin:auto;max-width:1080px;display:flex;align-items:center;justify-content:space-between;gap:5px}strong{letter-spacing:2px}div{background:#efeee2;border-radius:24px;display:flex;padding:3px}button{background:none;border:none;color:inherit;border-radius:22px;font:inherit;font-weight:700;cursor:pointer;padding:7px 16px}button[aria-pressed=true]{color:white;background:#14695e}#mode button[aria-pressed=true]{background:#244e60}iframe{border:0;width:100%;flex:1;min-height:0}small{font-size:12px;color:#996337} @media(max-width:640px){button{padding:7px 13px;font-size:14px}strong{display:none}header{padding:6px 9px}}@media(max-width:360px){button{padding:7px 10px}}
+</style>
+<header><nav><strong>景点卡片预演</strong><div id="dest"><button>伊犁</button><button>三亚</button></div><small>实图预演</small><div id="mode"><button>原版</button><button>新版</button></div></nav></header>
+<iframe title="旅行手册预演"></iframe>
+<script>
+const sun='<circle cx="55" cy="12" r="8" fill="#ffba55"/>'
+const peak='<path fill="#71aba4" d="M3 41 25 5 38 24 47 12 68 41Z"/><path fill="#fffdf1" d="M15 21 25 5 35 20 27 17 24 21 21 18Z M41 20 47 12 55 23 48 20 46 23Z"/>'
+const fir=(x,y)=>'<g transform="translate('+x+' '+y+')"><path fill="#3e9878" d="M0 0 -7 13 -4 13 -10 22 10 22 4 13 7 13Z"/><path d="M0 21v4"/></g>'
+const hut='<path d="M16 25H54V44H16Z" fill="#edb46c"/><path d="M10 26 26 10H49L61 26H39L26 14 15 26Z" fill="#d97451"/><path fill="#fff4ce" d="M14 26 26 14 38 26V44H14Z"/><path d="M23 44V32H29V44M44 31H50V37H44Z" fill="#71b5bc"/>'
+const hill='<path d="M1 43Q22 5 54 41Z" fill="#65ab79"/><path d="M7 44Q48 11 71 44Z" fill="#bad984"/>'
+const art=[
+sun+peak+'<ellipse cx="35" cy="38" rx="33" ry="7" fill="#64c6df"/><path stroke="#fff" d="M19 38h10m5 2h10"/>',
+sun+peak+fir(13,20)+fir(57,20),
+sun+hill+'<path fill="#fffae8" d="M22 44V34Q35 16 49 34V44ZM22 34H49"/><path fill="#de8951" d="M32 44V36H39V44Z"/>',
+sun+fir(11,18)+fir(60,17)+hut,
+sun+'<path fill="#f8d287" d="M2 41Q34 25 69 41L59 45H7Z"/><path d="M36 40Q35 24 24 17L28 15Q42 26 41 39Z" fill="#c9894b"/><path d="M27 17Q5 18 5 29Q8 13 22 13Q12 8 8 13Q16 1 27 11Q41 0 48 12Q40 9 32 14Q47 14 47 26Q35 17 30 18Q23 25 21 30Q17 21 27 17Z" fill="#5cb483"/>',
+sun+'<path d="M8 34H64L55 43H17Z" fill="#e98651"/><path fill="#fffdf2" d="M34 5V30H12Z"/><path fill="#91d4e7" d="M39 11V30H57Z"/><path d="M3 44Q10 39 17 44T31 44T45 44T59 44T71 44" stroke="#277d9c"/>',
+sun+hill+'<path d="M21 43V23H50V43" fill="#fff3be"/><path fill="#d46c46" d="M9 21Q26 22 35 6Q45 22 62 21L54 27H17Z"/><path d="M26 28V42M45 28V42M33 42V34H39V42" fill="#a57052"/>',
+sun+hill+fir(14,19)+fir(54,12)+fir(40,20)]
+function icon(i,small=false){return '<svg class="art" aria-hidden="true" viewBox="'+(small?'-2 -12 76 76':'-2 -2 76 50')+'" fill="none" stroke="#244853" stroke-width="'+(small?3.5:2)+'" stroke-linejoin="round" stroke-linecap="round"><g stroke="#fff9e7" stroke-width="4">'+art[i]+'</g><g>'+art[i]+'</g></svg>'}
+
+const frame=document.querySelector('iframe'),dest=document.querySelector('#dest'),mode=document.querySelector('#mode')
+let fresh=true,sea=location.hash==='#sanya',obs,undo=[]
+function press(group,i){[...group.children].forEach((el,j)=>el.setAttribute('aria-pressed',i===j))}
+function scene(n){
+ if(/薰衣草|杏花/.test(n))return 8
+ if(/免税/.test(n))return 9
+ if(/帆船|码头|渔船/.test(n))return 5
+ if(/千古情|南山|庙|寺/.test(n))return 6
+ if(/村|镇|街|喀赞|琼库/.test(n))return 3
+ if(/森林|库尔德|恰西|雨林/.test(n))return 7
+ if(/湖/.test(n))return 0
+ if(/小东海|鹿回头|洞天|山|夏塔|果子沟|岭|峰/.test(n))return 1
+ return sea?4:2
+}
+art.push(hill+'<path stroke="#327962" d="M23 45 16 13M36 45V8M46 45 57 14"/><path stroke="#8c72b1" stroke-width="9" d="M16 13 20 29M36 8V26M57 14 51 30"/>','<path fill="#ffbe63" d="M12 15H58L63 45H7Z"/><path d="M25 23V13A10 10 0 0 1 45 13V23" fill="none"/><path d="M30 31H41M35 26V37"/>')
+function paint(){
+ const doc=frame.contentDocument,svg=doc.querySelector('article svg')
+ if(!svg||!fresh)return
+ undo=[]
+ const hide=e=>{if(!e)return;let v=e.style.display;e.style.display='none';undo.push(()=>e.style.display=v)}
+ const attr=(e,k,v)=>{let a=e.getAttribute(k);e.setAttribute(k,v);undo.push(()=>a==null?e.removeAttribute(k):e.setAttribute(k,a))}
+ if(!sea)hide(svg.querySelector('g[transform*="rotate(-14)"]'))
+ for(const g of svg.querySelectorAll('g[data-place=spot]')){
+  const r=g.querySelector(':scope>rect'),t=g.querySelector(':scope>text');if(!t||!r)continue
+  const n=t.textContent.trim(),a=scene(n),w=+r.getAttribute('width'),h=+r.getAttribute('height')
+  hide(g.querySelector(':scope>g[transform]:not([data-focus])'))
+  if(!sea&&n==='那拉提镇'){attr(g,'data-place','city');continue}
+  let top=!sea&&/^(赛里木湖|唐布拉|琼库什台|夏塔|库尔德宁|吐尔根杏花大峡谷)$/.test(n)
+  let extra=0,x,y,size
+  if(top){
+   size=n==='赛里木湖'?59:49;x=-size/2;y=-h/2-size*50/76+1
+  }else{
+   const fs=+t.getAttribute('font-size')||15
+   size=sea?Math.min(44,h-10):22
+   let need=Math.max(w,Math.ceil(n.length*fs+size+(sea?23:16)))
+   extra=need-w
+   if(extra){attr(r,'width',need);attr(r,'x',-need/2)}
+   const shift=sea?22:12
+   g.querySelectorAll(':scope>text').forEach(txt=>attr(txt,'x',shift))
+   x=-need/2+(sea?7:5);y=-size/2
+  }
+  const group=doc.createElementNS('http://www.w3.org/2000/svg','g')
+  group.setAttribute('pointer-events','none')
+  group.innerHTML=(top?'':'<circle cx="'+(x+size/2)+'" cy="0" r="'+(size/2+1)+'" fill="#fff9e7"/>')+icon(a,!top)
+  const pic=group.querySelector('svg')
+  for(const [k,v] of Object.entries({x,y,width:size,height:top?size*50/76:size,overflow:'visible'}))pic.setAttribute(k,v)
+  group.setAttribute('data-preview',top?'B':'A')
+  g.insertBefore(group,t);undo.push(()=>group.remove())
+ }
+}
+function show(i){
+ sea=!!i;history.replaceState(null,'',sea?'#sanya':'#yili');press(dest,i);obs?.disconnect();undo=[]
+ frame.src=sea?'../../guide/sanya/#dadonghai':'../../guide/yili/'
+}
+frame.onload=()=>{
+ obs?.disconnect();undo=[]
+ let d=frame.contentDocument,article=d.querySelector('article')
+ if(!article)return
+ obs=new MutationObserver(paint);obs.observe(article,{childList:true});paint()
+}
+dest.onclick=e=>{if(e.target.tagName==='BUTTON')show(+!!e.target.previousElementSibling)}
+mode.onclick=e=>{if(e.target.tagName!=='BUTTON')return;const next=!!e.target.previousElementSibling;if(next===fresh)return;fresh=next;press(mode,+fresh);if(fresh)paint();else{undo.reverse().forEach(fn=>fn());undo=[]}}
+press(mode,1);show(+sea)
+</script></html>
