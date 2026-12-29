@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><link rel="icon" href="../../assets/logo.svg"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css?v=map2"><script src="../../assets/spot-detail.js?v=map2"></script><title>三亚旅行手册</title>
+<!doctype html><html lang="zh-CN"><link rel="icon" href="../../assets/logo.svg"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css?v=stay1"><script src="../../assets/spot-detail.js?v=stay1"></script><title>三亚旅行手册</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#163e50;font:16px "Noto Sans CJK SC",sans-serif}main{max-width:1320px;margin:auto;padding:18px}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin:0 0 16px}b{display:flex;align-items:center;gap:12px;font: bold 25px 'Noto Serif CJK SC',serif}b svg{width:43px}button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:9px 16px;border-radius:24px}button.on{background:#125d82;color:white}article{overflow:auto;border-radius:26px;border:1px solid #cfdbcd}article>svg{width:100%;min-width:940px;display:block}article.fit>svg{min-width:0}footer{font-size:14px;gap:23px;margin:14px 10px}footer i{display:inline-block;width:32px;border-top:4px solid #137769;vertical-align:middle;margin-right:7px}g[onclick]{cursor:pointer}g[onclick]:hover rect{stroke-width:4}dialog{border:none;border-radius:22px;padding:26px;color:inherit;max-width:min(430px,92vw)}dialog::backdrop{background:#10344566}dialog button{float:right;background:#edf5ef}h2{margin:5px 0}p{line-height:1.7}@media(max-width:700px){main{padding:9px}nav{gap:1px}button{padding:7px;font-size:14px}footer{gap:10px}}@page{margin:0}
 body{background-color:#fffaf0;background-image:linear-gradient(#d8c89c21 1px,transparent 1px),linear-gradient(90deg,#d8c89c21 1px,transparent 1px);background-size:24px 24px}
@@ -252,7 +252,7 @@ if(j==3&&a==4&&b==2)d='M409 415 Q230 365 240 132';
 if(j==4&&a==5&&b==1)d='M366 215 C510 275 510 362 470 461';
 let walking=routeSamples[j]?.[home]?.[b]?.[2]==='walk'&&a==home;let hot=j>0&&(a==home||b==home)&&k=='-';
 s+=GuideMap.route(d,k==='s'?'boat':k==='r'?'rail':walking?'walk':'road',j&&a!=home&&k!=='s'?'side'+a+'-'+b:b,5);a=b}}
-pts.forEach(([x,y,n,k],i)=>{let a=data[n],title=a?a[1]:n,icon=a?art[n]:icons[k],w=Math.max(k=="b"?160:115,title.length*18+(icon?76:34)),h=a||k=="b"?66:44,act=a?'info('+n+')':k=='b'?'draw('+j+','+i+')':'mapInfo('+i+')',blue=k[0]=='a',orange=k=='b',color=blue||i==home?'white':orange?'#a04b19':'#153e53',badge=badges(j,home,i),bw=Math.min(146,Math.max(70,[...badge].reduce((v,c)=>v+(c.charCodeAt(0)>127?12:7),16))),aria=title+(badge?'，'+badge:'')
+pts.forEach(([x,y,n,k],i)=>{let a=data[n],title=a?a[1]:n,icon=a?art[n]:icons[k],w=Math.max(k=="b"?160:115,title.length*18+(icon?76:34)),h=a||k=="b"?66:44,act=a?'info('+n+')':k=='b'?'stayInfo('+j+','+i+')':'mapInfo('+i+')',blue=k[0]=='a',orange=k=='b',color=blue||i==home?'white':orange?'#a04b19':'#153e53',badge=badges(j,home,i),bw=Math.min(146,Math.max(70,[...badge].reduce((v,c)=>v+(c.charCodeAt(0)>127?12:7),16))),aria=title+(badge?'，'+badge:'')
 const transport=!a&&({r:'rail',f:'air',p:'pier'})[k]
 if(transport){
  const width=Math.max(121,title.length*17+58)
@@ -271,6 +271,28 @@ $('article').innerHTML=s+'</svg>';$('#key').innerHTML=GuideMap.legend($('article
 
 const pics=["photos/spot-00.jpg", "photos/spot-01.jpg", "photos/spot-02.jpg", "photos/spot-03.jpg"]
 const gallery=["photos/spot-04.jpg", "photos/spot-05.jpg", "photos/spot-06.jpg", "photos/spot-07.jpg", "photos/spot-08.jpg", "photos/spot-09.jpg", "photos/spot-10.jpg", "photos/spot-11.jpg", "photos/spot-12.jpg", "photos/spot-13.jpg", "photos/spot-14.jpg", "photos/spot-15.jpg", "photos/spot-16.jpg"]
+// Map indices link each stay to existing photos and measured trips.
+const stayAreas={
+ 1:{10:['海坡','沿三亚湾西段住宿，去椰梦长廊和肖旗港方便。',5,[5,9,8]],
+    11:['海月广场','住在三亚湾靠市区的一侧，沿海可去椰梦长廊。',5,[5,13,8]]},
+ 2:{7:['大东海商圈','从商圈步行到大东海沙滩，也可以前往鹿回头看海湾。',6,[0,3,5]]},
+ 3:{3:['博后村','村内以民宿为主，去森林公园比去公共沙滩更近。',null,[1,0,2]],
+    4:['亚龙湾滨海酒店带','沿亚龙湾海岸分布，适合以海边休闲为主的行程。',11,[0,1,2]]},
+ 4:{5:['海棠湾滨海酒店带','靠近亚特兰蒂斯和免税城，登岛需另行前往后海码头。',null,[2,3,7]],
+    6:['后海住宿区','可以步行去后海村和码头，适合安排蜈支洲岛行程。',14,[1,7,2]]}
+}
+function stayInfo(j,i){
+ const [title,description,pic,targets]=stayAreas[j][i]
+ const pts=maps[j][1].split(';')
+ const travel=targets.map(k=>{
+  const n=pts[k].split(' ')[2],sample=routeSamples[j][i][k]
+  return (data[n]?.[1]||n)+' · '+(sample[2]==='walk'?'':'驾车')+routeLabel(sample)
+ }).join('\n')
+ const photo=pic==null?null:pic<13?gallery[pic]:pics[pic-13]
+ SpotDetail.openStay($('dialog'),{title,description,photo,photoAlt:photo?data[pic][1]:null,
+  credit:photo?'周边 · '+data[pic][1]+' · 三亚市旅游发展局':null,
+  rate:prices[j][i],travel,current:saved[j]===i,select:()=>draw(j,i)})
+}
 function mapInfo(i){
  const [,,title,kind]=maps[region][1].split(';')[i].split(' ')
  if(title==='西岛'||title==='蜈支洲岛')return info(title==='西岛'?4:13)

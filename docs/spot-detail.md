@@ -34,6 +34,22 @@ function openPlace(item) {
 
 阿勒泰使用 illustration 传入原比例的季节插画节点，journeys 传入多条交通节点。两者只接受由项目构建的可信 DOM。详情不放分区、导览或入住按钮。地图交互遵循[统一规范](maps.md#地图交互)。
 
+## 住宿详情
+
+[四地示例](https://liaoyiming222-art.github.io/travel-guide/components/details/#stay-phuket)
+
+调用同一组件的住宿入口，复用标题、关闭按钮、图片、说明和交通信息。住宿价 rate 与门票价 price 分开，保留原有计价单位。周边图片在 credit、photoAlt 中写明实景地点，缺图时保留文字或当地插画。
+
+```js
+SpotDetail.openStay(dialog, {
+  title: area.name, description: area.summary, rate: area.rate,
+  travel: area.transport, current: selected === area.id,
+  select: () => selectStay(area.id)
+})
+```
+
+支持路线切换时传入 current 与 select，当前住宿仅显示状态。无路线联动时省略两项。查看、关闭、按 Esc 均不改变选择。只在用户确认后更新地图，普通景点不显示选住操作。
+
 ## 验收
 
 逐一检查 320、390、1280 像素宽度。有图、无图、长名称、长费用、季节变化和多条交通信息均应正常显示。滚动时标题及关闭按钮可见。复测点击关闭、Tab、Esc、反复打开、地图选中状态、住宿切换和分区入口。示例页直接加载六地正式页面，修改页面入口函数后同步复测。

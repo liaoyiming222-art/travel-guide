@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><link rel="icon" href="../../assets/logo.svg"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css?v=map2"><script src="../../assets/spot-detail.js?v=map2"></script><title>普吉岛旅行手册</title>
+<!doctype html><html lang="zh-CN"><link rel="icon" href="../../assets/logo.svg"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css?v=stay1"><script src="../../assets/spot-detail.js?v=stay1"></script><title>普吉岛旅行手册</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#163e50;font:16px "Noto Sans CJK SC",sans-serif}main{max-width:1320px;margin:auto;padding:18px}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin:0 0 16px}b{display:flex;align-items:center;gap:12px;font: bold 25px 'Noto Serif CJK SC',serif}b svg{width:43px}button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:9px 16px;border-radius:24px}button.on{background:#125d82;color:white}article{overflow:auto;border-radius:26px;border:1px solid #cfdbcd}article>svg{width:100%;min-width:940px;display:block}footer{font-size:14px;gap:23px;margin:14px 10px}footer i{display:inline-block;width:32px;border-top:4px solid #137769;vertical-align:middle;margin-right:7px}g[onclick]{cursor:pointer}g[onclick]:hover rect{stroke-width:4}dialog{border:none;border-radius:22px;padding:26px;color:inherit;max-width:min(430px,92vw)}dialog::backdrop{background:#10344566}dialog button{float:right;background:#edf5ef}h2{margin:5px 0}p{line-height:1.7}@media(max-width:700px){main{padding:9px}nav{gap:1px}button{padding:7px;font-size:14px}footer{gap:10px}}@page{margin:0}
 body{background-color:#fffaf0;background-image:linear-gradient(#d8c89c21 1px,transparent 1px),linear-gradient(90deg,#d8c89c21 1px,transparent 1px);background-size:24px 24px}
@@ -170,7 +170,7 @@ let a=air[h],e=east[h],c=south[h],g='G0'+(h+1),z=town[h]
 $('nav').innerHTML=['总览','本岛游玩','出海跳岛'].map((t,i)=>btn(t,'go('+i+')',i==Math.min(2,page))).join('')
 
 $('#seasons').innerHTML=['旱季 · 11–4月','雨季 · 5–10月'].map((t,i)=>btn(t,'rain='+i+';draw()',rain==i)).join('')
-$('#locals').innerHTML=page===3?btn('‹ 出海地图','go(2)')+btn('直达浮桥','via=false;draw()',!via)+btn('途经天堂湾','via=true;draw()',via):page===2?btn('皮皮岛导览','go(3)'):btn('切换住宿区 · '+names[h]+' ⌄',"openCard('stay')")
+$('#locals').innerHTML=page===3?btn('‹ 出海地图','go(2)')+btn('直达浮桥','via=false;draw()',!via)+btn('途经天堂湾','via=true;draw()',via):page===2?btn('皮皮岛导览','go(3)'):''
 TripPrep.render($('#prep'),[
  ['pass','入境','抵泰前三天内，准备护照、航班号和首晚住宿地址，免费填写 TDAC。'],
  ['boat','出海',rain?'雨季出海先确认船班，海滩遇红旗请留在岸上。':'确认接送地点、登船码头和末班船时间。'],
@@ -287,8 +287,9 @@ else{
  const i=+k.slice(1),d=D[i]
  const card={...picture(i),title:d[0].replace('（候选）',''),duration:d[2],price:price(i),description:d[1]}
  if(i<6){
-  card.note=feel[i]+' · 旱季每晚 ¥'+cost[i]
+  card.description=['海滩旁就是商圈，适合逛街和体验夜生活。','沙滩绵长，傍晚可以沿海散步看落日。','弧形海湾，适合留出半天在海边休息。','住在老镇，步行逛他朗路和罗曼尼巷，沿途寻找本地美食。','海边相对清静，适合带孩子散步。','沿长沙滩分布着度假酒店，适合在海边慢慢玩。'][i]
   card.travel='机场到这里'+duration(air[i])+' · 约 ¥'+fares[air[i]]+' / 车'
+  return SpotDetail.openStay($('dialog'),{...card,label:'旱季住宿 · 每晚',rate:'¥'+cost[i],current:i===h,select:()=>pick(i)})
  }
  if(i===11)card.note='2026 年 10 月 15 日至 2027 年 5 月 15 日，一日游样本约 ¥360–400，预订时核对公园票。'
  if(i===12)card.note='一日游样本约 ¥298，另有单程船票。'

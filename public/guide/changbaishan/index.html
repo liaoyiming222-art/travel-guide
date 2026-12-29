@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css?v=map2"><script src="../../assets/spot-detail.js?v=map2"></script><title>长白山四季旅行手册 · 西坡与北坡旅行手册</title>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../../assets/preview-close.css"><link rel="stylesheet" href="../../assets/spot-detail.css?v=stay1"><script src="../../assets/spot-detail.js?v=stay1"></script><title>长白山四季旅行手册 · 西坡与北坡旅行手册</title>
 <style>
 *{box-sizing:border-box} :root{--ink:#112f43;--dim:#516977;--blue:#0d5fac;--high:#07569d;--teal:#116b64;--ice:#eaf3ff;--line:#d7e3e9;--bg:#edf3f5;--hot:#a2451e;--route:#ec601e}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
@@ -1523,6 +1523,17 @@ function region(i){
  paint();scrollTo(0,0)
 }
 addEventListener('hashchange',()=>{const next=Math.max(0,routes.indexOf(location.hash.slice(1)));if(page!==next)region(next)})
+function showLodge(i){
+ const side=sideOf(i),ski=i===1||i===2
+ const gate=side?northGate:westGate[s.entry]
+ const leg=side?northLeg(i):wdist(i)
+ SpotDetail.openStay(dialog,{
+  title:names[i],label:sideName(side)+'住宿',rate:'¥'+rooms[i],description:details[i],
+  photo:ski?photos[i+5]:null,photoAlt:ski?localNames[i+2]:null,credit:ski?localNames[i+2]:null,
+  travel:'到'+gate+'约 '+leg[0]+' 公里，'+dur(leg[1])+'。',
+  current:last[side]===i,select:()=>{last[side]=i;paint()}
+ })
+}
 function intercept(k,i,n){
  let changed=true
  switch(k){
@@ -1534,7 +1545,7 @@ function intercept(k,i,n){
  fitMap();a.scrollLeft=m*a.scrollWidth-a.clientWidth/2;a.scrollTop=v*a.scrollHeight-a.clientHeight/2;return true}
  case 'region':region(i);return true
  case 'go':s.go=i;travelN();return true
- case 'lodge':last[sideOf(i)]=i;break
+ case 'lodge':showLodge(i);return true
  case 'summit':SpotDetail.open(dialog,{title:'天池',photo:asset.pics[0],description:'西坡和北坡均可到主峰观景。两坡的进山入口和换乘方式不同。',travel:'北坡从主峰换乘中心乘倒站车，西坡经粉雪谷前往观景台。',note:'主峰开放受天气影响，出发前确认当日通行情况。'});return true
  case 'hubInfo':{
   const [title,travel]=[

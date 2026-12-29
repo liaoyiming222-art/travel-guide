@@ -41,3 +41,16 @@ dialog.spot-sheet #info figure.sd-figure img.sd-photo{object-fit:cover;object-po
 dialog.spot-sheet #info figure.sd-figure .sd-credit{font-size:12px;color:#506c70}
 dialog.spot-sheet #detail .sd-content p.sd-description{margin:0;line-height:1.68}
 .sd-content .sd-copy,.sd-content .sd-value{text-wrap:pretty}
+dialog.spot-sheet .sd-copy{white-space:pre-line}
+
+/* Lodging uses the same sheet and keeps the choice next to the rate. */
+dialog.spot-sheet[open] .sd-content .sd-stay{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;background:#fff1d6;color:#79421b;border-radius:13px;padding:9px 11px}
+.sd-stay .sd-stay-info{display:flex;gap:8px;align-items:center;min-width:0}
+.sd-stay .sd-stay-copy{display:grid;gap:1px;line-height:1.45}
+.sd-stay .sd-bed,dialog.spot-sheet :is(#info,#detail,div) .sd-stay .sd-bed svg{margin:0;border-radius:0;display:block;width:27px;height:25px;flex:none}
+.sd-stay .sd-stay-label{font-size:13px;color:#875125}
+.sd-stay .sd-rate{font-size:15px;font-weight:700}
+.sd-stay .sd-current{color:#096457;font-size:14px;font-weight:650}
+dialog.spot-sheet[open] .sd-content .sd-stay button.sd-select{cursor:pointer;width:auto;min-height:44px;padding:7px 12px;margin:0;background:#fffbec;color:#794010;border:1.5px solid #b76a2d;border-radius:22px;box-shadow:none;font:650 14px/1.3 system-ui,sans-serif}
+dialog.spot-sheet[open] .sd-content .sd-stay button.sd-select:active{background:#ffda9e}
+dialog.spot-sheet[open] .sd-content .sd-stay button.sd-select:focus-visible{outline:2px solid #086656;outline-offset:2px}
