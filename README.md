@@ -11,3 +11,16 @@
 [交互资产库](https://liaoyiming222-art.github.io/travel-guide/components/maps/#live) · [六站资产与复用](docs/assets-audit.md) · [验收清单和实测](QA.md)
 
 [总站明信片](docs/postcards.md) · [地图与设计决策](docs/maps.md) · [详情与住宿](docs/spot-detail.md) · [门票](docs/tickets.md) · [行前准备](docs/prep.md) · [交通](docs/transport.md)
+
+## 目录与归档
+
+| 位置 | 用途 |
+| --- | --- |
+| public/index.html、public/guide/ | 总站及正式攻略 |
+| public/assets/、public/components/ | 共享资源和交互示例 |
+| [人物对比页](public/review/people/index.html) | 明信片规范引用的设计对照，保留原网址 |
+| docs/、QA.md | 设计规范、资产盘点与验收记录 |
+| tools/ | 导出及回归脚本 |
+| [atlas-src/](atlas-src/README.md) | 历史源稿与旧版构建，输出与正式站隔离 |
+
+临时试验放在发布目录外。审核结束后，先核对正式页面、组件和文档引用，再将有复用价值的原稿归档。已下线的[测试副本](https://github.com/liaoyiming222-art/travel-guide/tree/9854ed51aacc5c2d41a80b9ea1f3e8f95e3a1bbd/public/test)和[审核记录](https://github.com/liaoyiming222-art/travel-guide/tree/9854ed51aacc5c2d41a80b9ea1f3e8f95e3a1bbd/public/review)可在清理前的提交中查阅。

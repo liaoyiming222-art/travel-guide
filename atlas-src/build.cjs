@@ -1,6 +1,10 @@
 process.chdir(__dirname)
 const fs=require("fs"),read=p=>fs.readFileSync(p,'utf8'),write=(p,s)=>fs.writeFileSync(p,s)
-const dir='../public/', raw=read('base.html')
+// Historical builds must never overwrite the live guide.
+const dir='./output/public/', raw=read('base.html')
+fs.mkdirSync(dir,{recursive:true})
+fs.cpSync('../public/assets',dir+'assets',{recursive:true})
+fs.copyFileSync('assets/mother.svg',dir+'assets/mother.svg')
 const guide=raw.replace('<div class="brand">','<div class="brand">').replace('<div><h1>长白山旅行手册</h1>','<div><h1>长白山旅行手册</h1><a class="homeGuide" href="../../index.html">‹ 全部目的地</a>').replace('</head>',`<style>body .brand .homeGuide{display:block;font:600 13px/1.5 sans-serif;color:#176765;text-decoration:none;letter-spacing:.06em;width:max-content}body .brand .homeGuide:hover{text-decoration:underline}body .brand h1{line-height:1.3}@media(max-width:480px){body .brand .homeGuide{font-size:11px}}</style></head>`)
 // Keep the offline preview self-contained. Only the web build uses separate photos.
 const photos = dir+'guide/changbaishan/photos/'
@@ -24,4 +28,4 @@ function routeHome(){const home=!location.hash||location.hash==='#home';const ch
 document.body.classList.toggle('atlasOn',home);document.title=home?'旅行手册 · 目的地':title;
 if(changed){scrollTo({top:0,behavior:"instant"});if(!home){paint();fitMap();updateNav()}}}
 addEventListener('hashchange',routeHome);routeHome()})()</script></body></html>`)
-write('../Travel-Atlas.html',preview)
+write('./output/Travel-Atlas.html',preview)

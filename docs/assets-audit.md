@@ -1,6 +1,6 @@
 # 六地视觉资产盘点 · 2026-12-30
 
-基线 [db056f5](https://github.com/liaoyiming222-art/travel-guide/tree/db056f5/public)，仅统计发布目录的正式攻略和组件。review、test 与 atlas-src 中的快照不计为可复用实现。验收条件为六地均可打开、示例可操作、资源路径存在、导出可重现、每个重复项能定位到调用方。
+基线 [db056f5](https://github.com/liaoyiming222-art/travel-guide/tree/db056f5/public)，仅统计发布目录的正式攻略和组件。基线中的审核页、测试页和历史源稿不计为可复用实现。清理后仅保留明信片规范引用的[人物对比页](../public/review/people/index.html)，其几何人物直接读取正式素材。验收条件为六地均可打开、示例可操作、资源路径存在、导出可重现、每个重复项能定位到调用方。
 
 ## 5.1 逐站核对
 
