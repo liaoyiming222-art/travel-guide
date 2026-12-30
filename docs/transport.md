@@ -1,6 +1,6 @@
 # 小箱出发 · 交通路线卡片
 
-[在线切换季节和卡片类型](https://liaoyiming222-art.github.io/travel-guide/components/transport/) · [公共组件与路线数据](../public/assets/transport-card.js) · [展示页源码](../public/components/transport/index.html)
+[在线切换季节和卡片类型](https://travel-guide-art.pages.dev/components/transport/) · [公共组件与路线数据](../public/assets/transport-card.js) · [展示页源码](../public/components/transport/index.html)
 
 让读者看清从上海出发在哪儿换乘、每段花多久、票价多少。多个分区共用同一条进出路线时，放在总览。伊犁、三亚、普吉岛和阿勒泰在总览展示。长白山西坡和北坡各有路线，黄山把进山交通放在登山图下。
 
@@ -8,9 +8,9 @@
 
 | 游客需要比较什么 | 排版 | 对照 |
 | --- | --- | --- |
-| 一条直达线路 | 起终点分列两侧，时长和价格在线段中间，窄屏可分行 | [三亚](https://liaoyiming222-art.github.io/travel-guide/components/transport/#sanya) |
-| 多个出发站或直达方案 | 每个方案独立一行，共用卡头。共用的末段接驳只写一次 | [黄山](https://liaoyiming222-art.github.io/travel-guide/components/transport/#huangshan) |
-| 直达与换乘，或多条换乘路线 | 每个换乘站对应一个节点，站名在线上，每段方式、耗时与价格在线下居中 | [长白山西坡](https://liaoyiming222-art.github.io/travel-guide/components/transport/#west) |
+| 一条直达线路 | 起终点分列两侧，时长和价格在线段中间，窄屏可分行 | [三亚](https://travel-guide-art.pages.dev/components/transport/#sanya) |
+| 多个出发站或直达方案 | 每个方案独立一行，共用卡头。共用的末段接驳只写一次 | [黄山](https://travel-guide-art.pages.dev/components/transport/#huangshan) |
+| 直达与换乘，或多条换乘路线 | 每个换乘站对应一个节点，站名在线上，每段方式、耗时与价格在线下居中 | [长白山西坡](https://travel-guide-art.pages.dev/components/transport/#west) |
 
 卡头固定为「交通路线　上海出发」。每段只标一次时长和价格。把跨站移动单列为一段，保留出租车的「/车」单位。票价、班次来源留在调研记录。
 
@@ -24,7 +24,7 @@
 
 ## 单独使用图标、线型或配色
 
-[预览并下载](https://liaoyiming222-art.github.io/travel-guide/components/transport/#assets) · [源文件目录](../public/assets/transport/) · [配色 CSS](../public/assets/transport/colors.css)
+[预览并下载](https://travel-guide-art.pages.dev/components/transport/#assets) · [源文件目录](../public/assets/transport/) · [配色 CSS](../public/assets/transport/colors.css)
 
 整卡用下方的 `renderTransport`。只需要图标或路线时，在攻略页直接引用 SVG，无需加载卡片脚本。
 

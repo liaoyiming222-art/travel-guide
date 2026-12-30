@@ -5,21 +5,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from playwright.sync_api import sync_playwright
 
-regions = dict(
-    yili="总览 伊宁 昭苏 巩留 唐布拉",
-    changbaishan="总览 西坡 北坡",
-    sanya="总览 西线 市区 亚龙湾 海棠湾",
-    huangshan="总览 登山图",
-    phuket="总览 本岛游玩 出海跳岛",
-    altay="总览 喀纳斯 禾木 阿勒泰市 可可托海",
-)
-locals_by_region = {
-    "西线": ["西岛", "南山"],
-    "亚龙湾": ["森林公园"],
-    "海棠湾": ["蜈支洲岛"],
-    "出海跳岛": ["皮皮岛"],
-}
-titles = dict(zip(regions, "伊犁 长白山 三亚 黄山 普吉岛 阿勒泰".split()))
+from guide_cases import cases, titles
 errors = []
 
 
@@ -58,13 +44,12 @@ def selected(label):
 
 
 def layer(area, sub):
-    selected(area)
+    if len(case["areas"]) > 1 or btn(area).count():
+        selected(area)
     if sub:
-        if d == "sanya":
+        if case.get("localSelected"):
             selected(sub+"导览")
-            assert btn("区域地图").is_visible()
-        else:
-            assert btn("‹ 出海地图").is_visible()
+        assert btn(case["back"]).is_visible()
 
 
 def inspect(area, sub):
@@ -91,15 +76,7 @@ def inspect(area, sub):
     point = p.locator(selector).first
     name = point.get_attribute("aria-label", timeout=1500) or point.text_content()
     if label == "总览":
-        anchors = {
-            "yili": ("赛里木湖", "伊宁", 1),
-            "changbaishan": ("长白山西站", "长白山站", 0),
-            "sanya": ("西岛", "蜈支洲岛", 0),
-            "huangshan": ("北大门", "南大门", 1),
-            "phuket": ("普吉国际机场", "神仙半岛", 1),
-            "altay": ("白哈巴", "禾木村", 0),
-        }
-        a, b, axis = anchors[d]
+        a, b, axis = case["anchor"]
 
         def center(text):
             return p.locator(f'g[aria-label^="{text}"]:visible').first.evaluate(
@@ -117,8 +94,7 @@ def inspect(area, sub):
     assert heading and not dlg.locator(".sd-select").count()
     dlg.locator(".pen-close").click()
     assert not dlg.count()
-    season = "雨季" if d in ("phuket", "sanya") else "夏"
-    for value in (season, "旱季" if season == "雨季" else "冬"):
+    for value in case["seasons"]:
         click(value)
         selected(value)
         layer(area, sub)
@@ -143,7 +119,7 @@ def inspect(area, sub):
         assert abs(map_width()-original)<=1, (original,map_width())
         kind = "zoom"
     else:
-        assert w == 1470 and d in ("sanya","phuket")
+        assert w == 1470 and not case["desktopZoom"]
     assert width() == w
     print(w, d, label, heading, kind, margin, flush=True)
 
@@ -158,21 +134,22 @@ with sync_playwright() as pw:
     p.set_default_timeout(2000)
     for w, h in [(393, 852), (1470, 956), (320, 740)]:
         p.set_viewport_size(dict(width=w, height=h))
-        for d, labels in regions.items():
+        for d, case in cases.items():
             p.goto("http://guide.test/guide/" + d + "/")
-            for area in labels.split():
-                for sub in [None] + locals_by_region.get(area, []):
+            for area in case["areas"]:
+                for sub in [None] + case.get("locals", {}).get(area, []):
                     try:
-                        click(area)
+                        if len(case["areas"]) > 1 or btn(area).count():
+                            click(area)
                         if sub:
                             click(sub + "导览")
                         inspect(area, sub)
                         if sub:
-                            if sub == "皮皮岛":
+                            if d == "phuket" and sub == "皮皮岛":
                                 click("途经天堂湾")
                                 click("直达浮桥")
-                            click("区域地图" if d == "sanya" else "‹ 出海地图")
-                            assert not btn("区域地图" if d=="sanya" else "‹ 出海地图").count()
+                            click(case["back"])
+                            assert not btn(case["back"]).count()
                             selected(area)
                     except Exception as e:
                         msg = (w, d, sub or area, str(e)[:105])

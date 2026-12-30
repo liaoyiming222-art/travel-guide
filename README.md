@@ -1,14 +1,20 @@
 # 小箱出发 · 旅行攻略
 
-[总站](https://liaoyiming222-art.github.io/travel-guide/) 已收录长白山、三亚、黄山、普吉岛、伊犁、阿勒泰。先从总览辨认交通与方位，再从顶部选择分区。票价和耗时供规划参考。
+[总站](https://travel-guide-art.pages.dev/) 已收录长白山、三亚、黄山、普吉岛、伊犁、阿勒泰。先从总览辨认交通与方位，再从顶部选择分区。票价和耗时供规划参考。
+
+## [制作新目的地](docs/start-guide.md)
+
+从参考站选择、资料表与独立预览开始。入口为 `python tools/start-guide.py <slug> <名称>`。
 
 ## 维护与发布
 
-在仓库根目录运行 `python -m http.server 8000 --directory public`。访问 [本地总站](http://localhost:8000/)。新增目的地时按明信片规范维护数据并生成入口。GitHub Pages 直接发布 main 的 public 目录，触发范围见 [工作流](.github/workflows/pages.yml)。atlas-src 的早期生成方案仅作历史参考。
+在仓库根目录运行 `python -m http.server 8000 --directory public`。访问 [本地总站](http://localhost:8000/)。新增目的地时按明信片规范维护数据并生成入口。Cloudflare Pages 跟随 main 发布 public。GitHub Pages 作为备用，需先在 [Pages 设置](https://github.com/liaoyiming222-art/travel-guide/settings/pages) 选择 GitHub Actions，触发范围见 [工作流](.github/workflows/pages.yml)。atlas-src 的早期生成方案仅作历史参考。
+
+分别核实 [Cloudflare](https://travel-guide-art.pages.dev/) 和 [GitHub Pages](https://liaoyiming222-art.github.io/travel-guide/)。首次启用备用站后可从 [发布工作流](https://github.com/liaoyiming222-art/travel-guide/actions/workflows/pages.yml) 手动选择 main 运行。检查站点标题、目的地直达、返回、图标类型和实际页面内容，不能仅看 HTTP 状态。
 
 ## 制作与复测
 
-[交互资产库](https://liaoyiming222-art.github.io/travel-guide/components/maps/#live) · [六站资产与复用](docs/assets-audit.md) · [验收清单和实测](QA.md)
+[交互资产库](https://travel-guide-art.pages.dev/components/maps/#live) · [六站资产与复用](docs/assets-audit.md) · [验收清单和实测](QA.md)
 
 [总站明信片](docs/postcards.md) · [地图与设计决策](docs/maps.md) · [详情与住宿](docs/spot-detail.md) · [门票](docs/tickets.md) · [行前准备](docs/prep.md) · [交通](docs/transport.md)
 

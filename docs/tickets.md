@@ -1,6 +1,6 @@
 # 小箱出发 · 门票预约卡片
 
-[切换六个目的地示例](https://liaoyiming222-art.github.io/travel-guide/components/tickets/) · [下载分类图标与配色](https://liaoyiming222-art.github.io/travel-guide/components/tickets/#assets) · [组件文件](../public/assets/tickets/)
+[切换六个目的地示例](https://travel-guide-art.pages.dev/components/tickets/) · [下载分类图标与配色](https://travel-guide-art.pages.dev/components/tickets/#assets) · [组件文件](../public/assets/tickets/)
 
 ## 选择和填充
 

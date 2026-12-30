@@ -1,6 +1,6 @@
 # 小箱出发 · 行前准备
 
-[六地示例与下载](https://liaoyiming222-art.github.io/travel-guide/components/prep/) · [组件与图标](../public/assets/prep/)
+[六地示例与下载](https://travel-guide-art.pages.dev/components/prep/) · [组件与图标](../public/assets/prep/)
 
 在目的地总览页保留原来的页面顺序与锚点。默认列两到三条出发前需要确认的事项，优先使用本地信息。每条用一个图标、一个简短分类和一句提醒。路线时长、价格和预约细节放在对应模块，避免重复。
 

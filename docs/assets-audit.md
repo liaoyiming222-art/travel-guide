@@ -17,7 +17,7 @@
 
 ## 5.2 组件索引
 
-- [地图](https://liaoyiming222-art.github.io/travel-guide/components/maps/#live)直接嵌入正式页，切换尺寸后使用框内顶部导航。局部快捷入口点击同一组生产按钮。上方微型场景用模拟时间，切季、封路、点时长和地点；下方可下载 [8 类卡、3 款景点、7 种交通和关闭状态、3 个枢纽图标](../public/assets/maps/)。[笔形关闭](../public/assets/close-pen.svg)配 preview-close.css，打开示例后点笔形按钮。
+- [地图](https://travel-guide-art.pages.dev/components/maps/#live)直接嵌入正式页，切换尺寸后使用框内顶部导航。局部快捷入口点击同一组生产按钮。上方微型场景用模拟时间，切季、封路、点时长和地点；下方可下载 [8 类卡、3 款景点、7 种交通和关闭状态、3 个枢纽图标](../public/assets/maps/)。[笔形关闭](../public/assets/close-pen.svg)配 preview-close.css，打开示例后点笔形按钮。
 - [详情](../public/components/details/index.html)按 examples 的点位打开六地景点及四地住宿，调用 [SpotDetail](../public/assets/spot-detail.js)。[交通](../public/components/transport/index.html)切换直达与换乘，来源 [transport-card.js](../public/assets/transport-card.js)。
 - [票根](../public/components/tickets/index.html)的 samples 和[准备](../public/components/prep/index.html)的 samples 是排版样本。阿勒泰取 tickets() 的喀纳斯冬季分支。更新内容以六站源码为准。 [明信片](../public/components/postcards/index.html)读 [destinations.json](../public/assets/postcards/destinations.json)。
 

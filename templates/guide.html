@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NAME}}旅行手册</title>
+<link rel="icon" type="image/x-icon" href="../../favicon.ico">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/logo.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="../../assets/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<meta property="og:title" content="{{NAME}}旅行手册">
+<meta property="og:site_name" content="小箱出发">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://travel-guide-art.pages.dev/assets/travel-icon.png">
+<meta property="og:image:alt" content="行走的蓝色行李箱">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<link rel="stylesheet" href="../../assets/preview-close.css">
+<link rel="stylesheet" href="../../assets/spot-detail.css">
+<link rel="stylesheet" href="../../assets/tickets/cards.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ee;color:#173d52;font:16px/1.55 system-ui,sans-serif}
+main,header{width:min(95%,1284px);margin:auto}header{display:flex;gap:12px;align-items:center}
+header img{display:block;width:42px}h1,h2{font-size:1.3rem}button{cursor:pointer}
+.map{background:#eef4e6;border:1px solid #cbd7c9;border-radius:18px;overflow:auto}
+#tour{display:block;width:100%;height:auto}g[role=button]{cursor:pointer}
+nav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+nav button{background:#fffdf4;border:1px solid #9eafa5;border-radius:16px;padding:6px 14px;color:inherit}
+nav strong{margin-right:auto}aside{color:#88451d}
+</style>
+</head>
+<body>
+<header><a href="../../index.html" aria-label="返回小箱出发"><img src="../../assets/logo.svg" alt=""></a><h1>{{NAME}}旅行手册</h1></header>
+<main>
+<aside data-draft>制作预览 · 点位与路线仅供交互测试</aside>
+<nav><strong>总览</strong><button id="zoom">放大</button><button id="reset">全图</button></nav>
+<div class="map"><svg id="tour" aria-label="{{NAME}}示意地图"></svg></div>
+<div id="traffic"></div>
+<h2>门票预约</h2><div id="booking"></div>
+<section id="prep"></section>
+</main>
+<dialog id="place" aria-labelledby="place-title">
+<div class="preview-heading" tabindex="-1" autofocus><h2 id="place-title"></h2>
+<button class="pen-close" aria-label="关闭详情" onclick="this.closest('dialog').close()"></button></div><div></div>
+</dialog>
+<script src="../../assets/map-visual.js"></script>
+<script src="../../assets/spot-detail.js"></script>
+<script src="../../assets/tickets/cards.js"></script>
+<script src="../../assets/prep/prep.js"></script>
+<script src="../../assets/transport-card.js"></script>
+<script>
+// Replace sample data and both layouts after the route sketch is approved.
+const item={title:'示例景点',price:'待核实',description:'待补充景点实景与游览要点'}
+const tour=document.querySelector('#tour'), media=matchMedia('(max-width:760px)')
+const openSpot=()=>SpotDetail.open(document.querySelector('#place'),item)
+function draw(){
+  const narrow=media.matches
+  const [x,y,u,v]=narrow?[78,82,212,228]:[170,110,620,208]
+  tour.setAttribute('viewBox',narrow?'0 0 300 310':'0 0 800 320')
+  const road=GuideMap.leg({id:'arrival',mode:'road',d:'M'+x+' '+y+' L'+u+' '+v})
+  tour.innerHTML=road.line+GuideMap.card({kind:'service',name:'示例入口',x,y})+
+    GuideMap.card({kind:'spot',name:item.title,x:u,y:v,id:'spot'})
+  const spot=tour.querySelector('[data-point="spot"]')
+  spot.onclick=openSpot
+  spot.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();openSpot()}}
+}
+draw()
+media.addEventListener('change',draw)
+document.querySelector('#zoom').onclick=()=>{tour.style.width='150%'}
+document.querySelector('#reset').onclick=()=>{tour.style.width='100%'}
+renderTickets(document.querySelector('#booking'),[{title:'示例区域',icon:'town',items:[[item.title,item.price,'',openSpot]]}])
+TripPrep.render(document.querySelector('#prep'),[['route','交通','待核实到达方式及末班时间。'],['pack','装备','待核实当地出行要求。']])
+// Add verified routes to transport-card.js before calling renderTransport.
+</script>
+</body></html>

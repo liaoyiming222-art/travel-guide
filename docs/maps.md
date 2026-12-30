@@ -1,6 +1,6 @@
 # 小箱出发 · 互动地图
 
-[交互示例与下载](https://liaoyiming222-art.github.io/travel-guide/components/maps/) · [公共组件](../public/assets/map-visual.js) · [独立 SVG](../public/assets/maps/) · [完整用例](../public/components/maps/index.html)
+[交互示例与下载](https://travel-guide-art.pages.dev/components/maps/) · [公共组件](../public/assets/map-visual.js) · [独立 SVG](../public/assets/maps/) · [完整用例](../public/components/maps/index.html)
 
 先确定游客从哪里来、在哪里换乘、住哪里、去哪里玩。按真实大致方位组织地图，调整间距让每段路都能看清。总览负责选方向，分区负责走路线。
 
@@ -49,7 +49,7 @@ document.querySelector('#tour').innerHTML = leg.line + from + to + leg.tag
 </script>
 ```
 
-此片段用来测试时长高亮。点位未传 id，仅展示外观。可点击的完整示例见[实景交互](https://liaoyiming222-art.github.io/travel-guide/components/maps/#live)。示例时长用于排版。多段地图依次绘制全部线路、地点和时长。时长自带点击及键盘高亮。地点传入 id 后，用 data-point 绑定点击及键盘详情。图标路径 icon 和路线 d 使用项目内的可信数据。独立 SVG 适合静态排版，修改公共实现后运行 python tools/export-map-assets.py 重新导出，依赖 Playwright 和 Chromium。
+此片段用来测试时长高亮。点位未传 id，仅展示外观。可点击的完整示例见[实景交互](https://travel-guide-art.pages.dev/components/maps/#live)。示例时长用于排版。多段地图依次绘制全部线路、地点和时长。时长自带点击及键盘高亮。地点传入 id 后，用 data-point 绑定点击及键盘详情。图标路径 icon 和路线 d 使用项目内的可信数据。独立 SVG 适合静态排版，修改公共实现后运行 python tools/export-map-assets.py 重新导出，依赖 Playwright 和 Chromium。
 
 ## 景点卡片
 
@@ -71,7 +71,7 @@ GuideMap.spot({name:'赛里木湖',top:true,size:59})
 
 ## 六站上线设计决策
 
-[正式站](https://liaoyiming222-art.github.io/travel-guide/) · [可操作资产库](https://liaoyiming222-art.github.io/travel-guide/components/maps/#live) · [通用验收](https://github.com/liaoyiming222-art/travel-guide/blob/main/QA.md) · [六站来源与复用](https://github.com/liaoyiming222-art/travel-guide/blob/main/docs/assets-audit.md)
+[正式站](https://travel-guide-art.pages.dev/) · [可操作资产库](https://travel-guide-art.pages.dev/components/maps/#live) · [通用验收](https://github.com/liaoyiming222-art/travel-guide/blob/main/QA.md) · [六站来源与复用](https://github.com/liaoyiming222-art/travel-guide/blob/main/docs/assets-audit.md)
 
 **从地理关系开始画。** 先按同一坐标系核对东西南北、海岸、道路、码头、换乘和前后顺序。记录点位来源、核对日期和允许压缩的间距。393×852 单独安排画布、卡片中心、线路折点、时长与引线，再做 1470×956 桌面稿。手机允许上下拉开密集节点，保留相对方位和路线连接。缩小桌面图会让标注难读。黄山保留四季总览与登山原图，热点跟图等比移动。伊犁、阿勒泰通过坐标和画布宽度适配。
 

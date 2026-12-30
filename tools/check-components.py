@@ -4,6 +4,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from playwright.sync_api import sync_playwright, expect
 
+from guide_cases import cards
+
 root = Path('public').resolve()
 base = 'http://guide.test/'
 errors = []
@@ -40,7 +42,8 @@ def check_links():
 def gallery(name):
     p.goto(base + 'components/' + name + '/')
     if name == 'postcards':
-        expect(p.locator('.post')).to_have_count(6)
+        expect(p.locator('.post')).to_have_count(len(cards))
+        assert p.locator('.post').evaluate_all('els => els.map(a => a.href)') == [base+c['href'] for c in cards]
     for tab in ['cards', 'assets']:
         link = p.locator('a[href="#' + tab + '"]')
         if link.count():

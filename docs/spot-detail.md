@@ -1,6 +1,6 @@
 # 小箱出发 · 景点详情弹窗
 
-[六地实景示例](https://liaoyiming222-art.github.io/travel-guide/components/details/) · [组件](../public/assets/spot-detail.js) · [样式](../public/assets/spot-detail.css)
+[六地实景示例](https://travel-guide-art.pages.dev/components/details/) · [组件](../public/assets/spot-detail.js) · [样式](../public/assets/spot-detail.css)
 
 从地图打开一个景点，先看名称、实景、游玩时长和费用，再看游玩说明、预约提示和交通。手绘时钟、门票、清单和路线图标复用行前准备资产。保留标题右侧的手绘笔 A 款按钮，图标 36 像素，点击范围 44 像素。
 
@@ -36,7 +36,7 @@ function openPlace(item) {
 
 ## 住宿详情
 
-[四地示例](https://liaoyiming222-art.github.io/travel-guide/components/details/#stay-phuket)
+[四地示例](https://travel-guide-art.pages.dev/components/details/#stay-phuket)
 
 调用同一组件的住宿入口，复用标题、关闭按钮、图片、说明和交通信息。住宿价 rate 与门票价 price 分开，保留原有计价单位。周边图片在 credit、photoAlt 中写明实景地点，缺图时保留文字或当地插画。
 

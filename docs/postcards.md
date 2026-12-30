@@ -1,6 +1,6 @@
 # 小箱出发 · 总站明信片
 
-[总站实卡](https://liaoyiming222-art.github.io/travel-guide/components/postcards/) · [下载封面、人物、邮戳和玩法图标](https://liaoyiming222-art.github.io/travel-guide/components/postcards/#assets) · [目的地数据](../public/assets/postcards/destinations.json) · [组件目录](../public/assets/postcards/)
+[总站实卡](https://travel-guide-art.pages.dev/components/postcards/) · [下载封面、人物、邮戳和玩法图标](https://travel-guide-art.pages.dev/components/postcards/#assets) · [目的地数据](../public/assets/postcards/destinations.json) · [组件目录](../public/assets/postcards/)
 
 ## 封面设计风格
 
@@ -10,7 +10,7 @@
 
 ## 新增目的地
 
-1. 把 WebP 封面和透明背景 SVG 人物放在 public/assets 下。人物统一采用 [B 版几何风](https://liaoyiming222-art.github.io/travel-guide/review/people/#b)。
+1. 把 WebP 封面和透明背景 SVG 人物放在 public/assets 下。人物统一采用 [B 版几何风](https://travel-guide-art.pages.dev/review/people/#b)。
 2. 选三个能帮助游客区分目的地的短标签。按含义从资产页选择图标，填文件名去掉 .svg。新增玩法图标采用 48 × 48 画布、深蓝圆角描边和清晰色块，存入 public/assets/postcards。
 3. 在 public/assets/postcards/destinations.json 中增加一条记录。当前构建脚本会输出全部记录，未发布的目的地先不写入。标题默认深蓝，可选 green 或 ocean。封面和邮票共用原图，按主体位置选用 crop 为 center 或 stamp 为 left。各张卡片统一使用深蓝「查看攻略」和同一枚邮戳。
 4. 在仓库根目录运行下方命令。将生成的 public/index.html 与所改数据、素材一起提交。展示页自动读取同一份数据。

@@ -5,6 +5,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from playwright.sync_api import sync_playwright
 
+from guide_cases import cases
+
 errors = []
 
 
@@ -55,22 +57,23 @@ def picked():
 for width, height in [(393,852), (1470,956), (320,740)]:
     p.set_viewport_size(dict(width=width, height=height))
     print(width, height)
-    for d, areas in [
-        ("changbaishan", [("西坡", "华美胜地"), ("北坡", "北山门酒店带")]),
-        ("sanya", [("亚龙湾", "博后村"), ("海棠湾", "后海住宿区")]),
-        ("phuket", [("本岛游玩", "卡伦")]),
-        ("altay", [("禾木", "新村住宿区")]),
-    ]:
+    for d, case in cases.items():
+        areas = case['stays']
+        if not areas:
+            continue
         p.goto("http://guide.test/guide/" + d + "/")
-        for area, name in areas:
-            tap(area)
+        for area, name, mode in areas:
+            if len(case["areas"]) > 1:
+                tap(area)
             before = sig()
             point(name)
             p.keyboard.press("Escape")
             assert not p.locator("dialog[open]").count() and before == sig()
             point(name)
-            if d == "altay":
+            if mode == "readonly":
                 assert not p.locator(".sd-select").count()
+                p.keyboard.press("Escape")
+                assert not p.locator("dialog[open]").count() and before == sig()
                 print(d, "read only")
                 continue
             p.locator(".sd-select").click()

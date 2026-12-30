@@ -1,6 +1,6 @@
 # 小箱出发 · 发布验收
 
-使用 [地图规范](docs/maps.md)、[组件来源](docs/assets-audit.md) 和 [实景交互](https://liaoyiming222-art.github.io/travel-guide/components/maps/#live)。每轮先确定改动范围。新增地图先把站名、分区、局部入口、代表点、选住规则补入测试。适用项失败就修复并重跑，未测、无此功能、历史记录分别标注。
+使用 [地图规范](docs/maps.md)、[组件来源](docs/assets-audit.md) 和 [实景交互](https://travel-guide-art.pages.dev/components/maps/#live)。每轮先确定改动范围。新增地图先把站名、分区、局部入口、代表点、选住规则补入测试。适用项失败就修复并重跑，未测、无此功能、历史记录分别标注。
 
 ## 自动回归
 
@@ -12,12 +12,15 @@ python -m playwright install chromium
 node tools/build-postcards.mjs --check
 node tools/export-transport.mjs --check
 python tools/export-map-assets.py --check
+python tools/check-entries.py
 python tools/check-guides.py
 python tools/check-stays.py
 python tools/check-components.py
 ```
 
 任一非零退出都需处理。保留输出中的视口、站点、层级、详情标题、放大状态、正文边距。若需手动复现，运行 `python -m http.server 8000 --directory public`，打开 [本地总站](http://localhost:8000/)。
+
+[新站接入](docs/start-guide.md)后先核对总站清单与测试配置一一对应。入口测试覆盖根路径与 /travel-guide/ 子路径、图标声明、进入、刷新和返回。地图检查按配置遍历，住宿按选住或只读分别核对。
 
 ## 每次发布复制此清单
 
@@ -30,7 +33,13 @@ python tools/check-components.py
 - [ ] **住宿与路段** 先取消再确认，比较选中卡、线路起点和耗时。长白山西北坡分别切，三亚跨湾切回，普吉岛本岛选住、出海换住，皮皮岛两条线往返。禾木检查无确认按钮。无住宿联动的图保留原功能。
 - [ ] **季节与内容** 四季或旱雨季逐个切换，检查景观、关闭线、图例、实景、票根、接驳和准备。逐条比对费用单位、日期、来源和预约方式。实测排版不代表已核价。
 - [ ] **滚动与放大** 首次进入、开关弹窗、换季、放大、复位、切区后分别量根节点 scrollWidth 与 clientWidth。检查默认内层多余滚动条、边缘点可达性、纵向滚动陷阱和导航换行。放大仅图内平移，复位还原。桌面隐藏手机专用按钮时记为不适用。
-- [ ] **资产与部署** 切换组件、试下载，查失效路径、控制台和图片解码。推送后核对 SHA、Actions 结论和带版本参数的 Pages 响应。仅文档或工具变动不触发当前 Pages 工作流。
+- [ ] **资产与部署** 切换组件、试下载，查失效路径、控制台和图片解码。推送后核对 SHA、Cloudflare 实际内容与 GitHub Pages 独立构建结果。对照普通地址和带版本参数的地址，确认图片返回正确类型。仅文档或工具变动不触发当前 Pages 工作流。
+
+## 2026-12-30 新目的地接入演练
+
+基于 393b297 的独立副本，Chromium 本地模拟。现有六站在 393、1470、320 三档各 28 层通过，住宿回归和 123 个组件链接通过。另用启动模板在临时副本中加入一张测试卡，复用既有封面与人物。缺少测试配置时能识别未登记的目录，补齐后共 87 次地图检查通过，组件链接为 124 个。七站在根路径和 /travel-guide/ 两种路径下的入口、刷新、站点图标声明和返回均通过。
+
+演练未发布测试页。样例不含真实调研、定制插画和新住宿路线，不能替代新目的地实测。未验证实体 iPhone 与 Safari。GitHub Pages 重新运行至配置步骤失败，发布前需检查仓库 Pages 设置。
 
 ## 2026-12-30 独立复验
 

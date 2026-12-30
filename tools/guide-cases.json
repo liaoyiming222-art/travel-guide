@@ -1,0 +1,8 @@
+{
+  "yili": {"areas": ["总览", "伊宁", "昭苏", "巩留", "唐布拉"], "anchor": ["赛里木湖", "伊宁", 1], "seasons": ["夏", "冬"], "desktopZoom": true, "stays": []},
+  "changbaishan": {"areas": ["总览", "西坡", "北坡"], "anchor": ["长白山西站", "长白山站", 0], "seasons": ["夏", "冬"], "desktopZoom": true, "stays": [["西坡", "华美胜地", "select"], ["北坡", "北山门酒店带", "select"]]},
+  "sanya": {"areas": ["总览", "西线", "市区", "亚龙湾", "海棠湾"], "anchor": ["西岛", "蜈支洲岛", 0], "seasons": ["雨季", "旱季"], "desktopZoom": false, "stays": [["亚龙湾", "博后村", "select"], ["海棠湾", "后海住宿区", "select"]], "locals": {"西线": ["西岛", "南山"], "亚龙湾": ["森林公园"], "海棠湾": ["蜈支洲岛"]}, "back": "区域地图", "localSelected": true},
+  "huangshan": {"areas": ["总览", "登山图"], "anchor": ["北大门", "南大门", 1], "seasons": ["夏", "冬"], "desktopZoom": true, "stays": []},
+  "phuket": {"areas": ["总览", "本岛游玩", "出海跳岛"], "anchor": ["普吉国际机场", "神仙半岛", 1], "seasons": ["雨季", "旱季"], "desktopZoom": false, "stays": [["本岛游玩", "卡伦", "select"]], "locals": {"出海跳岛": ["皮皮岛"]}, "back": "‹ 出海地图", "localSelected": false},
+  "altay": {"areas": ["总览", "喀纳斯", "禾木", "阿勒泰市", "可可托海"], "anchor": ["白哈巴", "禾木村", 0], "seasons": ["夏", "冬"], "desktopZoom": true, "stays": [["禾木", "新村住宿区", "readonly"]]}
+}
